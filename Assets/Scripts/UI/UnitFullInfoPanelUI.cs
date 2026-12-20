@@ -667,7 +667,7 @@ namespace Game.Map
                 unitSpriteImage.enabled = sprite != null;
             }
 
-            if (categoryText != null) categoryText.text = BuildCategoryText(def);
+            if (categoryText != null) categoryText.text = UnitInfoText.Category(def);
 
             int hp = live ? unit.currentHp : def.maxHp;
             int maxHpValue = live ? unit.GetMaxHp() : def.maxHp;
@@ -749,11 +749,11 @@ namespace Game.Map
             if (showMissUnit && missChanceText != null) missChanceText.text = $"{miss:0.#}%";
             LayoutConditionalRows(hasCapacity, hasRepair, hasHeal, showMend, showConstructAff, false, false, showMissUnit);
 
-            if (tagsText != null) tagsText.text = BuildTagsText(def);
+            if (tagsText != null) tagsText.text = UnitInfoText.Tags(def);
 
             FillExtras(def);
 
-            bool hasEffects = HasAppliedEffects(def);
+            bool hasEffects = UnitInfoText.HasAppliedEffects(def);
             if (activeEffectsRoot != null) activeEffectsRoot.SetActive(hasEffects);
             if (hasEffects && activeEffectsText != null) activeEffectsText.text = BuildActiveEffectsText(def);
 
@@ -959,14 +959,6 @@ namespace Game.Map
             }
         }
 
-        private string BuildCategoryText(UnitDefinition def)
-        {
-            var parts = new List<string> { UnitIconUtility.GetCategoryLabel(def.targetClass) };
-            TargetClass? secondary = def.GetSecondaryTargetClass();
-            if (secondary.HasValue) parts.Add(UnitIconUtility.GetCategoryLabel(secondary.Value));
-            foreach (UnitRoleTag tag in def.GetRoleTags()) parts.Add(UnitIconUtility.GetRoleTagLabel(tag));
-            return string.Join(", ", parts);
-        }
 
         private string BuildAoeDetailsText(UnitDefinition def, float power)
         {
@@ -1017,25 +1009,14 @@ namespace Game.Map
                     if (obj == null || string.IsNullOrEmpty(obj.id)) continue;
                     string cat = obj.MainCategory;
                     if (!shownCategories.Add(cat)) continue; // 1 baris per kategori utama (object lain di kategori yang sama dilewati)
-                    if (string.Equals(TerrainDisplayName(cat), "Plains", System.StringComparison.OrdinalIgnoreCase)) continue; // object yang efektif = plains: jangan dobel
+                    if (string.Equals(UnitInfoText.TerrainName(cat), "Plains", System.StringComparison.OrdinalIgnoreCase)) continue; // object yang efektif = plains: jangan dobel
                     TerrainMovementResult r = database.ResolveMovement(plainsId, obj.id, def.category);
-                    AppendSpeedLine(sb, TerrainDisplayName(cat), r.canEnter, r.moveCost, plainsCost, speed, def.HasFixedStepCost);
+                    AppendSpeedLine(sb, UnitInfoText.TerrainName(cat), r.canEnter, r.moveCost, plainsCost, speed, def.HasFixedStepCost);
                 }
             }
             return sb.ToString().TrimEnd();
         }
 
-        private static string TerrainDisplayName(string id)
-        {
-            switch (id)
-            {
-                case "forest": return "Forest";
-                case "mountain": return "Mountains";
-                case "road": return "Roads";
-                case "trench": return "Trench";
-                default: return char.ToUpper(id[0]) + id.Substring(1);
-            }
-        }
 
         private void AppendSpeedLine(StringBuilder sb, string name, bool canEnter, float cost, float plainsCost, float speed, bool fixedStep)
         {
@@ -1072,36 +1053,7 @@ namespace Game.Map
             return sb.ToString();
         }
 
-        private string BuildTagsText(UnitDefinition def)
-        {
-            var lines = new List<string>();
-            if (def.uniqueUnit) lines.Add("Unique unit (1 per player)");
-            if (def.supplyTurns > 0) lines.Add("Boosts production (" + def.supplyTurns + (def.supplyTurns == 1 ? " turn)" : " turns)"));
-            if (def.canCaptureBuildings) lines.Add("Can capture buildings");
-            if (def.transportable) lines.Add("Transportable");
-            if (def.movementUsesAction) lines.Add("Movement uses action");
-            if (def.firstStrike) lines.Add("First strike");
-            if (def.noCounterAttack) lines.Add("No counter attack");
-            if (def.cannotBeCountered) lines.Add("Cannot be countered");
-            if (def.isStealthUnit) lines.Add("Stealth unit");
-            if (def.canInspectContents) lines.Add("Lurks carriers");
-            if (def.detectsStealthUnits) lines.Add("Detects stealth units");
-            if (def.garrisonCapacity > 0)
-            {
-                lines.Add(def.allowAttackFromInside ? "Attack from inside" : "No attack from inside");
-            }
 
-            return string.Join(", ", lines); // 1 baris penuh dipisah koma
-        }
-
-        // Efek yang DITERAPKAN unit ini: dari senjata (appliedEffects) dan aura (activeEffects).
-        // Format tiap efek: "Nama - Weapon - N giliran" / "Nama - Aura - N tile", lalu efeknya ke target, lalu kategori target.
-        private bool HasAppliedEffects(UnitDefinition def)
-        {
-            bool weapon = def.power.weapon != null && def.power.weapon.appliedEffects != null && def.power.weapon.appliedEffects.Count > 0;
-            bool aura = def.activeEffects != null && def.activeEffects.Count > 0;
-            return weapon || aura;
-        }
 
         private string BuildActiveEffectsText(UnitDefinition def)
         {
@@ -1170,20 +1122,6 @@ namespace Game.Map
             if (bonusPercentText != null) bonusPercentText.text = pct.ToString();
             if (bonusAmountText != null) bonusAmountText.text = amt.ToString();
             if (bonusCategoryText != null) bonusCategoryText.text = cat.ToString();
-        }
-
-        /// <summary>Ubah nama enum PascalCase (misal "TankMedium") jadi lebih enak dibaca ("Tank Medium").</summary>
-        private static string FormatEnumLabel(string raw)
-        {
-            if (string.IsNullOrEmpty(raw)) return raw;
-
-            var sb = new StringBuilder();
-            for (int i = 0; i < raw.Length; i++)
-            {
-                if (i > 0 && char.IsUpper(raw[i])) sb.Append(' ');
-                sb.Append(raw[i]);
-            }
-            return sb.ToString();
         }
     }
 }
