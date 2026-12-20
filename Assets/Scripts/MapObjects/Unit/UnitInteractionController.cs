@@ -138,7 +138,7 @@ namespace Game.Map
             foreach (GameObject go in _attackIconInstances) if (go != null) Destroy(go);
             _attackIconInstances.Clear();
             _attackableCells = null;
-            if (attackRangeTilemap != null) attackRangeTilemap.ClearAllTiles();
+            Overlay.ClearAttack();
             BuildingView b = SelectedBuilding;
             if (b == null || b.currentHp <= 0 || b.Definition == null || !b.Definition.CanAttack || b.IsUnderConstruction || mapLoader == null || mapLoader.CurrentMapData == null) return;
             bool own = b.owner == activeOwner;
@@ -152,12 +152,7 @@ namespace Game.Map
             // Batas terluar jangkauan (jarak > 1) ditandai untuk SIAPA PUN yang memilih (informasi), seperti unit.
             if (attackRangeTilemap != null && pw.maxAttackRange >= 2)
             {
-                EnsureAttackRangeTile();
-                foreach (Vector2Int c in range)
-                {
-                    if (Mathf.Abs(c.x - from.x) + Mathf.Abs(c.y - from.y) != pw.maxAttackRange) continue;
-                    attackRangeTilemap.SetTile(GridMapLoader.DataToCell(c.x, c.y, data.mapHeight), _attackRangeTile);
-                }
+                Overlay.ShowAttackBorder(range, from, pw.maxAttackRange);
             }
             if (!own) return;
 
@@ -323,8 +318,23 @@ namespace Game.Map
         private HashSet<Vector2Int> _attackableCells;
         private Vector2Int? _pendingDestination;
 
-        private TileBase _moveRangeTile;
-        private TileBase _attackRangeTile;
+        private RangeOverlay _overlay;
+        /// <summary>Renderer overlay jangkauan; konfigurasi Inspector disalin setiap diakses.</summary>
+        private RangeOverlay Overlay
+        {
+            get
+            {
+                _overlay ??= new RangeOverlay();
+                _overlay.loader = mapLoader;
+                _overlay.moveTilemap = moveRangeTilemap;
+                _overlay.attackTilemap = attackRangeTilemap;
+                _overlay.moveColor = moveRangeColor;
+                _overlay.attackColor = attackRangeColor;
+                _overlay.auraColor = auraRangeColor;
+                _overlay.abilityColor = abilityRangeColor;
+                return _overlay;
+            }
+        }
         private GameObject _selectionAreaInstance;
         private GameObject _selectionOutlineInstance;
         private readonly List<GameObject> _pathPreviewInstances = new List<GameObject>();
@@ -756,9 +766,7 @@ namespace Game.Map
 
         private void ClearAllVisuals()
         {
-            if (moveRangeTilemap != null) moveRangeTilemap.ClearAllTiles();
-            if (attackRangeTilemap != null) attackRangeTilemap.ClearAllTiles();
-            if (_overlayTilemap != null) _overlayTilemap.ClearAllTiles();
+            Overlay.ClearAll();
 
             if (_selectionAreaInstance != null) Destroy(_selectionAreaInstance);
             if (_selectionOutlineInstance != null) Destroy(_selectionOutlineInstance);
@@ -805,20 +813,17 @@ namespace Game.Map
         private void ShowMoveRangeHighlight()
         {
             if (moveRangeTilemap == null || _reachableCells == null) return;
-            EnsureMoveRangeTile();
 
             Vector2Int selfCell = new Vector2Int(_selectedUnit.gridX, _selectedUnit.gridY);
+            var destinations = new List<Vector2Int>();
             foreach (Vector2Int cell in _reachableCells.Keys)
             {
                 if (cell == selfCell) continue;
                 if (!IsValidDestinationCell(cell)) continue; // sudah ditempati (unit/building) dan bukan tempat masuk, bukan tujuan valid
-
-                Vector3Int tilemapCell = GridMapLoader.DataToCell(cell.x, cell.y, mapLoader.CurrentMapData.mapHeight);
-                moveRangeTilemap.SetTile(tilemapCell, _moveRangeTile);
+                destinations.Add(cell);
             }
+            Overlay.ShowMove(destinations);
         }
-
-        private void EnsureMoveRangeTile() => _moveRangeTile ??= MakeColorTile(moveRangeColor);
 
         /// <summary>
         /// Kotak MERAH yang menandai BATAS TERLUAR jangkauan serang maksimal saja (sel-sel yang
@@ -844,105 +849,36 @@ namespace Game.Map
             UnitDefinition def = _selectedUnit.Definition;
             if (def.power.maxAttackRange < 2) return;
 
-            EnsureAttackRangeTile();
-
             var data = mapLoader.CurrentMapData;
             Vector2Int fromCell = overridePosition ?? new Vector2Int(_selectedUnit.gridX, _selectedUnit.gridY);
             HashSet<Vector2Int> fullRange = AttackRangeCalculator.GetAttackableTiles(
                 fromCell, def.power.minAttackRange, def.power.maxAttackRange, data.mapWidth, data.mapHeight);
 
-            foreach (Vector2Int cell in fullRange)
-            {
-                // Hanya batas TERLUAR (jarak Manhattan persis = maxAttackRange) - bagian dalam
-                // sengaja tidak ditandai supaya layar tidak penuh warna merah.
-                int distance = Mathf.Abs(cell.x - fromCell.x) + Mathf.Abs(cell.y - fromCell.y);
-                if (distance != def.power.maxAttackRange) continue;
-
-                Vector3Int tilemapCell = GridMapLoader.DataToCell(cell.x, cell.y, data.mapHeight);
-                attackRangeTilemap.SetTile(tilemapCell, _attackRangeTile);
-            }
+            // Hanya batas TERLUAR (jarak Manhattan persis = maxAttackRange) - bagian dalam sengaja tidak ditandai supaya layar tidak penuh warna merah.
+            Overlay.ShowAttackBorder(fullRange, fromCell, def.power.maxAttackRange);
         }
 
         // ---------------- Overlay jangkauan: aura (kuning) & special ability (biru) ----------------
         [Header("Jangkauan aura & ability")]
         public Color auraRangeColor = new Color(1f, 0.9f, 0.2f, 0.35f);
         public Color abilityRangeColor = new Color(0.3f, 0.6f, 1f, 0.35f);
-        private Tilemap _overlayTilemap;
-        private TileBase _auraTile, _abilityTile;
-
-        private TileBase MakeColorTile(Color col)
-        {
-            var texture = new Texture2D(4, 4, TextureFormat.RGBA32, false);
-            Color32 c = col;
-            var pixels = new Color32[16];
-            for (int i = 0; i < pixels.Length; i++) pixels[i] = c;
-            texture.SetPixels32(pixels);
-            texture.Apply();
-            var sprite = Sprite.Create(texture, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f), 4);
-            var tile = ScriptableObject.CreateInstance<Tile>();
-            tile.sprite = sprite;
-            Vector3 cellSize = mapLoader.grid != null ? mapLoader.grid.cellSize : Vector3.one;
-            tile.transform = Matrix4x4.Scale(cellSize);
-            return tile;
-        }
-
-        private void EnsureOverlayTilemap()
-        {
-            if (_overlayTilemap != null || attackRangeTilemap == null) return;
-            var go = new GameObject("RangeOverlayTilemap");
-            go.transform.SetParent(attackRangeTilemap.transform.parent, false);
-            go.transform.localPosition = attackRangeTilemap.transform.localPosition;
-            go.transform.localRotation = attackRangeTilemap.transform.localRotation;
-            go.transform.localScale = attackRangeTilemap.transform.localScale;
-            _overlayTilemap = go.AddComponent<Tilemap>();
-            _overlayTilemap.tileAnchor = attackRangeTilemap.tileAnchor;
-            _overlayTilemap.orientation = attackRangeTilemap.orientation;
-            var r = go.AddComponent<TilemapRenderer>();
-            var src = attackRangeTilemap.GetComponent<TilemapRenderer>();
-            if (src != null) { r.sortingLayerID = src.sortingLayerID; r.sortingOrder = src.sortingOrder + 1; }
-        }
-
-        private void DrawRing(Vector2Int from, int radius, TileBase tile)
-        {
-            var data = mapLoader.CurrentMapData;
-            for (int dx = -radius; dx <= radius; dx++)
-            {
-                int dy = radius - Mathf.Abs(dx);
-                for (int s = 0; s < 2; s++)
-                {
-                    if (s == 1 && dy == 0) break;
-                    var cell = new Vector2Int(from.x + dx, from.y + (s == 0 ? dy : -dy));
-                    if (cell.x < 0 || cell.y < 0 || cell.x >= data.mapWidth || cell.y >= data.mapHeight) continue;
-                    _overlayTilemap.SetTile(GridMapLoader.DataToCell(cell.x, cell.y, data.mapHeight), tile);
-                }
-            }
-        }
 
         /// <summary>Gambar ulang jangkauan aura unit terpilih (kuning) dan ability yang sedang dipilih (biru). Jarak 1 (bersebelahan) tidak digambar.</summary>
         private void RefreshRangeOverlays(Vector2Int? overridePosition = null)
         {
-            if (attackRangeTilemap == null || mapLoader == null || mapLoader.CurrentMapData == null) return;
-            EnsureOverlayTilemap();
-            if (_overlayTilemap == null) return;
-            _overlayTilemap.ClearAllTiles();
+            if (!Overlay.BeginRings()) return;
             if (_selectedUnit == null || _selectedUnit.Definition == null) return;
 
             Vector2Int from = overridePosition ?? new Vector2Int(_selectedUnit.gridX, _selectedUnit.gridY);
             var auras = _selectedUnit.Definition.activeEffects;
             if (auras != null)
             {
-                _auraTile ??= MakeColorTile(auraRangeColor);
                 foreach (AuraEffect a in auras)
-                    if (a != null && a.radius >= 2) DrawRing(from, a.radius, _auraTile);
+                    if (a != null && a.radius >= 2) Overlay.DrawAuraRing(from, a.radius);
             }
             if (_activeAbility != null && _activeAbility.maxRange >= 2)
-            {
-                _abilityTile ??= MakeColorTile(abilityRangeColor);
-                DrawRing(new Vector2Int(_selectedUnit.gridX, _selectedUnit.gridY), _activeAbility.maxRange, _abilityTile);
-            }
+                Overlay.DrawAbilityRing(new Vector2Int(_selectedUnit.gridX, _selectedUnit.gridY), _activeAbility.maxRange);
         }
-
-        private void EnsureAttackRangeTile() => _attackRangeTile ??= MakeColorTile(attackRangeColor);
 
         // --------------------------------------------------------------
         // Preview jalur & konfirmasi gerak
@@ -1287,9 +1223,7 @@ namespace Game.Map
             _pathPreviewInstances.Clear();
             _pendingDestination = null;
 
-            if (moveRangeTilemap != null) moveRangeTilemap.ClearAllTiles();
-            if (attackRangeTilemap != null) attackRangeTilemap.ClearAllTiles();
-            if (_overlayTilemap != null) _overlayTilemap.ClearAllTiles();
+            Overlay.ClearAll();
             _reachableCells = null;
             _cameFrom = null;
 
