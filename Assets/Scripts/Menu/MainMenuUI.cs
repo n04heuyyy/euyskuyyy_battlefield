@@ -142,7 +142,7 @@ namespace Game.Map
         public Button dictionaryButton;
         public Button optionsButton;
         public Button quitButton;
-        public Color sidebarSelectedColor = new Color(1f, 0.9f, 0.5f);
+        public Color sidebarSelectedColor = UIPalette.HighlightGold;
 
         [Header("Area isi")]
         [Tooltip("Area (induk panel) yang memotong panel saat bergeser. Kosong = induk gameRoot.")]
@@ -166,7 +166,7 @@ namespace Game.Map
         public Vector2 listPadding = new Vector2(8f, 8f);
         [Tooltip("Satu kolom: lebar entri mengikuti lebar viewport (dikurangi padding). Mati = pakai lebar prefab.")] public bool listStretchWidth = true;
         public GameObject listEmptyText;
-        public Color selectedEntryColor = new Color(1f, 0.9f, 0.5f);
+        public Color selectedEntryColor = UIPalette.HighlightGold;
 
         [Header("Preview peta besar (klik kanan entri)")]
         public GameObject previewRoot;
@@ -375,7 +375,7 @@ namespace Game.Map
             var go = new GameObject("MenuTooltip", typeof(RectTransform), typeof(Image), typeof(CanvasGroup));
             go.transform.SetParent(root.transform, false);
             go.GetComponent<CanvasGroup>().blocksRaycasts = false;
-            go.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0.85f);
+            go.GetComponent<Image>().color = UIPalette.DarkOverlay;
             go.GetComponent<Image>().raycastTarget = false;
             var rt = (RectTransform)go.transform;
             rt.pivot = new Vector2(0f, 1f);

@@ -58,9 +58,9 @@ namespace Game.Map
         [Range(0f, 1f)] public float emptySlotAlpha = 0.45f;
         [Tooltip("Tinggi bar HP kecil di dasar slot (hanya tampil kalau HP unit tidak penuh).")]
         public float slotHpBarHeight = 6f;
-        public Color hpHighColor = new Color(0.2f, 0.85f, 0.2f);
-        public Color hpMidColor = new Color(0.95f, 0.85f, 0.15f);
-        public Color hpLowColor = new Color(0.9f, 0.2f, 0.2f);
+        public Color hpHighColor = UIPalette.HpHigh;
+        public Color hpMidColor = UIPalette.HpMid;
+        public Color hpLowColor = UIPalette.HpLow;
         [Tooltip("Tampilkan angka HP di teks slot (kalau prefab punya TMP_Text). Default: kosongkan teks.")]
         public bool showSlotHpText = false;
         [Tooltip("Log ke Console tiap isi garrison dibangun ulang (untuk melacak slot yang tidak muncul).")]
