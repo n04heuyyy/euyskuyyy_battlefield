@@ -16,17 +16,17 @@ namespace Game.Map
 {
     public class BuildPlacementController : MonoBehaviour
     {
-        public GridMapLoader mapLoader;
+        [SerializeField] private GridMapLoader mapLoader;
         public GameDatabase database;
-        public GameRules gameRules;
+        [SerializeField] private GameRules gameRules;
         public Camera targetCamera;
         public UnitInteractionController interactionController;
 
         public Color validColor = new Color(0.2f, 1f, 0.3f, 0.85f);
-        public Color invalidColor = new Color(1f, 0.2f, 0.2f, 0.85f);
+        [SerializeField] private Color invalidColor = new Color(1f, 0.2f, 0.2f, 0.85f);
         [Tooltip("Kotak penanda sel di bawah ghost (tetap terlihat walau ada terrain object). Alpha = kekuatan warna.")]
-        [Range(0f, 1f)] public float cellMarkerAlpha = 0.45f;
-        public int ghostSortingOrder = 5000;
+        [Range(0f, 1f)] [SerializeField] private float cellMarkerAlpha = 0.45f;
+        [SerializeField] private int ghostSortingOrder = 5000;
 
         public static bool IsPlacing { get; private set; }
         public event System.Action OnPlacementFinished;

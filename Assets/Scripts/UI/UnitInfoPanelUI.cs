@@ -60,38 +60,38 @@ namespace Game.Map
         [Header("Referensi UI (drag dari Canvas kamu)")]
         public GameObject panelRoot;
         public TMP_Text nameText;
-        public TMP_Text hpText;
+        [SerializeField] private TMP_Text hpText;
         [Tooltip("Angka kekuatan (damage dasar per serangan, mis. \"33\"). Ditaruh di sebelah icon power (bullet/explosive) yang menunjukkan jumlah serangan.")]
-        public TMP_Text powerText;
-        public TMP_Text rangeText;
-        public TMP_Text armorText;
+        [SerializeField] private TMP_Text powerText;
+        [SerializeField] private TMP_Text rangeText;
+        [SerializeField] private TMP_Text armorText;
 
         [Header("Label Stat (teks sebelum angka)")]
         public string hpLabel = "HP";
-        public string powerLabel = "Power";
-        public string rangeLabel = "Range";
-        public string armorLabel = "Armor";
+        [SerializeField] private string powerLabel = "Power";
+        [SerializeField] private string rangeLabel = "Range";
+        [SerializeField] private string armorLabel = "Armor";
         [Tooltip("Warna angka stat yang sedang dikurangi efek status (mis. Fear).")]
-        public Color reducedStatColor = UIPalette.StatReduced;
+        [SerializeField] private Color reducedStatColor = UIPalette.StatReduced;
         [Tooltip("Warna angka stat yang sedang dinaikkan efek (buff/aura).")]
-        public Color increasedStatColor = UIPalette.StatIncreased;
+        [SerializeField] private Color increasedStatColor = UIPalette.StatIncreased;
 
         [Header("Active Effects (letakkan di antara nama dan HP)")]
         public Transform statusEffectContainer;
         [Tooltip("Template Image (Raycast Target aktif) yang di-duplicate per efek aktif.")]
-        public Image statusEffectPrefab;
+        [SerializeField] private Image statusEffectPrefab;
         [Tooltip("Icon efek berkedip saat sisa giliran efek <= nilai ini.")]
-        public int blinkAtRemainingTurns = 1;
-        public float blinkSpeed = 12f;
+        [SerializeField] private int blinkAtRemainingTurns = 1;
+        [SerializeField] private float blinkSpeed = 12f;
 
         [Header("Icon Kategori & Tag (hover = teks makna)")]
         public Transform categoryIconContainer;
         [Tooltip("Template Image (Raycast Target aktif) yang di-duplicate per icon kategori/tag.")]
-        public Image categoryIconPrefab;
+        [SerializeField] private Image categoryIconPrefab;
         [Tooltip("Sprite asli per sub-class (TargetClass). Yang tidak diisi: icon tidak tampil.")]
-        public List<CategoryIconEntry> categoryIcons = new List<CategoryIconEntry>();
+        [SerializeField] private List<CategoryIconEntry> categoryIcons = new List<CategoryIconEntry>();
         [Tooltip("Sprite asli per tag peran (Anti Tank, Anti Infantry, Anti Air). Yang tidak diisi: icon tidak tampil.")]
-        public List<RoleTagIconEntry> roleTagIcons = new List<RoleTagIconEntry>();
+        [SerializeField] private List<RoleTagIconEntry> roleTagIcons = new List<RoleTagIconEntry>();
 
         [Header("Icon efek di map")]
         [Tooltip("Icon yang tampil di kotak unit pada map kalau unit punya >= 2 efek aktif (dipakai semua unit). Kosong = icon tidak tampil.")]
@@ -100,32 +100,32 @@ namespace Game.Map
         [Header("Tooltip Hover")]
         [Tooltip("Tooltip icon kategori/tag (latar biasanya kecil).")]
         public GameObject tooltipRoot;
-        public TMP_Text tooltipText;
+        [SerializeField] private TMP_Text tooltipText;
         [Tooltip("Opsional: tooltip efek aktif dengan ukuran latar sendiri (teksnya lebih panjang). Kosong = pakai tooltipRoot di atas.")]
-        public GameObject statusTooltipRoot;
-        public TMP_Text statusTooltipText;
-        public Vector2 tooltipOffset = new Vector2(16f, -16f);
+        [SerializeField] private GameObject statusTooltipRoot;
+        [SerializeField] private TMP_Text statusTooltipText;
+        [SerializeField] private Vector2 tooltipOffset = new Vector2(16f, -16f);
 
         [Header("Ukuran Icon")]
         [Tooltip("Semua icon (power, kategori, tag, efek) dipaksa muat dalam kotak sebesar ini (piksel UI), berapa pun dimensi file aslinya. 0 = pakai ukuran template.")]
         public float iconSize = 30f;
         [Tooltip("Ukuran icon kategori/tag (lebih besar dari iconSize).")]
-        public float iconSizeLarge = 90f;
+        [SerializeField] private float iconSizeLarge = 90f;
 
         [Header("Power Icons")]
         public Transform powerIconContainer;
         [Tooltip("Opsional: RectTransform pembungkus teks power + container icon action. Dikonfigurasi otomatis supaya teks & icon selalu berdekatan berapa pun jumlah icon.")]
-        public RectTransform powerGroup;
-        public float powerGap = 6f;
+        [SerializeField] private RectTransform powerGroup;
+        [SerializeField] private float powerGap = 6f;
         [Tooltip("1 GameObject template dengan Image component, akan di-duplicate sejumlah attackCount.")]
-        public Image powerIconPrefab;
+        [SerializeField] private Image powerIconPrefab;
         [Range(0f, 1f)]
         [Tooltip("Alpha icon yang sudah terpakai (actionsRemaining berkurang) - tetap terlihat, cuma memudar, sesuai spesifikasi.")]
-        public float usedIconAlpha = 0.35f;
+        [SerializeField] private float usedIconAlpha = 0.35f;
         [Tooltip("Icon peluru (DamageType.Normal). Kosong = icon tidak tampil.")]
-        public Sprite bulletIconSprite;
+        [SerializeField] private Sprite bulletIconSprite;
         [Tooltip("Icon ledakan (DamageType.Explosive). Kosong = icon tidak tampil.")]
-        public Sprite explosiveIconSprite;
+        [SerializeField] private Sprite explosiveIconSprite;
 
         private UnitView _currentUnit;
         private BuildingView _currentBuilding;
@@ -139,7 +139,7 @@ namespace Game.Map
         [Header("Unit/bangunan terpakai")]
         [Tooltip("Gambar latar panel yang digelapkan saat unit/bangunan terpilih sudah terpakai. Kosongkan = Image pada Panel Root.")]
         public Image panelBackground;
-        [Range(0.3f, 1f)] public float spentPanelBrightness = 0.7f;
+        [Range(0.3f, 1f)] [SerializeField] private float spentPanelBrightness = 0.7f;
         private Color _panelBaseColor = Color.white;
         private bool _panelTinted;
 

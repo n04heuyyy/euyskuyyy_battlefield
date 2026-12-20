@@ -17,11 +17,11 @@ namespace Game.Map
 {
     public class MapListEntryUI : MonoBehaviour, IPointerClickHandler
     {
-        public Image miniMap;
+        [SerializeField] private Image miniMap;
         public TMP_Text nameText;
-        public TMP_Text infoText;
+        [SerializeField] private TMP_Text infoText;
         [Tooltip("Opsional: bingkai/latar yang diwarnai saat terpilih. Kosong = Image pada root.")]
-        public Graphic selectionGraphic;
+        [SerializeField] private Graphic selectionGraphic;
 
         public Action onSelect;
         public Action onPreview;

@@ -33,18 +33,18 @@ namespace Game.Map
         [Header("Referensi Grid & Tilemap")]
         [Tooltip("Komponen Grid yang menaungi kedua Tilemap di bawah. Dipakai sebagai sumber kebenaran untuk cell size dan konversi grid<->world.")]
         public Grid grid;
-        public Tilemap baseTerrainTilemap;
-        public Tilemap terrainObjectsTilemap;
+        [SerializeField] private Tilemap baseTerrainTilemap;
+        [SerializeField] private Tilemap terrainObjectsTilemap;
 
         [Header("Parent untuk Instance Unit/Building")]
         public Transform unitsParent;
-        public Transform buildingsParent;
+        [SerializeField] private Transform buildingsParent;
 
         [Header("Prefab")]
         [Tooltip("Prefab dengan komponen UnitView + SpriteRenderer.")]
         public GameObject unitPrefab;
         [Tooltip("Prefab dengan komponen BuildingView + SpriteRenderer.")]
-        public GameObject buildingPrefab;
+        [SerializeField] private GameObject buildingPrefab;
 
         [Header("Data")]
         public GameDatabase database;
@@ -55,11 +55,11 @@ namespace Game.Map
         [Tooltip("Faktor skala tambahan untuk sprite unit, DI ATAS ukuran 1-sel dasar (mengikuti pola auto-scale tile terrain). 1 = pas 1 sel, 1.5 = 50% lebih besar dari 1 sel (unit sedikit \"meluber\" keluar sel-nya, gaya umum di game strategi supaya unit tidak tenggelam di terrain).")]
         public float unitVisualScale = 1.5f;
         [Tooltip("Kalau true, ukuran sprite unit dideteksi otomatis dari rect/PPU tiap sprite lalu di-fit ke 1 sel. MATIKAN (default false) kalau semua sprite unit kamu sudah didesain dengan canvas seragam (misal semua 64x64px) - deteksi otomatis bisa menghasilkan ukuran yang tidak konsisten kalau rect/PPU antar sprite kebetulan beda walau canvas aslinya sama.")]
-        public bool autoFitUnitsToCell = false;
+        [SerializeField] private bool autoFitUnitsToCell = false;
         [Tooltip("Sama seperti unitVisualScale tapi untuk building (default 1.5 = sama besar dengan unit). Field baru: nilai 1 lama di scene tidak ikut terbawa.")]
-        public float buildingSpriteScale = 1.5f;
+        [SerializeField] private float buildingSpriteScale = 1.5f;
         [Tooltip("Sama seperti autoFitUnitsToCell tapi untuk building.")]
-        public bool autoFitBuildingsToCell = false;
+        [SerializeField] private bool autoFitBuildingsToCell = false;
 
         [Tooltip("Opsional: assign file JSON hasil converter di sini untuk otomatis dimuat saat Start().")]
         public TextAsset mapJsonAsset;

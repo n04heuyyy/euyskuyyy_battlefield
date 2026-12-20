@@ -19,9 +19,9 @@ namespace Game.Map
         public static readonly HashSet<string> Shown = new HashSet<string>();
 
         public Vector2 panelSize = new Vector2(1200f, 760f);
-        public float titleSize = 64f;
-        public float bodySize = 40f;
-        public string okLabel = "OK";
+        [SerializeField] private float titleSize = 64f;
+        [SerializeField] private float bodySize = 40f;
+        [SerializeField] private string okLabel = "OK";
 
         private GridMapLoader _loader;
         private UnitInteractionController _ui;
@@ -88,7 +88,10 @@ namespace Game.Map
         }
 
         private void OnUnitSelected(UnitView u) { if (u != null) Trigger("selectUnit", u.typeId); }
-        private void OnBuildingSelected(BuildingView b) { if (b != null) Trigger("selectBuilding", b.typeId); }
+        private void OnBuildingSelected(BuildingView b)
+        {
+            if (b != null) Trigger("selectBuilding", b.typeId);
+        }
 
         private void Trigger(string trigger, string type)
         {

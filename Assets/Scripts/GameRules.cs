@@ -21,7 +21,7 @@ namespace Game.Map
 {
     public class GameRules : MonoBehaviour
     {
-        public GridMapLoader mapLoader;
+        [SerializeField] private GridMapLoader mapLoader;
         [Tooltip("Dipakai untuk daftar unit yang boleh diproduksi per faksi (GetProducibleUnits).")]
         public GameDatabase database;
 

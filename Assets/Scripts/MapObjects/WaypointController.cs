@@ -22,7 +22,7 @@ namespace Game.Map
     [DefaultExecutionOrder(-90)]
     public class WaypointController : MonoBehaviour
     {
-        public GridMapLoader mapLoader;
+        [SerializeField] private GridMapLoader mapLoader;
         public UnitInteractionController interactionController;
         [Tooltip("Opsional: sprite ikon bendera. Kosong = bendera sederhana dibuat otomatis.")]
         public Sprite flagSprite;
@@ -84,8 +84,17 @@ namespace Game.Map
             foreach (var kv in _buildingWps) if (!ReferenceEquals(kv.Key, null) && kv.Key != null && kv.Key.currentHp > 0) l.Add(new KeyValuePair<string, Vector2Int>(kv.Key.buildingId, kv.Value));
             return l;
         }
-        public void RestoreUnitWaypoint(UnitView u, Vector2Int cell) { if (u == null) return; _unitWps[u] = cell; _snaps[u] = TakeSnap(u); }
-        public void RestoreBuildingWaypoint(BuildingView b, Vector2Int cell) { if (b == null) return; _buildingWps[b] = cell; }
+        public void RestoreUnitWaypoint(UnitView u, Vector2Int cell)
+        {
+            if (u == null) return;
+            _unitWps[u] = cell;
+            _snaps[u] = TakeSnap(u);
+        }
+        public void RestoreBuildingWaypoint(BuildingView b, Vector2Int cell)
+        {
+            if (b == null) return;
+            _buildingWps[b] = cell;
+        }
 
         // ---------------- Query ----------------
         public bool HasWaypoint(UnitView u) => u != null && _unitWps.ContainsKey(u);
@@ -93,8 +102,19 @@ namespace Game.Map
         public bool IsPlacingFor(UnitView u) => IsPlacing && _placingUnit == u && u != null;
         public bool IsPlacingFor(BuildingView b) => IsPlacing && _placingBuilding == b && b != null;
 
-        public void Clear(UnitView u) { if (ReferenceEquals(u, null)) return; _unitWps.Remove(u); _snaps.Remove(u); DestroyVisual(_unitVis, u); }
-        public void Clear(BuildingView b) { if (ReferenceEquals(b, null)) return; _buildingWps.Remove(b); DestroyVisual(_buildingVis, b); }
+        public void Clear(UnitView u)
+        {
+            if (ReferenceEquals(u, null)) return;
+            _unitWps.Remove(u);
+            _snaps.Remove(u);
+            DestroyVisual(_unitVis, u);
+        }
+        public void Clear(BuildingView b)
+        {
+            if (ReferenceEquals(b, null)) return;
+            _buildingWps.Remove(b);
+            DestroyVisual(_buildingVis, b);
+        }
 
         // ---------------- Mode pasang ----------------
         public void BeginPlacing(UnitView u)
@@ -321,7 +341,7 @@ namespace Game.Map
         private readonly Dictionary<Component, SpriteRenderer> _marks = new Dictionary<Component, SpriteRenderer>();
         private readonly List<Component> _markScratch = new List<Component>();
         [Tooltip("Ukuran tanda waypoint di map (satuan dunia).")]
-        public float markSize = 0.2f;
+        [SerializeField] private float markSize = 0.2f;
 
         private void SyncMarks()
         {
@@ -436,7 +456,10 @@ namespace Game.Map
                 return sr;
             }
 
-            public void SetActive(bool on) { if (_root != null && _root.activeSelf != on) _root.SetActive(on); }
+            public void SetActive(bool on)
+            {
+                if (_root != null && _root.activeSelf != on) _root.SetActive(on);
+            }
             public void Destroy() { if (_root != null) Object.Destroy(_root); }
             public static implicit operator bool(Visual v) => v != null && v._root != null;
 

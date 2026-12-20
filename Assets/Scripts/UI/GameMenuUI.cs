@@ -22,42 +22,42 @@ namespace Game.Map
 {
     public class GameMenuUI : MonoBehaviour
     {
-        public Button menuButton;
-        public GameObject menuPanel;
-        public Button resumeButton;
+        [SerializeField] private Button menuButton;
+        [SerializeField] private GameObject menuPanel;
+        [SerializeField] private Button resumeButton;
 
         [Header("Info")]
         public TMP_Text populationText;
-        public TMP_Text turnInfoText;
-        public string populationFormat = "Population: {0}/{1}";
-        public string turnInfoFormat = "Turn {0} - Player {1}";
+        [SerializeField] private TMP_Text turnInfoText;
+        [SerializeField] private string populationFormat = "Population: {0}/{1}";
+        [SerializeField] private string turnInfoFormat = "Turn {0} - Player {1}";
 
         [Header("Kamus Unit")]
         public Button dictionaryButton;
-        public UnitListPanelUI unitListPanel;
+        [SerializeField] private UnitListPanelUI unitListPanel;
 
         [Header("Menyerah")]
         public Button surrenderButton;
-        public string surrenderConfirmMessage = "Surrender? You will lose this match.";
+        [SerializeField] private string surrenderConfirmMessage = "Surrender? You will lose this match.";
         [Tooltip("Panel layar penuh yang muncul setelah ada yang menyerah.")]
-        public GameObject gameOverRoot;
-        public TMP_Text gameOverText;
-        public Button gameOverBackButton;
+        [SerializeField] private GameObject gameOverRoot;
+        [SerializeField] private TMP_Text gameOverText;
+        [SerializeField] private Button gameOverBackButton;
         [Tooltip("Mulai ulang map yang sama dengan setup yang sama (memuat ulang scene permainan ini).")]
-        public Button gameOverRestartButton;
-        public string gameOverFormat = "Player {0} surrendered.\nPlayer {1} wins!";
+        [SerializeField] private Button gameOverRestartButton;
+        [SerializeField] private string gameOverFormat = "Player {0} surrendered.\nPlayer {1} wins!";
 
         [Header("Keluar (simpan & ke menu utama)")]
         public Button exitButton;
-        public string exitConfirmMessage = "Save progress and return to the main menu?";
+        [SerializeField] private string exitConfirmMessage = "Save progress and return to the main menu?";
 
         [Header("Referensi")]
         public GameRules gameRules;
-        public GridMapLoader mapLoader;
-        public TurnManager turnManager;
+        [SerializeField] private GridMapLoader mapLoader;
+        [SerializeField] private TurnManager turnManager;
         [Tooltip("Opsional: warna pemain (teamColors) untuk teks giliran.")]
         public GameDatabase database;
-        public ConfirmDialogUI confirmDialog;
+        [SerializeField] private ConfirmDialogUI confirmDialog;
 
         [Tooltip("Nama scene menu utama (harus terdaftar di Build Settings).")]
         public string mainMenuSceneName = "MainMenu";
@@ -66,11 +66,9 @@ namespace Game.Map
         public static bool GameOver { get; private set; }
         public static GameMenuUI Instance { get; private set; }
         [Tooltip("Teks game over saat pemain kalah karena kehilangan semua unit & bangunan penting. {0}=yang kalah, {1}=pemenang.")]
-        public string eliminatedFormat = "Player {0} lost all units and key buildings.\nPlayer {1} wins!";
-        [Tooltip("Teks game over untuk lebih dari 2 pemain kalau pemenang tidak tunggal. {0}=pemenang.")]
-        public string winnerOnlyFormat = "Player {0} wins!";
+        [SerializeField] private string eliminatedFormat = "Player {0} lost all units and key buildings.\nPlayer {1} wins!";
         [Tooltip("OPSIONAL. Teks game over kalau pemenangnya satu regu berisi lebih dari 1 pemain. {0}=yang kalah, {1}=nomor regu. KOSONG = ikuti 'Eliminated Format' / 'Game Over Format' yang sudah diatur (kata \"Pemain {1}\" diganti \"Regu {1}\").")]
-        public string eliminatedTeamFormat = "";
+        [SerializeField] private string eliminatedTeamFormat = "";
         private const string OldTeamDefault = "Pemain {0} kehilangan semua unit dan bangunan pentingnya.\nRegu {1} menang!";
 
         // Teks regu: pakai format khusus kalau diisi; kalau kosong, turunkan dari format biasa supaya mengikuti teks yang sudah diatur.

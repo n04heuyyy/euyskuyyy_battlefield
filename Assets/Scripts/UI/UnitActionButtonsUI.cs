@@ -22,28 +22,28 @@ namespace Game.Map
     {
         [Header("Dependensi")]
         public UnitInteractionController interactionController;
-        public GridMapLoader mapLoader;
+        [SerializeField] private GridMapLoader mapLoader;
         [Tooltip("Opsional - boleh dikosongkan kalau UnitFullInfoPanelUI belum dibuat.")]
-        public UnitFullInfoPanelUI fullInfoPanel;
+        [SerializeField] private UnitFullInfoPanelUI fullInfoPanel;
         [Tooltip("Dialog konfirmasi (ConfirmDialogUI). Kosong = hapus tanpa konfirmasi.")]
-        public ConfirmDialogUI confirmDialog;
-        public string deleteConfirmMessage = "Delete this unit from the game?";
+        [SerializeField] private ConfirmDialogUI confirmDialog;
+        [SerializeField] private string deleteConfirmMessage = "Delete this unit from the game?";
 
         [Header("Referensi UI (drag dari Canvas kamu)")]
         public GameObject buttonsRoot;
-        public Button infoButton;
+        [SerializeField] private Button infoButton;
         public Button deleteButton;
         [Tooltip("Unit, dan bangunan yang bisa memproduksi unit (waypoint bangunan diterapkan ke unit yang jadi).")]
-        public Button waypointButton;
+        [SerializeField] private Button waypointButton;
         [Tooltip("Opsional: kosong = dicari otomatis di scene.")]
-        public WaypointController waypointController;
+        [SerializeField] private WaypointController waypointController;
 
         [Header("Bangunan")]
         [Tooltip("Pesan konfirmasi hapus banyak objek. {0} = jumlah.")]
         public string deleteMultiConfirmMessage = "Delete {0} selected units/buildings from the game?";
-        public string deleteBuildingConfirmMessage = "Delete this building from the game?";
+        [SerializeField] private string deleteBuildingConfirmMessage = "Delete this building from the game?";
         [Tooltip("Kalau false, TC (Town Center) tidak bisa dihapus.")]
-        public bool allowDeleteTownCenter = false;
+        [SerializeField] private bool allowDeleteTownCenter = false;
 
         private UnitView _currentUnit;
         private BuildingView _currentBuilding;

@@ -146,7 +146,7 @@ namespace Game.Map
 
         private int _holdSlot = -1; private float _holdStart; private bool _holdDone;
         [Tooltip("Lama menahan tombol produksi (detik) untuk memakai unit pilihan terakhir.")]
-        public float holdSeconds = 0.45f;
+        [SerializeField] private float holdSeconds = 0.45f;
 
         // Teknologi yang ditampilkan: industry level prasyaratnya sudah dimiliki (seperti unit) dan, kalau teknologi itu upgrade unit,
         // setidaknya satu unitnya milik faksi pemain (teknologi tanpa upgrade unit = umum).

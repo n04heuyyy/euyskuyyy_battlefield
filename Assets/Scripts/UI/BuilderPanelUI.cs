@@ -21,29 +21,29 @@ namespace Game.Map
     public class BuilderPanelUI : MonoBehaviour
     {
         public UnitInteractionController interactionController;
-        public BuildPlacementController buildController;
-        public GameRules gameRules;
+        [SerializeField] private BuildPlacementController buildController;
+        [SerializeField] private GameRules gameRules;
 
         [Header("UI")]
         public GameObject panelRoot;
-        public Transform buttonContainer;
+        [SerializeField] private Transform buttonContainer;
         [Tooltip("Button: latar + 1 Image icon (anak). Teks di dalamnya (kalau ada) dikosongkan.")]
-        public Button buttonPrefab;
-        public float iconSize = 48f;
+        [SerializeField] private Button buttonPrefab;
+        [SerializeField] private float iconSize = 48f;
         [Header("Susunan grid (9 x 3, seperti ability bar: dari kiri-atas container, baris berikutnya DI BAWAH)")]
-        public int columns = 9;
-        public int maxRows = 3;
-        public Vector2 cellSpacing = new Vector2(6f, 6f);
+        [SerializeField] private int columns = 9;
+        [SerializeField] private int maxRows = 3;
+        [SerializeField] private Vector2 cellSpacing = new Vector2(6f, 6f);
         [Tooltip("Opsional: klik KANAN icon bangunan membuka panel info lengkapnya.")]
-        public UnitFullInfoPanelUI fullInfoPanel;
-        [Range(0f, 1f)] public float unavailableAlpha = 0.4f;
+        [SerializeField] private UnitFullInfoPanelUI fullInfoPanel;
+        [Range(0f, 1f)] [SerializeField] private float unavailableAlpha = 0.4f;
 
         [Header("Tooltip hover")]
         public GameObject tooltipRoot;
-        public TMP_Text tooltipText;
-        public Vector2 tooltipOffset = new Vector2(16f, -16f);
+        [SerializeField] private TMP_Text tooltipText;
+        [SerializeField] private Vector2 tooltipOffset = new Vector2(16f, -16f);
         [Tooltip("{0} = nama bangunan, {1} = jumlah aksi.")]
-        public string tooltipFormat = "{0}\\n{1} actions";
+        [SerializeField] private string tooltipFormat = "{0}\\n{1} actions";
 
         private UnitView _unit;
         private readonly List<Button> _buttons = new List<Button>();

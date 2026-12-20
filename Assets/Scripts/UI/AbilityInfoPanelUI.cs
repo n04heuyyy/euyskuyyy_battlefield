@@ -23,57 +23,53 @@ namespace Game.Map
 
         [Header("Panel")]
         public GameObject panelRoot;
-        public Button closeButton;
-        public Image iconImage;
+        [SerializeField] private Button closeButton;
+        [SerializeField] private Image iconImage;
 
         [Header("Teks")]
         public TMP_Text nameText;
-        public TMP_Text descriptionText;
-        public TMP_Text rangeText;
+        [SerializeField] private TMP_Text descriptionText;
+        [SerializeField] private TMP_Text rangeText;
         [Tooltip("Opsional: baris duration (disembunyikan kalau ability tidak punya durasi).")]
-        public GameObject durationRow;
-        public TMP_Text durationText;
-        public TMP_Text cooldownText;
+        [SerializeField] private GameObject durationRow;
+        [SerializeField] private TMP_Text durationText;
+        [SerializeField] private TMP_Text cooldownText;
 
         [Header("Kotak efek 1: efek utama ke target + target valid (beda tiap jenis ability)")]
         [Tooltip("Opsional: root kotak (kalau kotak dan teks beda objek).")]
         public GameObject targetEffectRoot;
         [Tooltip("Baris 1: efek (mis. \"Normal damage 5, diblokir armor\"); baris berikutnya: target valid.")]
-        public TMP_Text targetEffectText;
+        [SerializeField] private TMP_Text targetEffectText;
 
         [Header("Requirement (icon teknologi, seperti di full info panel)")]
         public GameObject requirementRoot;
-        public Transform requirementContainer;
+        [SerializeField] private Transform requirementContainer;
         [Tooltip("1 template Image; di-duplicate per teknologi syarat.")]
-        public Image requirementIconPrefab;
-        public float requirementIconSize = 40f;
+        [SerializeField] private Image requirementIconPrefab;
+        [SerializeField] private float requirementIconSize = 40f;
         [Tooltip("Tooltip nama teknologi saat icon di-hover (opsional).")]
-        public GameObject tooltipRoot;
-        public TMP_Text tooltipText;
-        public Vector2 tooltipOffset = new Vector2(16f, -16f);
+        [SerializeField] private GameObject tooltipRoot;
+        [SerializeField] private TMP_Text tooltipText;
+        [SerializeField] private Vector2 tooltipOffset = new Vector2(16f, -16f);
 
         [Header("Kotak bonus damage (hanya kalau ability Damage punya bonus)")]
         public GameObject bonusDamageRoot;
-        public TMP_Text bonusPercentText;
-        public TMP_Text bonusAmountText;
-        public TMP_Text bonusCategoryText;
+        [SerializeField] private TMP_Text bonusPercentText;
+        [SerializeField] private TMP_Text bonusAmountText;
+        [SerializeField] private TMP_Text bonusCategoryText;
         [Tooltip("Warna isi kotak bonus (sama dengan valueColor di Unit Full Info Panel).")]
-        public Color bonusValueColor = UIPalette.ValueBlue;
+        [SerializeField] private Color bonusValueColor = UIPalette.ValueBlue;
 
         [Header("Kotak efek 2: efek status yang ditempelkan ke target (seperti efek senjata)")]
         public GameObject effectRoot;
-        public TMP_Text effectText;
+        [SerializeField] private TMP_Text effectText;
 
         [Header("Label")]
         public string rangeLabel = "Range";
-        public string durationLabel = "Duration";
-        public string cooldownLabel = "Cooldown";
-        public string targetLabel = "Target";
-        public string instantText = "Instant";
-        public string armorBlockedText = "blocked by armor";
-        public string armorIgnoredText = "ignores armor";
-        public string turnsSuffix = "turns";
-        public string noneText = "-";
+        [SerializeField] private string instantText = "Instant";
+        [SerializeField] private string armorBlockedText = "blocked by armor";
+        [SerializeField] private string armorIgnoredText = "ignores armor";
+        [SerializeField] private string turnsSuffix = "turns";
 
         private readonly ModalBlocker _blocker = new ModalBlocker { sortingBoost = 400 }; // di atas full info panel
 

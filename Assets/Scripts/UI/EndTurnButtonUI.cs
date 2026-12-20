@@ -12,12 +12,12 @@ namespace Game.Map
 {
     public class EndTurnButtonUI : MonoBehaviour
     {
-        public TurnManager turnManager;
-        public ConfirmDialogUI confirmDialog;
-        public Button endTurnButton;
-        public string confirmMessage = "End your turn?";
+        [SerializeField] private TurnManager turnManager;
+        [SerializeField] private ConfirmDialogUI confirmDialog;
+        [SerializeField] private Button endTurnButton;
+        [SerializeField] private string confirmMessage = "End your turn?";
         [Tooltip("{0} = jumlah bangunan (TC + lainnya) yang tidak sedang memproduksi / meriset apa pun.")]
-        public string idleWarningFormat = "Warning: {0} buildings are not producing anything.";
+        [SerializeField] private string idleWarningFormat = "Warning: {0} buildings are not producing anything.";
 
         private void Awake()
         {

@@ -30,7 +30,7 @@ namespace Game.Map
             HandleDrag();
         }
 
-        // Klik kiri pada area keluar = pilih wadah induk (building / unit pembawa).
+        // Klik kiri pada area keluar = pilih wadah induk (building / unit pembawa)
         private void HandleExitClick()
         {
             if (Mouse.current == null || !Mouse.current.leftButton.wasPressedThisFrame) return;

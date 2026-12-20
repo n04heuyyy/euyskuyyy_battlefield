@@ -28,7 +28,7 @@ namespace Game.Map
         [Tooltip("Lebar health bar dalam satuan dunia (TIDAK terpengaruh skala visual building).")]
         public float healthBarWidth = 0.8f;
         [Tooltip("Tinggi health bar di atas titik tengah building, dalam satuan dunia.")]
-        public float healthBarOffsetY = 0.5f;
+        [SerializeField] private float healthBarOffsetY = 0.5f;
 
         private UnitHealthBar _healthBar;
         private BuildingDefinition _definition;
@@ -153,7 +153,7 @@ namespace Game.Map
 
         // ---------------- Bangunan penyerang yang jatah serangnya habis digelapkan (giliran pemiliknya) ----------------
         [Tooltip("Kecerahan sprite bangunan penyerang yang tidak punya aksi tersisa (1 = tanpa efek).")]
-        [Range(0.3f, 1f)] public float spentBrightness = 0.65f;
+        [Range(0.3f, 1f)] [SerializeField] private float spentBrightness = 0.65f;
         private bool _spentTinted;
         private Color _preSpentColor, _spentAppliedColor;
 

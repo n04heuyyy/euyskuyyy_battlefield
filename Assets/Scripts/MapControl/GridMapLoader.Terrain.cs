@@ -210,7 +210,10 @@ namespace Game.Map
         /// GetOrCreateTile untuk tile terrain), baru dikalikan extraMultiplier.
         /// </summary>
         /// <summary>Skala visual yang sama dengan building asli (dipakai ghost penempatan).</summary>
-        public void ApplyBuildingScaleTo(GameObject instance) { if (instance != null) ApplyVisualScale(instance, buildingSpriteScale, autoFitBuildingsToCell); }
+        public void ApplyBuildingScaleTo(GameObject instance)
+        {
+            if (instance != null) ApplyVisualScale(instance, buildingSpriteScale, autoFitBuildingsToCell);
+        }
 
         /// <summary>
         /// Skala & urutan gambar bangunan. Jembatan: pas menutup sel (sedikit melebihi supaya tidak ada celah antar jembatan, lihat BuildingDefinition.bridgeOverscan)

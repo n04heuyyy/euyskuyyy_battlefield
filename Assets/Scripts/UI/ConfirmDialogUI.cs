@@ -17,8 +17,8 @@ namespace Game.Map
     {
         public GameObject panelRoot;
         public TMP_Text messageText;
-        public Button confirmButton;
-        public Button cancelButton;
+        [SerializeField] private Button confirmButton;
+        [SerializeField] private Button cancelButton;
 
         private Action _onConfirm;
         private readonly ModalBlocker _blocker = new ModalBlocker { alwaysOverride = true, sortingBoost = 600 }; // di atas semua panel lain

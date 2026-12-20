@@ -25,12 +25,12 @@ namespace Game.Map
     {
         public GameDatabase database;
         public GameObject panelRoot;
-        public Button closeButton;
+        [SerializeField] private Button closeButton;
 
         public Transform entryContainer;
         [Tooltip("Button: 1 Image icon (bukan Image tombolnya sendiri) + 1 TMP_Text nama.")]
-        public Button entryPrefab;
-        public float iconSize = 40f;
+        [SerializeField] private Button entryPrefab;
+        [SerializeField] private float iconSize = 40f;
 
         [Tooltip("Opsional: KLIK KANAN pada unit di daftar membuka panel info lengkap dengan stat ASLI definisinya.")]
         public UnitFullInfoPanelUI fullInfoPanel;
@@ -39,39 +39,38 @@ namespace Game.Map
         public TMP_Text detailText;
 
         public string researchTurnsFormat = "{0} turns";
-        public string unitTurnsFormat = "{0}";
+        [SerializeField] private string unitTurnsFormat = "{0}";
         [Tooltip("Teks di bawah nama unit: peningkatan yang tersedia. {0} = nama teknologi upgrade.")]
-        public string upgradeFormat = "Upgrade: {0}";
+        [SerializeField] private string upgradeFormat = "Upgrade: {0}";
         [Tooltip("Teks di bawah nama unit/teknologi yang belum bisa dipakai. {0} = teknologi yang kurang.")]
-        public string requireFormat = "Requires: {0}";
+        [SerializeField] private string requireFormat = "Requires: {0}";
         [Tooltip("Warna teks syarat / alasan yang belum terpenuhi (di bawah nama).")]
-        public Color requirementColor = new Color(0.85f, 0.15f, 0.15f);
-        public string researchingText = "Already in progress";
+        [SerializeField] private Color requirementColor = new Color(0.85f, 0.15f, 0.15f);
 
         [Header("Tampilan icon saja")]
         [Tooltip("Tombol untuk berganti antara daftar lengkap dan daftar icon saja.")]
         public Button iconOnlyToggleButton;
         [Tooltip("Area daftar yang terlihat (RectTransform, mis. sampai batas abu-abu). Entry container dijadikan anak area ini dan digeser lewat kode; area ini otomatis diberi RectMask2D.")]
-        public RectTransform viewportArea;
+        [SerializeField] private RectTransform viewportArea;
         [Tooltip("Scrollbar vertikal bawaan (tanpa ScrollRect). Roda mouse juga menggulir daftar saat kursor di atas area.")]
-        public Scrollbar scrollbar;
-        public float wheelStep = 60f;
+        [SerializeField] private Scrollbar scrollbar;
+        [SerializeField] private float wheelStep = 60f;
         [Tooltip("Opsional: satu tombol untuk berganti Unit <-> Teknologi (di bagian paling bawah panel). Labelnya menampilkan tujuan pergantian.")]
-        public Button switchListButton;
-        public TMP_Text switchListLabel;
-        public string showTechsLabel = "Techs";
-        public string showUnitsLabel = "Units";
+        [SerializeField] private Button switchListButton;
+        [SerializeField] private TMP_Text switchListLabel;
+        [SerializeField] private string showTechsLabel = "Techs";
+        [SerializeField] private string showUnitsLabel = "Units";
         [Tooltip("Ukuran tiap entri di mode icon saja (GridLayoutGroup.cellSize / LayoutElement diubah otomatis).")]
-        public Vector2 iconOnlyEntrySize = new Vector2(64, 64);
+        [SerializeField] private Vector2 iconOnlyEntrySize = new Vector2(64, 64);
         [Tooltip("Opsional: prefab tombol KHUSUS mode icon saja (1 Button + 1 Image icon anak; gambar tombolnya bisa beda dari daftar biasa). Kosong = memakai entryPrefab yang disederhanakan.")]
-        public Button iconOnlyEntryPrefab;
+        [SerializeField] private Button iconOnlyEntryPrefab;
         [Header("Tooltip hover (mode icon saja)")]
         [Tooltip("Opsional: objek tooltip buatanmu (di Canvas). Kosong = dibuat otomatis.")]
-        public GameObject tooltipRoot;
-        public TMP_Text tooltipText;
-        public Vector2 tooltipOffset = new Vector2(16f, -16f);
-        public string tooltipTurnsFormat = "{0} turns";
-        public float iconOnlyIconSize = 48f;
+        [SerializeField] private GameObject tooltipRoot;
+        [SerializeField] private TMP_Text tooltipText;
+        [SerializeField] private Vector2 tooltipOffset = new Vector2(16f, -16f);
+        [SerializeField] private string tooltipTurnsFormat = "{0} turns";
+        [SerializeField] private float iconOnlyIconSize = 48f;
 
         private struct Entry
         {
@@ -93,21 +92,21 @@ namespace Game.Map
 
         [Header("Filter kamus (2 tombol, 1 panel dropdown bersama yang membuka ke atas)")]
         public FilterButton factionButton;
-        public FilterButton categoryButton;
+        [SerializeField] private FilterButton categoryButton;
         [Tooltip("Panel dropdown SATU untuk kedua tombol (diletakkan di atas tombol; posisinya disejajarkan otomatis dengan tombol yang ditekan).")]
-        public GameObject dropdownRoot;
+        [SerializeField] private GameObject dropdownRoot;
         [Tooltip("Tempat opsi dibuat (kosong = dropdownRoot). Beri Vertical Layout Group; kalau belum ada, dibuat otomatis.")]
-        public Transform dropdownContainer;
+        [SerializeField] private Transform dropdownContainer;
         [Tooltip("Button opsi: 1 TMP_Text anak (nama) + 1 Image icon anak.")]
-        public Button dropdownOptionPrefab;
-        public bool alignDropdownToButton = true;
+        [SerializeField] private Button dropdownOptionPrefab;
+        [SerializeField] private bool alignDropdownToButton = true;
         [Tooltip("Jarak (satuan dunia/piksel Canvas Overlay) antara dasar dropdown dan sisi atas tombol filter.")]
-        public float dropdownGap = 4f;
+        [SerializeField] private float dropdownGap = 4f;
         [Tooltip("Icon tiap kategori, urutan: Infantry, Tanks, AA & Artillery, Buildings, Others.")]
-        public Sprite[] categoryIcons = new Sprite[5];
-        public string allLabel = "All";
-        public string allFactionsLabel = "All";
-        public string allCategoriesLabel = "All";
+        [SerializeField] private Sprite[] categoryIcons = new Sprite[5];
+        [SerializeField] private string allLabel = "All";
+        [SerializeField] private string allFactionsLabel = "All";
+        [SerializeField] private string allCategoriesLabel = "All";
         private FactionDefinition _factionFilter;
         private bool _dictionary;
 
@@ -130,9 +129,9 @@ namespace Game.Map
         [Tooltip("Gelapkan & blokir UI lain saat panel terbuka. Matikan di menu utama supaya tombol sidebar tetap bisa ditekan.")]
         public bool blockOtherInput = true;
         [Tooltip("Teks pengganti sub-judul unit unik (Unique unit) yang sudah ada.")]
-        public string alreadyProducedText = "Already produced";
+        [SerializeField] private string alreadyProducedText = "Already produced";
         [Tooltip("Unit unik sedang diproduksi di bangunan lain.")]
-        public string alreadyInProgressText = "Already in progress";
+        [SerializeField] private string alreadyInProgressText = "Already in progress";
         private readonly ModalBlocker _blocker = new ModalBlocker();
         private bool _layoutCaptured;
         private Button _poolPrefab;

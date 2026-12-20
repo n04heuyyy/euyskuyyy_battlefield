@@ -35,94 +35,94 @@ namespace Game.Map
 
         [Header("Dependensi")]
         public GameDatabase database;
-        public MapCatalog catalog;
-        public string gameSceneName = "Game";
+        [SerializeField] private MapCatalog catalog;
+        [SerializeField] private string gameSceneName = "Game";
         public NoticeDialogUI notice;
-        public ConfirmDialogUI confirmDialog;
+        [SerializeField] private ConfirmDialogUI confirmDialog;
 
         [Header("Sidebar (urutan = urutan di layar, atas ke bawah)")]
         public Button newSinglePlayerButton;
-        public Button newSkirmishButton;
-        public Button tutorialButton;
-        public Button savedGamesButton;
-        public Button dictionaryButton;
-        public Button optionsButton;
-        public Button quitButton;
-        public Color sidebarSelectedColor = UIPalette.HighlightGold;
+        [SerializeField] private Button newSkirmishButton;
+        [SerializeField] private Button tutorialButton;
+        [SerializeField] private Button savedGamesButton;
+        [SerializeField] private Button dictionaryButton;
+        [SerializeField] private Button optionsButton;
+        [SerializeField] private Button quitButton;
+        [SerializeField] private Color sidebarSelectedColor = UIPalette.HighlightGold;
 
         [Header("Area isi")]
         [Tooltip("Area (induk panel) yang memotong panel saat bergeser. Kosong = induk gameRoot.")]
         public RectTransform contentArea;
         [Tooltip("Panel isi New SP / Skirmish / Tutorial / Saved (satu panel yang sama).")]
-        public GameObject gameRoot;
+        [SerializeField] private GameObject gameRoot;
         [Tooltip("Panel opsi. Kosong = dicari otomatis dari objek yang memuat MenuOptions.")]
-        public GameObject optionsRoot;
-        public UnityEvent onOptionsOpened;
+        [SerializeField] private GameObject optionsRoot;
+        [SerializeField] private UnityEvent onOptionsOpened;
         [Tooltip("Kamus unit. Kosong = dicari otomatis.")]
-        public UnitListPanelUI unitListPanel;
-        [Min(0.05f)] public float slideSeconds = 0.22f;
+        [SerializeField] private UnitListPanelUI unitListPanel;
+        [Min(0.05f)] [SerializeField] private float slideSeconds = 0.22f;
 
         [Header("Daftar kiri (peta / saved game): hanya gambar mini map + nama")]
         [Tooltip("Scrollbar vertikal daftar. Tanpa ScrollRect: MainMenuUI menggeser listContainer sendiri (juga dengan roda mouse).")] public Scrollbar listScrollbar;
-        [Tooltip("Area terlihat daftar (dipotong RectMask2D). Kosong = induk listContainer.")] public RectTransform listViewport;
-        [Tooltip("Isi daftar (tempat entri dibuat). Tinggi mengikuti isi (Vertical Layout Group + Content Size Fitter).")] public Transform listContainer;
-        public MapListEntryUI listEntryPrefab;
-        [Tooltip("Jumlah kolom entri daftar. Posisi entri dihitung sendiri di dalam listViewport (Layout Group / Content Size Fitter pada listContainer dimatikan).")] public int listColumns = 1;
-        [Tooltip("Jarak antar entri (x = horizontal, y = vertikal) dan padding (kiri/atas).")] public Vector2 listSpacing = new Vector2(8f, 8f);
-        public Vector2 listPadding = new Vector2(8f, 8f);
-        [Tooltip("Satu kolom: lebar entri mengikuti lebar viewport (dikurangi padding). Mati = pakai lebar prefab.")] public bool listStretchWidth = true;
-        public GameObject listEmptyText;
-        public Color selectedEntryColor = UIPalette.HighlightGold;
+        [Tooltip("Area terlihat daftar (dipotong RectMask2D). Kosong = induk listContainer.")] [SerializeField] private RectTransform listViewport;
+        [Tooltip("Isi daftar (tempat entri dibuat). Tinggi mengikuti isi (Vertical Layout Group + Content Size Fitter).")] [SerializeField] private Transform listContainer;
+        [SerializeField] private MapListEntryUI listEntryPrefab;
+        [Tooltip("Jumlah kolom entri daftar. Posisi entri dihitung sendiri di dalam listViewport (Layout Group / Content Size Fitter pada listContainer dimatikan).")] [SerializeField] private int listColumns = 1;
+        [Tooltip("Jarak antar entri (x = horizontal, y = vertikal) dan padding (kiri/atas).")] [SerializeField] private Vector2 listSpacing = new Vector2(8f, 8f);
+        [SerializeField] private Vector2 listPadding = new Vector2(8f, 8f);
+        [Tooltip("Satu kolom: lebar entri mengikuti lebar viewport (dikurangi padding). Mati = pakai lebar prefab.")] [SerializeField] private bool listStretchWidth = true;
+        [SerializeField] private GameObject listEmptyText;
+        [SerializeField] private Color selectedEntryColor = UIPalette.HighlightGold;
 
         [Header("Preview peta besar (klik kanan entri)")]
         public GameObject previewRoot;
-        public Image previewImage;
+        [SerializeField] private Image previewImage;
 
         [Header("Detail (kanan)")]
         public GameObject detailRoot;
-        public TMP_Text mapNameText;
+        [SerializeField] private TMP_Text mapNameText;
         [Tooltip("Di BAWAH nama: peta = \"{0} pemain - {1} x {2}\"; saved game = giliran ke berapa & siapa.")]
-        public TMP_Text mapInfoText;
+        [SerializeField] private TMP_Text mapInfoText;
         [Tooltip("{0} = pemain maksimal, {1} x {2} = ukuran, {3} = tipe peta.")]
-        public string mapInfoFormat = "{0} players max  -  {1} x {2}  -  {3}";
-        public string[] mapKindNames = { "Preset cities", "Random" };
-        public string savedInfoFormat = "Turn {0}  -  Player {1}";
-        [Tooltip("New Skirmish: 2 halaman (pemain -> opsi).")] public DetailLayout skirmishLayout = new DetailLayout();
-        [Tooltip("New SP & Tutorial: 1 halaman, selector terkunci.")] public DetailLayout scenarioLayout = new DetailLayout();
-        [Tooltip("Saved games: 1 halaman, semua terkunci.")] public DetailLayout savedLayout = new DetailLayout();
+        [SerializeField] private string mapInfoFormat = "{0} players max  -  {1} x {2}  -  {3}";
+        [SerializeField] private string[] mapKindNames = { "Preset cities", "Random" };
+        [SerializeField] private string savedInfoFormat = "Turn {0}  -  Player {1}";
+        [Tooltip("New Skirmish: 2 halaman (pemain -> opsi).")] [SerializeField] private DetailLayout skirmishLayout = new DetailLayout();
+        [Tooltip("New SP & Tutorial: 1 halaman, selector terkunci.")] [SerializeField] private DetailLayout scenarioLayout = new DetailLayout();
+        [Tooltip("Saved games: 1 halaman, semua terkunci.")] [SerializeField] private DetailLayout savedLayout = new DetailLayout();
 
         [Header("Icon pemain")]
         public Sprite humanIcon;
-        public Sprite botIcon;
-        public Sprite removeIcon;
-        public Sprite randomFactionIcon;
+        [SerializeField] private Sprite botIcon;
+        [SerializeField] private Sprite removeIcon;
+        [SerializeField] private Sprite randomFactionIcon;
 
         [Header("Tooltip hover")]
         [Tooltip("Objek tooltip (sama seperti tooltip di gameplay: ukuran menyesuaikan teks). Kosong = dibuat otomatis.")]
         public GameObject tooltipRoot;
-        public TMP_Text tooltipText;
-        public Vector2 tooltipOffset = new Vector2(16f, -16f);
+        [SerializeField] private TMP_Text tooltipText;
+        [SerializeField] private Vector2 tooltipOffset = new Vector2(16f, -16f);
 
         [Header("Pesan")]
         public string botUnavailableMessage = "Bot AI is not available yet.";
-        public string minPlayersMessage = "At least 2 players are required.";
-        public string[] spawnNames = { "Same as preset", "Random" };
-        public string noTeamText = "-";
-        public string needTwoTeamsMessage = "There must be at least two different teams.";
+        [SerializeField] private string minPlayersMessage = "At least 2 players are required.";
+        [SerializeField] private string[] spawnNames = { "Same as preset", "Random" };
+        [SerializeField] private string noTeamText = "-";
+        [SerializeField] private string needTwoTeamsMessage = "There must be at least two different teams.";
 
         [Header("Teks pilihan")]
         public string[] fogNames = { "Revealed", "Explored", "Fog of war" };
-        public string[] startingUnitNames = { "Minimal", "Few", "Many" };
-        public string[] startingTechNames = { "None", "Industry level 2", "Industry level 3", "Up to industry level 2", "Up to industry level 3", "Some techs", "Full techs", "Same as preset" };
-        public string[] gameModeNames = { "Elimination", "Generals" };
-        [TextArea] public string[] gameModeTips =
+        [SerializeField] private string[] startingUnitNames = { "Minimal", "Few", "Many" };
+        [SerializeField] private string[] startingTechNames = { "None", "Industry level 2", "Industry level 3", "Up to industry level 2", "Up to industry level 3", "Some techs", "Full techs", "Same as preset" };
+        [SerializeField] private string[] gameModeNames = { "Elimination", "Generals" };
+        [TextArea] [SerializeField] private string[] gameModeTips =
         {
             "Elimination: defeat all enemies (destroy all of their units and key buildings).",
             "Generals: every player gets 1 General (a faction-specific unit) as an extra starting unit. A General can be produced again, but only 1 per player. If a player's General dies, that player loses immediately.",
         };
-        public string randomFactionName = "Random";
-        public string teamFormat = "{0}";
-        public string playerFormat = "Player {0}";
+        [SerializeField] private string randomFactionName = "Random";
+        [SerializeField] private string teamFormat = "{0}";
+        [SerializeField] private string playerFormat = "Player {0}";
 
         private int _sectionIndex = -1;
         private bool _sliding;
@@ -189,7 +189,10 @@ namespace Game.Map
 
         private void OnDestroy() { MenuHoverTip.onShow = null; MenuHoverTip.onHide = null; }
 
-        private static void Wire(Button b, UnityAction a) { if (b != null) b.onClick.AddListener(a); }
+        private static void Wire(Button b, UnityAction a)
+        {
+            if (b != null) b.onClick.AddListener(a);
+        }
 
         private void CaptureRest(GameObject go)
         {
@@ -435,7 +438,11 @@ namespace Game.Map
 #endif
         }
 
-        private void ShowNotice(string msg) { if (notice != null) notice.Show(msg); else GameLog.Info("[MainMenu] " + msg); }
+        private void ShowNotice(string msg)
+        {
+            if (notice != null) notice.Show(msg);
+            else GameLog.Info("[MainMenu] " + msg);
+        }
 
         private void ShowDetail(bool on)
         {
@@ -496,7 +503,10 @@ namespace Game.Map
         }
 
         // ---------------- Daftar kiri ----------------
-        private void HideEntries() { foreach (MapListEntryUI e in _entries) if (e != null) e.gameObject.SetActive(false); }
+        private void HideEntries()
+        {
+            foreach (MapListEntryUI e in _entries) if (e != null) e.gameObject.SetActive(false);
+        }
 
         private MapListEntryUI Entry(int i)
         {
@@ -547,10 +557,10 @@ namespace Game.Map
         }
 
         // Preview besar (logika di MapPreviewViewer). Field Inspector tetap di sini.
-        public Color previewBorderColor = new Color(0.9f, 0.9f, 0.95f, 1f);
-        public float previewBorderWidth = 4f;
-        public Color previewDimColor = new Color(0f, 0f, 0f, 0.75f);
-        public Vector2 previewZoomRange = new Vector2(0.5f, 4f);
+        [SerializeField] private Color previewBorderColor = new Color(0.9f, 0.9f, 0.95f, 1f);
+        [SerializeField] private float previewBorderWidth = 4f;
+        [SerializeField] private Color previewDimColor = new Color(0f, 0f, 0f, 0.75f);
+        [SerializeField] private Vector2 previewZoomRange = new Vector2(0.5f, 4f);
 
         private MapPreviewViewer _preview;
         private MapPreviewViewer Preview
@@ -918,7 +928,12 @@ namespace Game.Map
 
         private string ModeTip(int mode) => gameModeTips != null && mode >= 0 && mode < gameModeTips.Length ? gameModeTips[mode] : null;
 
-        private int ActiveCount() { int n = 0; for (int i = 0; i < _rowCount; i++) if (!_states[i].removed) n++; return n; }
+        private int ActiveCount()
+        {
+            int n = 0;
+            for (int i = 0; i < _rowCount; i++) if (!_states[i].removed) n++;
+            return n;
+        }
 
         private void OnTypeClicked(int i)
         {
@@ -1083,7 +1098,10 @@ namespace Game.Map
         }
 
         private static string Name(string[] a, int i) => a != null && i >= 0 && i < a.Length ? a[i] : i.ToString();
-        private static void Locked(OptionSelector s, string text) { if (s != null) s.Setup(new List<string> { text }, 0, null); }
+        private static void Locked(OptionSelector s, string text)
+        {
+            if (s != null) s.Setup(new List<string> { text }, 0, null);
+        }
 
         // ---------------- Mulai ----------------
         private void StartGame(bool scenario)

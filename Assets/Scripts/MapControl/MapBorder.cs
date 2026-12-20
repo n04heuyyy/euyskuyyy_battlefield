@@ -14,8 +14,8 @@ namespace Game.Map
     [RequireComponent(typeof(LineRenderer))]
     public class MapBorder : MonoBehaviour
     {
-        public GridMapLoader mapLoader;
-        public float lineWidth = 0.1f;
+        [SerializeField] private GridMapLoader mapLoader;
+        [SerializeField] private float lineWidth = 0.1f;
         public Color color = Color.white;
         [Tooltip("Sorting order LineRenderer. Pastikan lebih tinggi dari sorting order kedua Tilemap supaya border terlihat di atas terrain.")]
         public int sortingOrder = 10;

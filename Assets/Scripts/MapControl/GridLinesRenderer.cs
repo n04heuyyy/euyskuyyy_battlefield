@@ -26,7 +26,7 @@ namespace Game.Map
     [RequireComponent(typeof(TilemapRenderer))]
     public class GridLinesRenderer : MonoBehaviour
     {
-        public GridMapLoader mapLoader;
+        [SerializeField] private GridMapLoader mapLoader;
 
         [Tooltip("Warna garis grid. Alpha rendah (misal 0.10-0.15) supaya tipis dan tidak mengganggu.")]
         public Color lineColor = new Color(1f, 1f, 1f, 0.12f);

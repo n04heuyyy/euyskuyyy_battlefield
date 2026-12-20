@@ -33,7 +33,7 @@ namespace Game.Map
         [Tooltip("Lebar health bar dalam satuan dunia (TIDAK terpengaruh skala visual unit).")]
         public float healthBarWidth = 0.8f;
         [Tooltip("Tinggi health bar di atas titik tengah unit, dalam satuan dunia (0.5 = kira-kira di batas atas sel). Naikkan/turunkan sesuai proporsi sprite unit.")]
-        public float healthBarOffsetY = 0.5f;
+        [SerializeField] private float healthBarOffsetY = 0.5f;
 
         private UnitDefinition _definition;
         private bool _facingRight = true;
@@ -342,7 +342,7 @@ namespace Game.Map
         // ---------------- Unit yang sudah terpakai giliran ini digelapkan sedikit ----------------
         [Header("Unit Terpakai")]
         [Tooltip("Kecerahan sprite unit yang tidak punya gerak/aksi tersisa pada gilirannya (1 = tanpa efek).")]
-        [Range(0.3f, 1f)] public float spentBrightness = 0.65f;
+        [Range(0.3f, 1f)] [SerializeField] private float spentBrightness = 0.65f;
         private bool _spentTinted;
         private Color _preSpentColor, _spentAppliedColor;
 

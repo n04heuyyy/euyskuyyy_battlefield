@@ -52,7 +52,10 @@ namespace Game.Map
             if (notify) _changed?.Invoke(_index);
         }
 
-        private void Refresh() { if (label != null) label.text = _index >= 0 && _index < _names.Count ? _names[_index] : ""; }
+        private void Refresh()
+        {
+            if (label != null) label.text = _index >= 0 && _index < _names.Count ? _names[_index] : "";
+        }
 
         /// <summary>Terkunci: tombol prev/next disembunyikan (hanya teks nilai yang tampil).</summary>
         public void SetLocked(bool locked)
