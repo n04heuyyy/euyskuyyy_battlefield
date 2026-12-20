@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec0c68aa916984e45ae4d731e6ef43f9, type: 3}
+  m_Name: Zis2 57mm AT
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.UnitDefinition
+  id: zis2_57mm
+  displayName: M1943 57mm AT
+  teamSprites:
+  - {fileID: 21300000, guid: 17844fe1c78603f4094eed4498145858, type: 3}
+  - {fileID: 21300000, guid: d0f1f56d6d963a54892d5c64e93ad7f7, type: 3}
+  - {fileID: 21300000, guid: c67ca0e8e87ae12478e78d60c870ced6, type: 3}
+  - {fileID: 21300000, guid: 7e0d15dfb47d0fc428561b11a69cfaa9, type: 3}
+  targetClass: 11
+  cost: 2
+  maxHp: 12
+  visionRange: 3
+  mendAffinityPercent: 100
+  speed: 1
+  power:
+    damagePerHit: 13
+    attackCount: 1
+    weapon: {fileID: 11400000, guid: ac5b6067d4a5739459c244ff25903b9d, type: 2}
+    minAttackRange: 1
+    maxAttackRange: 1
+    missChancePercent: 0
+    hasAreaOfEffect: 0
+    areaOfEffectRadius: 1
+    areaOfEffectDamagePercent: 50
+  repairPower: 0
+  healPower: 0
+  constructAffinityPercent: 100
+  builderBuildingIds: []
+  requiredTechnologies:
+  - {fileID: 11400000, guid: cb0024c5e6bdcdb4d959f7f5fe23a3f1, type: 2}
+  upgradeTo:
+  - {fileID: 11400000, guid: 49f63c888dbee1243b2a3f614b9221b9, type: 2}
+  isEngineer: 0
+  detectsHidden: 0
+  detectRange: 2
+  specialAbilities: []
+  buildableBuildings: []
+  productionTurns: 2
+  garrisonCapacity: 0
+  allowAttackFromInside: 0
+  useSecondaryTargetClass: 0
+  secondaryTargetClass: 11
+  transportable: 1
+  canCaptureBuildings: 0
+  movementUsesAction: 0
+  firstStrike: 0
+  noCounterAttack: 1
+  cannotBeCountered: 1
+  isStealthUnit: 0
+  detectsStealthUnits: 0
+  canInspectContents: 0
+  canResetProduction: 0
+  activeEffects: []
+  roleTags: 00000000i
+  armor:
+    vsNormal: 0
+    vsExplosive: 0

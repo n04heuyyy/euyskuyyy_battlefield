@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec0c68aa916984e45ae4d731e6ef43f9, type: 3}
+  m_Name: Climet CB85
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.UnitDefinition
+  id: climet_cb85
+  displayName: Climet CB85
+  teamSprites:
+  - {fileID: 21300000, guid: c4147c20adf6fb943bfd292d86303371, type: 3}
+  - {fileID: 21300000, guid: 1b4cfcc8b71bff141a25ccc65c33d190, type: 3}
+  - {fileID: 21300000, guid: 717fa713f053d3a42bb77d6d607cb124, type: 3}
+  - {fileID: 21300000, guid: 8a651336bec9f1f4baeb3ce5225fb8b9, type: 3}
+  teamSpritesLoaded: []
+  targetClass: 8
+  cost: 6
+  maxHp: 65
+  visionRange: 4
+  mendAffinityPercent: 100
+  speed: 4
+  power:
+    damagePerHit: 33
+    attackCount: 1
+    weapon: {fileID: 11400000, guid: 6d2d1fe33f86fb345b048f5e510a0a81, type: 2}
+    minAttackRange: 1
+    maxAttackRange: 2
+    missChancePercent: 0
+    hasAreaOfEffect: 0
+    areaOfEffectRadius: 1
+    areaOfEffectDamagePercent: 50
+  repairPower: 0
+  healPower: 0
+  constructAffinityPercent: 100
+  moveSound: {fileID: 0}
+  moveSoundAlt: {fileID: 0}
+  moveVolume: 0.8
+  selectSound: {fileID: 0}
+  builderBuildingIds: []
+  requiredTechnologies:
+  - {fileID: 11400000, guid: faf57df35b4ed2541a115ae295856884, type: 2}
+  - {fileID: 11400000, guid: 30bef168e82e2ca4695bb608baabe981, type: 2}
+  - {fileID: 11400000, guid: 0b3207a5d8c088f4fb8f96e705f21982, type: 2}
+  upgradeTo: []
+  specialAbilities: []
+  buildableBuildings: []
+  garrisonCapacity: 0
+  allowAttackFromInside: 0
+  cargoRule: 1
+  useSecondaryTargetClass: 0
+  secondaryTargetClass: 7
+  transportable: 0
+  uniqueUnit: 0
+  supplyTurns: 0
+  canCaptureBuildings: 0
+  movementUsesAction: 0
+  firstStrike: 0
+  noCounterAttack: 0
+  cannotBeCountered: 0
+  isStealthUnit: 0
+  detectsStealthUnits: 0
+  canInspectContents: 0
+  activeEffects: []
+  roleTags: 
+  armor:
+    vsNormal: 14
+    vsExplosive: 10

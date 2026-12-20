@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec0c68aa916984e45ae4d731e6ef43f9, type: 3}
+  m_Name: Thonk 34T-85
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.UnitDefinition
+  id: thonk_34t_85
+  displayName: Thonk 34T-85
+  teamSprites:
+  - {fileID: 21300000, guid: b3ce4e68ec4c761479864fec8a81741a, type: 3}
+  - {fileID: 21300000, guid: fa459ef54fcfc684db8a8d40dc1f3fb5, type: 3}
+  - {fileID: 21300000, guid: 2ddc698432704184ba71204b6bef1193, type: 3}
+  - {fileID: 21300000, guid: 98099940963595f438d288237a7876d4, type: 3}
+  teamSpritesLoaded: []
+  targetClass: 7
+  cost: 4
+  maxHp: 45
+  visionRange: 4
+  mendAffinityPercent: 100
+  speed: 5
+  power:
+    damagePerHit: 33
+    attackCount: 1
+    weapon: {fileID: 11400000, guid: 414e051e5ed981343a10daf722fa292f, type: 2}
+    minAttackRange: 1
+    maxAttackRange: 1
+    missChancePercent: 0
+    hasAreaOfEffect: 0
+    areaOfEffectRadius: 1
+    areaOfEffectDamagePercent: 50
+  repairPower: 0
+  healPower: 0
+  constructAffinityPercent: 100
+  builderBuildingIds: []
+  requiredTechnologies:
+  - {fileID: 11400000, guid: faf57df35b4ed2541a115ae295856884, type: 2}
+  - {fileID: 11400000, guid: 94334e068eabd6c44b1d3e0616f88a42, type: 2}
+  upgradeTo: []
+  specialAbilities: []
+  buildableBuildings:
+  - {fileID: 11400000, guid: e706c43b47915724e95241b96f223653, type: 2}
+  - {fileID: 11400000, guid: 902b310f0422461408188d15028dcc2f, type: 2}
+  garrisonCapacity: 0
+  allowAttackFromInside: 0
+  useSecondaryTargetClass: 0
+  secondaryTargetClass: 7
+  transportable: 0
+  canCaptureBuildings: 0
+  movementUsesAction: 0
+  firstStrike: 0
+  noCounterAttack: 0
+  cannotBeCountered: 0
+  isStealthUnit: 0
+  detectsStealthUnits: 0
+  canInspectContents: 0
+  canResetProduction: 0
+  activeEffects: []
+  roleTags: 
+  armor:
+    vsNormal: 9
+    vsExplosive: 6

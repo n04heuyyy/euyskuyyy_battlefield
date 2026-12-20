@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 83fc9f52f45f93147b8965e3bc88c722, type: 3}
+  m_Name: GameAudioSettings
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.GameAudioSettings
+  moveInfantry:
+  - {fileID: 8300000, guid: ec62fb269feb4d642bda5fe043cedbeb, type: 3}
+  - {fileID: 8300000, guid: 3446c3e956bdad545b922ba4ed7aac51, type: 3}
+  moveTank:
+  - {fileID: 8300000, guid: d2728be3ada52b64c8579a2c6bdadbdf, type: 3}
+  moveArtillery:
+  - {fileID: 8300000, guid: d2728be3ada52b64c8579a2c6bdadbdf, type: 3}
+  moveVehicle:
+  - {fileID: 8300000, guid: 63df0afa50297a94f861669bcef61b20, type: 3}
+  moveVolume: 0.8
+  sfxPitchMin: 0.95
+  sfxPitchMax: 1.05
+  sfxVolumeJitter: 0
+  selectUnit:
+  - {fileID: 8300000, guid: 029e3b4bacbc67c4f918edcb94bed76a, type: 3}
+  selectBuilding:
+  - {fileID: 8300000, guid: eb0dd6b66bf34b6468c2090e1005b2fe, type: 3}
+  selectVolume: 1
+  waypointOnSound:
+  - {fileID: 8300000, guid: 47a41dd76fbb29a49a75ad658a3a0718, type: 3}
+  waypointOffSound:
+  - {fileID: 8300000, guid: ef878fcb59284f34689d576438715e25, type: 3}
+  waypointVolume: 0.8
+  captureSound:
+  - {fileID: 8300000, guid: 7e2ef2feb1522684e864f6ecd7cc06e9, type: 3}
+  captureVolume: 1

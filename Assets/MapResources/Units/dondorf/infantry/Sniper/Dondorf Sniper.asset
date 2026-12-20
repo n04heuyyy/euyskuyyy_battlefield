@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec0c68aa916984e45ae4d731e6ef43f9, type: 3}
+  m_Name: Dondorf Sniper
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.UnitDefinition
+  id: don_sniper
+  displayName: Dondorf Sniper
+  teamSprites:
+  - {fileID: 21300000, guid: e0e0c09460a93e0488e5ff341ffc3eeb, type: 3}
+  - {fileID: 21300000, guid: b94837268d629db439337c740b2858d7, type: 3}
+  - {fileID: 21300000, guid: a58b894ae13a54c48a64dab0d9953d13, type: 3}
+  - {fileID: 21300000, guid: 403fda40aaa6a2e4da88d58da2725175, type: 3}
+  teamSpritesLoaded: []
+  targetClass: 0
+  cost: 3
+  maxHp: 25
+  visionRange: 5
+  mendAffinityPercent: 100
+  speed: 3
+  power:
+    damagePerHit: 4.5
+    attackCount: 1
+    weapon: {fileID: 11400000, guid: 20e0380fe376ee8449620b81417723e2, type: 2}
+    minAttackRange: 1
+    maxAttackRange: 2
+    missChancePercent: 0
+    hasAreaOfEffect: 0
+    areaOfEffectRadius: 1
+    areaOfEffectDamagePercent: 100
+  repairPower: 0
+  healPower: 0
+  constructAffinityPercent: 100
+  builderBuildingIds: []
+  requiredTechnologies: []
+  upgradeTo: []
+  specialAbilities: []
+  buildableBuildings: []
+  garrisonCapacity: 0
+  allowAttackFromInside: 0
+  useSecondaryTargetClass: 1
+  secondaryTargetClass: 17
+  transportable: 0
+  canCaptureBuildings: 0
+  movementUsesAction: 0
+  firstStrike: 1
+  noCounterAttack: 0
+  cannotBeCountered: 0
+  isStealthUnit: 1
+  detectsStealthUnits: 1
+  canInspectContents: 0
+  activeEffects: []
+  roleTags: 01000000i
+  armor:
+    vsNormal: 0
+    vsExplosive: 0

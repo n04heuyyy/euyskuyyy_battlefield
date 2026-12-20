@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec0c68aa916984e45ae4d731e6ef43f9, type: 3}
+  m_Name: Wesep 105mm SPG
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.UnitDefinition
+  id: wesep_spg
+  displayName: Wesep 105mm SPG
+  teamSprites:
+  - {fileID: 21300000, guid: 1c1e1c820aa46a24aa8821471b124d1e, type: 3}
+  - {fileID: 21300000, guid: e6c1c55f0177b7f429ebf114ace8e3e1, type: 3}
+  - {fileID: 21300000, guid: 7c2da119c9289dd4b82a22f8402a27af, type: 3}
+  - {fileID: 21300000, guid: 65b7effd705d2b1458921ec1382c2587, type: 3}
+  targetClass: 12
+  cost: 3
+  maxHp: 19
+  visionRange: 4
+  mendAffinityPercent: 100
+  speed: 4
+  power:
+    damagePerHit: 11
+    attackCount: 1
+    weapon: {fileID: 11400000, guid: a7936cd9609dd7f408576e91bfefad40, type: 2}
+    minAttackRange: 1
+    maxAttackRange: 3
+    missChancePercent: 20
+    hasAreaOfEffect: 1
+    areaOfEffectRadius: 1
+    areaOfEffectDamagePercent: 25
+  repairPower: 0
+  healPower: 0
+  constructAffinityPercent: 100
+  builderBuildingIds: []
+  requiredTechnologies:
+  - {fileID: 11400000, guid: faf57df35b4ed2541a115ae295856884, type: 2}
+  upgradeTo: []
+  isEngineer: 0
+  detectsHidden: 0
+  detectRange: 2
+  specialAbilities: []
+  buildableBuildings: []
+  productionTurns: 2
+  garrisonCapacity: 0
+  allowAttackFromInside: 0
+  useSecondaryTargetClass: 1
+  secondaryTargetClass: 6
+  transportable: 0
+  canCaptureBuildings: 0
+  movementUsesAction: 0
+  firstStrike: 0
+  noCounterAttack: 1
+  cannotBeCountered: 0
+  isStealthUnit: 0
+  detectsStealthUnits: 0
+  canInspectContents: 0
+  canResetProduction: 0
+  activeEffects: []
+  roleTags: 01000000i
+  armor:
+    vsNormal: 2
+    vsExplosive: 2

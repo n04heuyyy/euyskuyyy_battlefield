@@ -1,0 +1,97 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec924af5780adca4d8092fb051de645d, type: 3}
+  m_Name: Dondorf Tank Factory
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.BuildingDefinition
+  id: don_tankf
+  displayName: Dondorf Tank Factory
+  teamSprites:
+  - {fileID: 21300000, guid: 796f00526195d0e4482abfb9f0fc66f4, type: 3}
+  - {fileID: 21300000, guid: ffe08411a4df33a49a7e485f5b522dc6, type: 3}
+  - {fileID: 21300000, guid: 064738350d122394ea602db0defeaac6, type: 3}
+  - {fileID: 21300000, guid: 599b3098ebe456045b8085982810eb3f, type: 3}
+  teamSpritesLoaded:
+  - {fileID: 21300000, guid: 5a93f179507e7b5478c0f82b819512a4, type: 3}
+  - {fileID: 21300000, guid: 4932fe7e35c5990498805e1ac0a25cb5, type: 3}
+  - {fileID: 21300000, guid: e636a2c97b7b0e64a86513f58494d5fb, type: 3}
+  - {fileID: 21300000, guid: ffc3b4749959c4d4e9bbbcaf5b6be497, type: 3}
+  targetClass: 9
+  maxHp: 80
+  cost: 6
+  constructAffinityPercent: 350
+  mendAffinityPercent: 80
+  healRate: 25
+  mendRate: 10
+  teamSpritesUnderConstruction:
+  - {fileID: 21300000, guid: 796f00526195d0e4482abfb9f0fc66f4, type: 3}
+  - {fileID: 21300000, guid: ffe08411a4df33a49a7e485f5b522dc6, type: 3}
+  - {fileID: 21300000, guid: 064738350d122394ea602db0defeaac6, type: 3}
+  - {fileID: 21300000, guid: 599b3098ebe456045b8085982810eb3f, type: 3}
+  power:
+    damagePerHit: 0
+    attackCount: 1
+    weapon: {fileID: 0}
+    minAttackRange: 1
+    maxAttackRange: 1
+    missChancePercent: 0
+    hasAreaOfEffect: 0
+    areaOfEffectRadius: 1
+    areaOfEffectDamagePercent: 50
+  visionRange: 3
+  countsTowardBuildingLimit: 1
+  countsForSurvival: 1
+  useSecondaryTargetClass: 0
+  secondaryTargetClass: 19
+  isBridge: 0
+  infantryOnlyPassable: 0
+  canBeCaptured: 0
+  canProduceUnits: 1
+  producibleUnits:
+  - {fileID: 11400000, guid: 0fad20e57ac870049984ab977e7bd122, type: 2}
+  - {fileID: 11400000, guid: 3ceff36130c027744910969575a08e83, type: 2}
+  - {fileID: 11400000, guid: 8d8c8abe818073f4e8d90e62fafe1bc8, type: 2}
+  - {fileID: 11400000, guid: ec50bf15df0253e48b547b19e94162c6, type: 2}
+  - {fileID: 11400000, guid: 24d3faf12da291b4bacb73790fd1fbdd, type: 2}
+  - {fileID: 11400000, guid: 7c779ebfd91e2f04686892357349bcdb, type: 2}
+  - {fileID: 11400000, guid: bd86de8cfca05b5428d16769f029227b, type: 2}
+  - {fileID: 11400000, guid: 7f0a8501ed540c54c87c95d3af835e44, type: 2}
+  - {fileID: 11400000, guid: a6045842e0e248c41afefe91db96e6f5, type: 2}
+  - {fileID: 11400000, guid: e0a6bc481e4d8384e8a78f2737e1d015, type: 2}
+  - {fileID: 11400000, guid: 2113ea564da0b2e4ca75b3c9f96556c1, type: 2}
+  - {fileID: 11400000, guid: 32854cde1c2e06047a076fe5e921b34f, type: 2}
+  - {fileID: 11400000, guid: 4b691c78ce66c8147b9a54bcad9ddd84, type: 2}
+  - {fileID: 11400000, guid: ec1221414e840554db4163d2336513b6, type: 2}
+  - {fileID: 11400000, guid: 1782de85b61acdc489a5bf7c09659937, type: 2}
+  - {fileID: 11400000, guid: 7049c02c2f306f54cb38bba29835f6fb, type: 2}
+  - {fileID: 11400000, guid: 97530ff579b1d3543a470ef0ecfc1953, type: 2}
+  - {fileID: 11400000, guid: 0588b61e8b25a184c839affd9c12220e, type: 2}
+  - {fileID: 11400000, guid: 76284f74c3f06e241a184bde86bb65ce, type: 2}
+  - {fileID: 11400000, guid: 9528bccfe2667bd4398ffe7224bda199, type: 2}
+  - {fileID: 11400000, guid: 62c3f04b34fbd28489d59980ec7b4d3a, type: 2}
+  - {fileID: 11400000, guid: 1928a594b7bd8af428e08b4ed2832aa6, type: 2}
+  - {fileID: 11400000, guid: 4f63673bf0db9b142b99b74b573c31f6, type: 2}
+  - {fileID: 11400000, guid: accf448f7f961f54da04c3ed45eb35bf, type: 2}
+  - {fileID: 11400000, guid: a8a46d80b8a2e76499037f583ac19812, type: 2}
+  - {fileID: 11400000, guid: 1ed16a4770bf25d4f8a333c8cbda3657, type: 2}
+  - {fileID: 11400000, guid: 9fe960741ef04cc4d99a387272bf0e50, type: 2}
+  - {fileID: 11400000, guid: 2c90cb2f2368b614ba3140acf057966f, type: 2}
+  garrisonCapacity: 3
+  allowAttackFromInside: 0
+  cargoRule: 2
+  armor:
+    vsNormal: 4
+    vsExplosive: 4
+  isMine: 0
+  mineDamage: 10
+  mineDamageType: 1
+  hiddenFromEnemies: 1
+  canCounterAttack: 0

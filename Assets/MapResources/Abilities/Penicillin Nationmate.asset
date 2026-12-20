@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b6c60c47c74c414d9744a353346f8eb, type: 3}
+  m_Name: Penicillin Nationmate
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.AbilityDefinition
+  id: penicillin_ntm
+  displayName: Penicillin Nationmate
+  description: Applies penicillin to infantry.
+  icon: {fileID: 21300000, guid: ef03dc2869e9559498d42635833af696, type: 3}
+  showFlight: 1
+  flightSize: 0.5
+  flightSeconds: 0.5
+  flightConstantSpeed: 0
+  flightSpeed: 10
+  flightArc: 0
+  flightArcHeight: 1
+  hitFrames: []
+  hitFps: 14
+  hitSize: 0.8
+  requiredTechnology: {fileID: 11400000, guid: 6a0d808a6dcd0df4293d1b20ffc05a23, type: 2}
+  minRange: 1
+  maxRange: 1
+  allowSelf: 1
+  durationTurns: 0
+  cooldownTurns: 4
+  consumesAction: 1
+  consumesCaster: 0
+  targetTeam: 1
+  allowedTargets: 00000000i
+  targetEffectLine1: Applies Penicillin effect for 3 turns
+  targetEffectLine2: Can be used on own/ally Infantry including self
+  kind: 2
+  buildingToPlace: {fileID: 0}
+  allowedBuildingIds: []
+  power:
+    damagePerHit: 1
+    attackCount: 1
+    weapon: {fileID: 0}
+    minAttackRange: 1
+    maxAttackRange: 1
+    missChancePercent: 0
+    hasAreaOfEffect: 0
+    areaOfEffectRadius: 1
+    areaOfEffectDamagePercent: 50
+  ignoreArmor: 0
+  healAmount: 0
+  healPercentOfMaxHp: 0
+  statusEffect:
+    id: penicillin
+    displayName: Penicillin
+    description: 
+    durationTurns: 3
+    visionDelta: 0
+    armorNormalDelta: 1
+    armorExplosiveDelta: 1
+    powerDelta: 0
+    speedDelta: 0
+    maxHpPercentDelta: 25
+    healPercentOfMaxHpOnApply: 20
+    extraActions: 0
+    survivesLethalAtOne: 1
+    excludeEngineers: 0
+    burnPercentOfMaxHp: 0
+    affectedClasses: 00000000i
+    icon: {fileID: 21300000, guid: ef03dc2869e9559498d42635833af696, type: 3}

@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec0c68aa916984e45ae4d731e6ef43f9, type: 3}
+  m_Name: Dondorf Riflemen
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.UnitDefinition
+  id: don_rifle
+  displayName: Dondorf Riflemen
+  teamSprites:
+  - {fileID: 21300000, guid: 64938cdbf422ad14ba8822c7829ce946, type: 3}
+  - {fileID: 21300000, guid: 2384b259b683a3c4fbca23863dbe4d69, type: 3}
+  - {fileID: 21300000, guid: aed915571fa47fc44876c7bfdf3f5c45, type: 3}
+  - {fileID: 21300000, guid: 314705d7c1866cb4daaadbd122b50820, type: 3}
+  teamSpritesLoaded: []
+  targetClass: 0
+  cost: 2
+  maxHp: 32
+  visionRange: 4
+  mendAffinityPercent: 100
+  speed: 3
+  power:
+    damagePerHit: 5
+    attackCount: 1
+    weapon: {fileID: 11400000, guid: 9ce6b665387a4df409087c945efeedfa, type: 2}
+    minAttackRange: 1
+    maxAttackRange: 1
+    missChancePercent: 0
+    hasAreaOfEffect: 0
+    areaOfEffectRadius: 1
+    areaOfEffectDamagePercent: 100
+  repairPower: 5
+  healPower: 0
+  constructAffinityPercent: 100
+  moveSound: {fileID: 0}
+  moveVolume: 0.8
+  builderBuildingIds: []
+  requiredTechnologies: []
+  upgradeTo: []
+  specialAbilities:
+  - {fileID: 11400000, guid: 34b060ecea7810941a84f6b7cdd8a6cb, type: 2}
+  buildableBuildings: []
+  garrisonCapacity: 0
+  allowAttackFromInside: 0
+  cargoRule: 1
+  useSecondaryTargetClass: 0
+  secondaryTargetClass: 15
+  transportable: 0
+  canCaptureBuildings: 1
+  movementUsesAction: 0
+  firstStrike: 0
+  noCounterAttack: 0
+  cannotBeCountered: 0
+  isStealthUnit: 0
+  detectsStealthUnits: 0
+  canInspectContents: 0
+  activeEffects: []
+  roleTags: 
+  armor:
+    vsNormal: 0
+    vsExplosive: 0

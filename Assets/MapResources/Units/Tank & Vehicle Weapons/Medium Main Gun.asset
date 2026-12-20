@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca93885c62e927945a302f4111d8eb44, type: 3}
+  m_Name: Medium Main Gun
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.WeaponDefinition
+  id: M_MainGun
+  damageType: 0
+  bonuses:
+  - targetClass: 0
+    bonusPercent: 20
+  - targetClass: 1
+    bonusPercent: 20
+  - targetClass: 6
+    bonusPercent: 10
+  - targetClass: 7
+    bonusPercent: 25
+  - targetClass: 8
+    bonusPercent: 50
+  - targetClass: 9
+    bonusPercent: 25
+  - targetClass: 10
+    bonusPercent: 100
+  fireSound: {fileID: 8300000, guid: 71a1ea60007bd7246b2eaedbde5392ee, type: 3}
+  fireVolume: 1
+  fireLeadSeconds: 0.35
+  impactSound: {fileID: 8300000, guid: 4956c6ffbe272d6469a78769075235fa, type: 3}
+  impactVolume: 1
+  visual:
+    lunge: 0
+    lungeDistance: 0.35
+    lungeSeconds: 0.22
+    attackFrames:
+    - {fileID: 21300000, guid: d1433f2cb0b704b4c982c9e5a70d139a, type: 3}
+    attackFps: 12
+    attackSize: 1
+    attackTravels: 1
+    attackSeconds: 0.4
+    constantSpeed: 0
+    attackSpeed: 3
+    attackArc: 0
+    arcHeight: 1
+    rotateToDirection: 1
+    rotationOffset: 0
+    muzzleOffset: 0.4
+    muzzleSeconds: 0.15
+    hitFrames: []
+    hitFps: 14
+    hitSize: 0.8
+  appliedEffects: []

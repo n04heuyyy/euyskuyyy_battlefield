@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d65f71fc78ac82841bcf20fe975ec6cb, type: 3}
+  m_Name: Tree4B
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.TerrainObjectDefinition
+  id: tree4b
+  category: Forests
+  previewColor: {r: 0.46274513, g: 0.9294118, b: 0.43921572, a: 0}
+  sprite: {fileID: 21300000, guid: 8738485f15d98f747909e662b2d270b9, type: 3}
+  connectToNeighbors: 0
+  cornerSprite: {fileID: 0}
+  teeSprite: {fileID: 0}
+  crossSprite: {fileID: 0}
+  endSprite: {fileID: 0}
+  connectRotationOffset: 0
+  removable: 1
+  clearedTerrainId: 
+  buildable: 0
+  displayName: 
+  constructPoints: 1
+  constructAffinityPercent: 100
+  defaultPassability: 0
+  defaultMoveCostMultiplier: 1
+  defaultArmorModifier: 1
+  defaultArmorExplosiveModifier: 1
+  defaultVisionModifier: -1
+  categoryModifiers:
+  - category: 0
+    canEnter: 1
+    moveCostMultiplier: 1
+    armorModifier: 1
+    armorExplosiveModifier: 1
+    visionModifier: -1
+  - category: 2
+    canEnter: 1
+    moveCostMultiplier: 2
+    armorModifier: 1
+    armorExplosiveModifier: 1
+    visionModifier: -1
+  restrictBuildableTypes: 1
+  allowedBuildingIds:
+  - sandbag_bunker
+  - concrete_bunker
+  - bunker_complex
+  - land_mines
+  - hedgehog
+  - terrain_clearing

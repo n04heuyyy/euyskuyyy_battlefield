@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a165939a4b60e149a102d52ccdf98e9, type: 3}
+  m_Name: To Stuck IV
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.TechnologyDefinition
+  id: to_stuck_iv
+  displayName: To Stuck IV
+  description: Upgrade to Stuck IV
+  icon: {fileID: 21300000, guid: 38630fd89ed6d384ea0e18d77498826f, type: 3}
+  researchTurns: 3
+  isIndustryLevel: 0
+  industryLevel: 1
+  prerequisiteTechnologies:
+  - {fileID: 11400000, guid: faf57df35b4ed2541a115ae295856884, type: 2}
+  - {fileID: 11400000, guid: 5072224beb4181a4a95d5b8c854d0b1c, type: 2}
+  researchBuildingIds:
+  - don_tankf
+  unitUpgrades:
+  - from: {fileID: 11400000, guid: 1928a594b7bd8af428e08b4ed2832aa6, type: 2}
+    to: {fileID: 11400000, guid: 4f63673bf0db9b142b99b74b573c31f6, type: 2}
+  unlocksAbilityId: 

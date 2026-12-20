@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec924af5780adca4d8092fb051de645d, type: 3}
+  m_Name: Terrain Clearing
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.BuildingDefinition
+  id: tclear
+  displayName: Terrain Clearing
+  teamSprites:
+  - {fileID: 21300000, guid: 254c5a11680c03149ba874c06166e69b, type: 3}
+  - {fileID: 21300000, guid: b5a5b36b41e053847ad96b1a1d95e56c, type: 3}
+  - {fileID: 21300000, guid: 6599cefda0d77054c80a859675362f7f, type: 3}
+  - {fileID: 21300000, guid: 01cebb15f2b9b2d46a5e12e341c31f8c, type: 3}
+  teamSpritesLoaded: []
+  targetClass: 9
+  maxHp: 20
+  selectSound: {fileID: 0}
+  cost: 3
+  constructAffinityPercent: 180
+  mendAffinityPercent: 180
+  healRate: 0
+  mendRate: 0
+  teamSpritesUnderConstruction:
+  - {fileID: 21300000, guid: 254c5a11680c03149ba874c06166e69b, type: 3}
+  - {fileID: 21300000, guid: b5a5b36b41e053847ad96b1a1d95e56c, type: 3}
+  - {fileID: 21300000, guid: 6599cefda0d77054c80a859675362f7f, type: 3}
+  - {fileID: 21300000, guid: 01cebb15f2b9b2d46a5e12e341c31f8c, type: 3}
+  power:
+    damagePerHit: 0
+    attackCount: 1
+    weapon: {fileID: 0}
+    minAttackRange: 1
+    maxAttackRange: 1
+    missChancePercent: 0
+    hasAreaOfEffect: 0
+    areaOfEffectRadius: 1
+    areaOfEffectDamagePercent: 50
+  visionRange: 0
+  countsTowardBuildingLimit: 0
+  countsForSurvival: 0
+  useSecondaryTargetClass: 0
+  secondaryTargetClass: 11
+  isBridge: 0
+  requiredTechnologies: []
+  upgradeTo: []
+  clearsTerrainObject: 1
+  becomesTerrainObject: {fileID: 0}
+  infantryOnlyPassable: 0
+  canBeCaptured: 0
+  canProduceUnits: 0
+  producibleUnits: []
+  garrisonCapacity: 0
+  allowAttackFromInside: 0
+  cargoRule: 2
+  armor:
+    vsNormal: 0
+    vsExplosive: 5
+  isMine: 0
+  mineDamage: 10
+  mineDamageType: 1
+  hiddenFromEnemies: 0
+  canCounterAttack: 0

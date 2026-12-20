@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a165939a4b60e149a102d52ccdf98e9, type: 3}
+  m_Name: To Taigir I E
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.TechnologyDefinition
+  id: to_taigir_i_e
+  displayName: To Taigir I E
+  description: Upgrade to Taigir I Spek. E
+  icon: {fileID: 21300000, guid: c60aabe02f93c034c96e475129ed9c94, type: 3}
+  researchTurns: 3
+  isIndustryLevel: 0
+  industryLevel: 1
+  prerequisiteTechnologies:
+  - {fileID: 11400000, guid: faf57df35b4ed2541a115ae295856884, type: 2}
+  researchBuildingIds:
+  - don_tankf
+  unitUpgrades:
+  - from: {fileID: 11400000, guid: 1782de85b61acdc489a5bf7c09659937, type: 2}
+    to: {fileID: 11400000, guid: 7049c02c2f306f54cb38bba29835f6fb, type: 2}
+  unlocksAbilityId: 

@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec0c68aa916984e45ae4d731e6ef43f9, type: 3}
+  m_Name: Climet CB1 M1940
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.UnitDefinition
+  id: climet_cb1_m1940
+  displayName: Climet CB1 model 1940
+  teamSprites:
+  - {fileID: 21300000, guid: e487407ae3cc93549a2830f038df86c5, type: 3}
+  - {fileID: 21300000, guid: 12db2f0695079f0498fa0dd9616bba31, type: 3}
+  - {fileID: 21300000, guid: a556399898826714382fa4423dccb241, type: 3}
+  - {fileID: 21300000, guid: 88d8e0c15e6e4f046bb6a99bac260d29, type: 3}
+  teamSpritesLoaded: []
+  targetClass: 8
+  cost: 6
+  maxHp: 58
+  visionRange: 4
+  mendAffinityPercent: 100
+  speed: 4
+  power:
+    damagePerHit: 25
+    attackCount: 1
+    weapon: {fileID: 11400000, guid: 6d2d1fe33f86fb345b048f5e510a0a81, type: 2}
+    minAttackRange: 1
+    maxAttackRange: 2
+    missChancePercent: 0
+    hasAreaOfEffect: 0
+    areaOfEffectRadius: 1
+    areaOfEffectDamagePercent: 50
+  repairPower: 0
+  healPower: 0
+  constructAffinityPercent: 100
+  moveSound: {fileID: 0}
+  moveSoundAlt: {fileID: 0}
+  moveVolume: 0.8
+  selectSound: {fileID: 0}
+  builderBuildingIds: []
+  requiredTechnologies:
+  - {fileID: 11400000, guid: 30bef168e82e2ca4695bb608baabe981, type: 2}
+  upgradeTo:
+  - {fileID: 11400000, guid: c94b9cdc171877647a3b53e71a615b9b, type: 2}
+  specialAbilities: []
+  buildableBuildings: []
+  garrisonCapacity: 0
+  allowAttackFromInside: 0
+  cargoRule: 1
+  useSecondaryTargetClass: 0
+  secondaryTargetClass: 7
+  transportable: 0
+  uniqueUnit: 0
+  supplyTurns: 0
+  canCaptureBuildings: 0
+  movementUsesAction: 0
+  firstStrike: 0
+  noCounterAttack: 0
+  cannotBeCountered: 0
+  isStealthUnit: 0
+  detectsStealthUnits: 0
+  canInspectContents: 0
+  activeEffects: []
+  roleTags: 
+  armor:
+    vsNormal: 6
+    vsExplosive: 4

@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec0c68aa916984e45ae4d731e6ef43f9, type: 3}
+  m_Name: Cuscha 100CU
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.UnitDefinition
+  id: cuscha_100cu
+  displayName: Cuscha 100CU
+  teamSprites:
+  - {fileID: 21300000, guid: 6988cf028048a474c93afcf17c9a8a15, type: 3}
+  - {fileID: 21300000, guid: f4db32bebac2f8e47bb324fb0c296691, type: 3}
+  - {fileID: 21300000, guid: 2f9720e663406344baed1e30f5cc65d6, type: 3}
+  - {fileID: 21300000, guid: a0cf38ff5e99d2043abcd800943b949c, type: 3}
+  teamSpritesLoaded: []
+  targetClass: 7
+  cost: 4
+  maxHp: 44
+  visionRange: 4
+  mendAffinityPercent: 100
+  speed: 4
+  power:
+    damagePerHit: 30
+    attackCount: 1
+    weapon: {fileID: 11400000, guid: 72c41cb8555a5434cb3d419d713123ae, type: 2}
+    minAttackRange: 1
+    maxAttackRange: 1
+    missChancePercent: 0
+    hasAreaOfEffect: 0
+    areaOfEffectRadius: 1
+    areaOfEffectDamagePercent: 50
+  repairPower: 0
+  healPower: 0
+  constructAffinityPercent: 100
+  builderBuildingIds: []
+  requiredTechnologies:
+  - {fileID: 11400000, guid: faf57df35b4ed2541a115ae295856884, type: 2}
+  - {fileID: 11400000, guid: 401d7c2e866eefa4f97444bdc4cb1f75, type: 2}
+  upgradeTo: []
+  specialAbilities: []
+  buildableBuildings:
+  - {fileID: 11400000, guid: e706c43b47915724e95241b96f223653, type: 2}
+  - {fileID: 11400000, guid: 902b310f0422461408188d15028dcc2f, type: 2}
+  garrisonCapacity: 0
+  allowAttackFromInside: 0
+  useSecondaryTargetClass: 0
+  secondaryTargetClass: 7
+  transportable: 0
+  canCaptureBuildings: 0
+  movementUsesAction: 0
+  firstStrike: 0
+  noCounterAttack: 0
+  cannotBeCountered: 0
+  isStealthUnit: 0
+  detectsStealthUnits: 0
+  canInspectContents: 0
+  canResetProduction: 0
+  activeEffects: []
+  roleTags: 00000000i
+  armor:
+    vsNormal: 8
+    vsExplosive: 5

@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec0c68aa916984e45ae4d731e6ef43f9, type: 3}
+  m_Name: Cuscha 122JCU
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.UnitDefinition
+  id: cuscha_122jcu
+  displayName: Cuscha 122JCU
+  teamSprites:
+  - {fileID: 21300000, guid: b9675c24d33c89b41a86413aacf511ec, type: 3}
+  - {fileID: 21300000, guid: 29925f619188a594a8d6c052de6a50e8, type: 3}
+  - {fileID: 21300000, guid: 03d2e6202ee957b419f366035fc17f9b, type: 3}
+  - {fileID: 21300000, guid: 8b41b15235711b04ea55aa72f06a55e6, type: 3}
+  teamSpritesLoaded: []
+  targetClass: 8
+  cost: 6
+  maxHp: 62
+  visionRange: 4
+  mendAffinityPercent: 100
+  speed: 4
+  power:
+    damagePerHit: 35
+    attackCount: 1
+    weapon: {fileID: 11400000, guid: 72c41cb8555a5434cb3d419d713123ae, type: 2}
+    minAttackRange: 1
+    maxAttackRange: 2
+    missChancePercent: 0
+    hasAreaOfEffect: 0
+    areaOfEffectRadius: 1
+    areaOfEffectDamagePercent: 50
+  repairPower: 0
+  healPower: 0
+  constructAffinityPercent: 100
+  builderBuildingIds: []
+  requiredTechnologies:
+  - {fileID: 11400000, guid: faf57df35b4ed2541a115ae295856884, type: 2}
+  - {fileID: 11400000, guid: 30bef168e82e2ca4695bb608baabe981, type: 2}
+  upgradeTo: []
+  specialAbilities: []
+  buildableBuildings:
+  - {fileID: 11400000, guid: e706c43b47915724e95241b96f223653, type: 2}
+  garrisonCapacity: 0
+  allowAttackFromInside: 0
+  useSecondaryTargetClass: 0
+  secondaryTargetClass: 7
+  transportable: 0
+  canCaptureBuildings: 0
+  movementUsesAction: 0
+  firstStrike: 0
+  noCounterAttack: 0
+  cannotBeCountered: 0
+  isStealthUnit: 0
+  detectsStealthUnits: 0
+  canInspectContents: 0
+  canResetProduction: 0
+  activeEffects: []
+  roleTags: 00000000i
+  armor:
+    vsNormal: 12
+    vsExplosive: 8

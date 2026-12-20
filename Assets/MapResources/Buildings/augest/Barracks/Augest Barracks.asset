@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec924af5780adca4d8092fb051de645d, type: 3}
+  m_Name: Augest Barracks
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.BuildingDefinition
+  id: aug_barracks
+  displayName: Augest Barracks
+  teamSprites:
+  - {fileID: 21300000, guid: e462d5ba950e36e4e88b352c873861c3, type: 3}
+  - {fileID: 21300000, guid: 15533453dbc841641bd5636407063d47, type: 3}
+  - {fileID: 21300000, guid: f3670902818a58348a963655b3480aee, type: 3}
+  - {fileID: 21300000, guid: b1ade88927335a548a5d77eb4117a0cb, type: 3}
+  teamSpritesLoaded:
+  - {fileID: 21300000, guid: d64a4bee184bb5d428eafc0fd0bcb33a, type: 3}
+  - {fileID: 21300000, guid: 632cda97f410f034495e3381ea509245, type: 3}
+  - {fileID: 21300000, guid: 78ee0c72ee61b0547b24a63f0415e482, type: 3}
+  - {fileID: 21300000, guid: c22ed8dfaef12c4449b8b50597993bfb, type: 3}
+  targetClass: 9
+  maxHp: 60
+  cost: 4
+  constructAffinityPercent: 400
+  mendAffinityPercent: 80
+  healRate: 25
+  mendRate: 0
+  teamSpritesUnderConstruction:
+  - {fileID: 21300000, guid: e462d5ba950e36e4e88b352c873861c3, type: 3}
+  - {fileID: 21300000, guid: 15533453dbc841641bd5636407063d47, type: 3}
+  - {fileID: 21300000, guid: f3670902818a58348a963655b3480aee, type: 3}
+  - {fileID: 21300000, guid: b1ade88927335a548a5d77eb4117a0cb, type: 3}
+  power:
+    damagePerHit: 0
+    attackCount: 1
+    weapon: {fileID: 0}
+    minAttackRange: 1
+    maxAttackRange: 1
+    missChancePercent: 0
+    hasAreaOfEffect: 0
+    areaOfEffectRadius: 1
+    areaOfEffectDamagePercent: 50
+  visionRange: 3
+  countsTowardBuildingLimit: 1
+  countsForSurvival: 1
+  useSecondaryTargetClass: 0
+  secondaryTargetClass: 11
+  isBridge: 0
+  infantryOnlyPassable: 0
+  canBeCaptured: 0
+  canProduceUnits: 1
+  producibleUnits:
+  - {fileID: 11400000, guid: e7f5b59b44c58a2419900823c186de54, type: 2}
+  - {fileID: 11400000, guid: 95fbb7613bd021d4ca496f417be333bc, type: 2}
+  - {fileID: 11400000, guid: e2662033511608e449593ec02bf7b5a0, type: 2}
+  - {fileID: 11400000, guid: 55e83b669f2e17d429ffbcbbe619e2a8, type: 2}
+  - {fileID: 11400000, guid: 5c112e9e3ecc18c4f8d4393c9a549a82, type: 2}
+  - {fileID: 11400000, guid: a3c2126d7681a744db38de36dfbf8638, type: 2}
+  - {fileID: 11400000, guid: d38317d218f11ac4a946831a0d8ddd2a, type: 2}
+  - {fileID: 11400000, guid: 3b84636223fbccd4db64f4a055878a12, type: 2}
+  - {fileID: 11400000, guid: 5b2b3d00c62fc3841861612ddb2ec2b7, type: 2}
+  - {fileID: 11400000, guid: ee3daad221e278d45babe1ecacd979c0, type: 2}
+  - {fileID: 11400000, guid: 799f1b427e00d6b44bf40e35f46f2138, type: 2}
+  - {fileID: 11400000, guid: 3acb23048fc0fdd4789c8036f0e1a963, type: 2}
+  - {fileID: 11400000, guid: 6e16fbdcf10f73d47a4e4ad0f512723f, type: 2}
+  garrisonCapacity: 3
+  allowAttackFromInside: 0
+  cargoRule: 2
+  armor:
+    vsNormal: 4
+    vsExplosive: 4
+  isMine: 0
+  mineDamage: 10
+  mineDamageType: 1
+  hiddenFromEnemies: 0
+  canCounterAttack: 0

@@ -1,0 +1,121 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf6c5fc8ae5b10a47bcf4cb330d57278, type: 3}
+  m_Name: MapCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.MapCatalog
+  skirmishMaps:
+  - id: mountains
+    displayName: Mountains
+    description: 
+    mapJson: {fileID: 4900000, guid: bc880e1ef7da1504595555fff1a6d0c6, type: 3}
+    preview: {fileID: 21300000, guid: 5490f3eafa4066149b1f22645c272069, type: 3}
+    maxPlayers: 4
+    mapKind: 0
+    randomSpawn: 0
+    scenario:
+      fog: 0
+      startingTech: 0
+      unitCap: 0
+      gameMode: 0
+      players: []
+  - id: duel arena
+    displayName: Duel Arena
+    description: 
+    mapJson: {fileID: 4900000, guid: f26a6bc4ab1bda94c966a3e526536ea9, type: 3}
+    preview: {fileID: 21300000, guid: c88cfd6ed0405b540b1d186df73d4bec, type: 3}
+    maxPlayers: 2
+    mapKind: 0
+    randomSpawn: 0
+    scenario:
+      fog: 0
+      startingTech: 0
+      unitCap: 0
+      gameMode: 0
+      players: []
+  - id: riders road
+    displayName: Riders Road
+    description: 
+    mapJson: {fileID: 4900000, guid: 8527e2cc040300e4694761c5559c5c78, type: 3}
+    preview: {fileID: 21300000, guid: dbb5c3ba10b65a54496dbb83399aeed9, type: 3}
+    maxPlayers: 4
+    mapKind: 0
+    randomSpawn: 0
+    scenario:
+      fog: 0
+      startingTech: 0
+      unitCap: 0
+      gameMode: 0
+      players: []
+  - id: winter battle
+    displayName: Winter Battle
+    description: 
+    mapJson: {fileID: 4900000, guid: 5e75a63b5b5cfb4499ffeb8e664987c9, type: 3}
+    preview: {fileID: 21300000, guid: 6ddae1bbc4028194eb9773f6e578becf, type: 3}
+    maxPlayers: 4
+    mapKind: 0
+    randomSpawn: 0
+    scenario:
+      fog: 0
+      startingTech: 0
+      unitCap: 0
+      gameMode: 0
+      players: []
+  - id: new war
+    displayName: New War
+    description: 
+    mapJson: {fileID: 4900000, guid: 2520be0bd3ec1cf4e83f2ee2d93c80ba, type: 3}
+    preview: {fileID: 21300000, guid: 8b3e82871c9010b499a22c50339806b4, type: 3}
+    maxPlayers: 4
+    mapKind: 0
+    randomSpawn: 0
+    scenario:
+      fog: 0
+      startingTech: 0
+      unitCap: 0
+      gameMode: 0
+      players: []
+  - id: war torn
+    displayName: War Torn
+    description: 
+    mapJson: {fileID: 4900000, guid: ad5e5e3eee764cd47b344c63aee6e381, type: 3}
+    preview: {fileID: 21300000, guid: 95409c61eb2562d4aab97bdbf516d7e0, type: 3}
+    maxPlayers: 4
+    mapKind: 0
+    randomSpawn: 0
+    scenario:
+      fog: 0
+      startingTech: 0
+      unitCap: 0
+      gameMode: 0
+      players: []
+  scenarioMaps:
+  - id: test
+    displayName: Test Map
+    description: Map for testing.
+    mapJson: {fileID: 4900000, guid: 7ff887a8264cedc42ae568c9f718ebe0, type: 3}
+    preview: {fileID: 0}
+    maxPlayers: 2
+    mapKind: 0
+    randomSpawn: 0
+    scenario:
+      fog: 2
+      startingTech: 6
+      unitCap: 200
+      gameMode: 0
+      players:
+      - factionId: augest
+        team: 0
+        colorIndex: 0
+      - factionId: dondorf
+        team: 1
+        colorIndex: 1
+  tutorialMaps: []

@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec0c68aa916984e45ae4d731e6ef43f9, type: 3}
+  m_Name: StCfs t222
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.UnitDefinition
+  id: stcfs_t222
+  displayName: StCfs t222
+  teamSprites:
+  - {fileID: 21300000, guid: 8fd76856df62024469d8e80fd971b85f, type: 3}
+  - {fileID: 21300000, guid: a1b70b6035c7c7547b91e6c06fd0ca81, type: 3}
+  - {fileID: 21300000, guid: 3c43506814fb3e0439bd3d0a8cc25615, type: 3}
+  - {fileID: 21300000, guid: 81879160bccf7934a9ceb245845e2216, type: 3}
+  teamSpritesLoaded: []
+  targetClass: 2
+  cost: 2
+  maxHp: 11
+  visionRange: 5
+  mendAffinityPercent: 100
+  speed: 5
+  power:
+    damagePerHit: 5
+    attackCount: 2
+    weapon: {fileID: 11400000, guid: abc93bb72dd98b64d89521f17cdc4990, type: 2}
+    minAttackRange: 1
+    maxAttackRange: 1
+    missChancePercent: 0
+    hasAreaOfEffect: 0
+    areaOfEffectRadius: 1
+    areaOfEffectDamagePercent: 50
+  repairPower: 0
+  healPower: 0
+  constructAffinityPercent: 100
+  builderBuildingIds: []
+  requiredTechnologies: []
+  upgradeTo: []
+  specialAbilities: []
+  buildableBuildings: []
+  garrisonCapacity: 0
+  allowAttackFromInside: 0
+  useSecondaryTargetClass: 0
+  secondaryTargetClass: 7
+  transportable: 0
+  canCaptureBuildings: 0
+  movementUsesAction: 0
+  firstStrike: 0
+  noCounterAttack: 0
+  cannotBeCountered: 0
+  isStealthUnit: 0
+  detectsStealthUnits: 0
+  canInspectContents: 0
+  activeEffects: []
+  roleTags: 
+  armor:
+    vsNormal: 1
+    vsExplosive: 1

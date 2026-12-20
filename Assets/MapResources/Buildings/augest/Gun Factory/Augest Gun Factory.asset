@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec924af5780adca4d8092fb051de645d, type: 3}
+  m_Name: Augest Gun Factory
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.BuildingDefinition
+  id: aug_gunf
+  displayName: Augest Gun Factory
+  teamSprites:
+  - {fileID: 21300000, guid: e8f7c5f8383c000448af5ff957fb400f, type: 3}
+  - {fileID: 21300000, guid: e84fb4f1495716143894716a11d51742, type: 3}
+  - {fileID: 21300000, guid: 8e7324d0039cec74498643d202c1fdd7, type: 3}
+  - {fileID: 21300000, guid: dbdc32fce4fba424cb4e4f5d5d4dff08, type: 3}
+  teamSpritesLoaded:
+  - {fileID: 21300000, guid: 95cc2dccca7e774408a6f2646906e0d0, type: 3}
+  - {fileID: 21300000, guid: 063f1f3c03cb6334cb693ebd686d8356, type: 3}
+  - {fileID: 21300000, guid: ddd6140e4dff90948997cabfd23c9344, type: 3}
+  - {fileID: 21300000, guid: 22c61abd216fc59458115121e9bdbf9c, type: 3}
+  targetClass: 9
+  maxHp: 80
+  cost: 5
+  constructAffinityPercent: 400
+  mendAffinityPercent: 80
+  healRate: 25
+  mendRate: 10
+  teamSpritesUnderConstruction:
+  - {fileID: 21300000, guid: e8f7c5f8383c000448af5ff957fb400f, type: 3}
+  - {fileID: 21300000, guid: e84fb4f1495716143894716a11d51742, type: 3}
+  - {fileID: 21300000, guid: 8e7324d0039cec74498643d202c1fdd7, type: 3}
+  - {fileID: 21300000, guid: dbdc32fce4fba424cb4e4f5d5d4dff08, type: 3}
+  power:
+    damagePerHit: 0
+    attackCount: 1
+    weapon: {fileID: 0}
+    minAttackRange: 1
+    maxAttackRange: 1
+    missChancePercent: 0
+    hasAreaOfEffect: 0
+    areaOfEffectRadius: 1
+    areaOfEffectDamagePercent: 50
+  visionRange: 3
+  countsTowardBuildingLimit: 1
+  countsForSurvival: 1
+  useSecondaryTargetClass: 0
+  secondaryTargetClass: 11
+  isBridge: 0
+  infantryOnlyPassable: 0
+  canBeCaptured: 0
+  canProduceUnits: 1
+  producibleUnits:
+  - {fileID: 11400000, guid: cf6aca8e67a0ac948b43d59a33d6f5a6, type: 2}
+  - {fileID: 11400000, guid: a322bd13bf5114f49ad2fe90c0349401, type: 2}
+  - {fileID: 11400000, guid: 535ed03e734d8364e9fd6f800eb651d6, type: 2}
+  - {fileID: 11400000, guid: 1d0d46840cc122f4ea9fce811be23b5f, type: 2}
+  - {fileID: 11400000, guid: 03cb39dd0906e3544b327f235fa6cc17, type: 2}
+  - {fileID: 11400000, guid: b4c72424ff089f1459c5619439065fd7, type: 2}
+  - {fileID: 11400000, guid: 9fc8ac7ee3b8e31498a9aaf3d4c30aa2, type: 2}
+  - {fileID: 11400000, guid: 38d8c142400b98349990be4dee4e6e4d, type: 2}
+  - {fileID: 11400000, guid: 38160218207440749a71666d863f3477, type: 2}
+  garrisonCapacity: 3
+  allowAttackFromInside: 0
+  cargoRule: 2
+  armor:
+    vsNormal: 4
+    vsExplosive: 4
+  isMine: 0
+  mineDamage: 10
+  mineDamageType: 1
+  hiddenFromEnemies: 0
+  canCounterAttack: 0

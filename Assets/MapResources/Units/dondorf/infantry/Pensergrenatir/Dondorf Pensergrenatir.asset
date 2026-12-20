@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec0c68aa916984e45ae4d731e6ef43f9, type: 3}
+  m_Name: Dondorf Pensergrenatir
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.UnitDefinition
+  id: don_pensergrenatir
+  displayName: Dondorf Pensergrenatir
+  teamSprites:
+  - {fileID: 21300000, guid: f6dbe9513eb15fd4d8831aa2548c128d, type: 3}
+  - {fileID: 21300000, guid: 1b47b866dade1df4f8677dafb291ecf5, type: 3}
+  - {fileID: 21300000, guid: 96d987bb42672c9469e486e5afe73276, type: 3}
+  - {fileID: 21300000, guid: 5a19ec290bba86343b24041cc734c316, type: 3}
+  teamSpritesLoaded: []
+  targetClass: 0
+  cost: 3
+  maxHp: 42
+  visionRange: 4
+  mendAffinityPercent: 100
+  speed: 3
+  power:
+    damagePerHit: 5
+    attackCount: 1
+    weapon: {fileID: 11400000, guid: e217b7c6582dea84798ae1104308f697, type: 2}
+    minAttackRange: 1
+    maxAttackRange: 1
+    missChancePercent: 0
+    hasAreaOfEffect: 0
+    areaOfEffectRadius: 1
+    areaOfEffectDamagePercent: 100
+  repairPower: 0
+  healPower: 0
+  constructAffinityPercent: 100
+  builderBuildingIds: []
+  requiredTechnologies: []
+  upgradeTo: []
+  specialAbilities:
+  - {fileID: 11400000, guid: 34b060ecea7810941a84f6b7cdd8a6cb, type: 2}
+  - {fileID: 11400000, guid: a5c5ff1faeaa68a46bd2a5c61f8df46b, type: 2}
+  buildableBuildings: []
+  garrisonCapacity: 0
+  allowAttackFromInside: 0
+  useSecondaryTargetClass: 0
+  secondaryTargetClass: 15
+  transportable: 0
+  canCaptureBuildings: 1
+  movementUsesAction: 0
+  firstStrike: 0
+  noCounterAttack: 0
+  cannotBeCountered: 0
+  isStealthUnit: 0
+  detectsStealthUnits: 0
+  canInspectContents: 0
+  activeEffects: []
+  roleTags: 
+  armor:
+    vsNormal: 0
+    vsExplosive: 0

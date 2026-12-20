@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec924af5780adca4d8092fb051de645d, type: 3}
+  m_Name: Sandbag Bunker
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.BuildingDefinition
+  id: sandbag_bunker
+  displayName: Sandbag Bunker
+  teamSprites:
+  - {fileID: 21300000, guid: b9d717b330a4ad440bb36e9a5fa28d1e, type: 3}
+  - {fileID: 21300000, guid: 56d70e3b7b5fd494bb61a55529e1762e, type: 3}
+  - {fileID: 21300000, guid: 8833bb52d4c8c294b8757ecb37ea075a, type: 3}
+  - {fileID: 21300000, guid: e0b08a9085c9a804aadd8ec5da518c55, type: 3}
+  teamSpritesLoaded:
+  - {fileID: 21300000, guid: ce57ad6f52b19fa4598dbc30fa00b3a6, type: 3}
+  - {fileID: 21300000, guid: 9f6eca91358e8244697ec83d8308e549, type: 3}
+  - {fileID: 21300000, guid: 143814f7c310c2048b623b7d32c0659d, type: 3}
+  - {fileID: 21300000, guid: fe4d15bc703900a44ac145cc888d6707, type: 3}
+  targetClass: 9
+  maxHp: 12
+  cost: 3
+  constructAffinityPercent: 120
+  mendAffinityPercent: 80
+  healRate: 5
+  mendRate: 0
+  teamSpritesUnderConstruction:
+  - {fileID: 21300000, guid: b9d717b330a4ad440bb36e9a5fa28d1e, type: 3}
+  - {fileID: 21300000, guid: 56d70e3b7b5fd494bb61a55529e1762e, type: 3}
+  - {fileID: 21300000, guid: 8833bb52d4c8c294b8757ecb37ea075a, type: 3}
+  - {fileID: 21300000, guid: e0b08a9085c9a804aadd8ec5da518c55, type: 3}
+  power:
+    damagePerHit: 8
+    attackCount: 1
+    weapon: {fileID: 11400000, guid: 1beebf9e03f30e646af7fe5ccb341d91, type: 2}
+    minAttackRange: 1
+    maxAttackRange: 1
+    missChancePercent: 0
+    hasAreaOfEffect: 0
+    areaOfEffectRadius: 1
+    areaOfEffectDamagePercent: 50
+  visionRange: 3
+  countsTowardBuildingLimit: 0
+  countsForSurvival: 1
+  useSecondaryTargetClass: 1
+  secondaryTargetClass: 20
+  isBridge: 0
+  infantryOnlyPassable: 0
+  canBeCaptured: 1
+  canProduceUnits: 0
+  producibleUnits: []
+  garrisonCapacity: 1
+  allowAttackFromInside: 1
+  cargoRule: 1
+  armor:
+    vsNormal: 4
+    vsExplosive: 4
+  isMine: 0
+  mineDamage: 25
+  mineDamageType: 1
+  hiddenFromEnemies: 0
+  canCounterAttack: 1

@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec0c68aa916984e45ae4d731e6ef43f9, type: 3}
+  m_Name: Thonk 34T M1942
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.UnitDefinition
+  id: thonk_34t_m1942
+  displayName: Thonk 34T model 1942
+  teamSprites:
+  - {fileID: 21300000, guid: 7fc567a44bc149546a8054fe348f8678, type: 3}
+  - {fileID: 21300000, guid: 7ded82f8f03ca3c4399efc5049356268, type: 3}
+  - {fileID: 21300000, guid: 6d65b1588d3e99641882ba224c9c15c2, type: 3}
+  - {fileID: 21300000, guid: b76cff31cd7db4d4882adfc50070bd53, type: 3}
+  teamSpritesLoaded: []
+  targetClass: 7
+  cost: 4
+  maxHp: 41
+  visionRange: 4
+  mendAffinityPercent: 100
+  speed: 5
+  power:
+    damagePerHit: 27
+    attackCount: 1
+    weapon: {fileID: 11400000, guid: 414e051e5ed981343a10daf722fa292f, type: 2}
+    minAttackRange: 1
+    maxAttackRange: 1
+    missChancePercent: 0
+    hasAreaOfEffect: 0
+    areaOfEffectRadius: 1
+    areaOfEffectDamagePercent: 50
+  repairPower: 0
+  healPower: 0
+  constructAffinityPercent: 100
+  builderBuildingIds: []
+  requiredTechnologies:
+  - {fileID: 11400000, guid: cb0024c5e6bdcdb4d959f7f5fe23a3f1, type: 2}
+  - {fileID: 11400000, guid: f1a7407e9c8e61f4c8eb69a38fac46ab, type: 2}
+  upgradeTo:
+  - {fileID: 11400000, guid: 7884646cf848a7448b4eee8bc9e62de4, type: 2}
+  specialAbilities: []
+  buildableBuildings:
+  - {fileID: 11400000, guid: e706c43b47915724e95241b96f223653, type: 2}
+  - {fileID: 11400000, guid: 902b310f0422461408188d15028dcc2f, type: 2}
+  garrisonCapacity: 0
+  allowAttackFromInside: 0
+  useSecondaryTargetClass: 0
+  secondaryTargetClass: 7
+  transportable: 0
+  canCaptureBuildings: 0
+  movementUsesAction: 0
+  firstStrike: 0
+  noCounterAttack: 0
+  cannotBeCountered: 0
+  isStealthUnit: 0
+  detectsStealthUnits: 0
+  canInspectContents: 0
+  canResetProduction: 0
+  activeEffects: []
+  roleTags: 
+  armor:
+    vsNormal: 7
+    vsExplosive: 5

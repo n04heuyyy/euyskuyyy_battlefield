@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec924af5780adca4d8092fb051de645d, type: 3}
+  m_Name: Penthel Oswaltung
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.BuildingDefinition
+  id: penthel_fixed
+  displayName: Penthel Oswaltung
+  teamSprites:
+  - {fileID: 21300000, guid: b2ed4752434e2f14c8080194d8027662, type: 3}
+  - {fileID: 21300000, guid: 1ca757fe5ea58854b81ceb6a9f3a329a, type: 3}
+  - {fileID: 21300000, guid: 132effeeebc5c2c4cafb96abf1c5c4ac, type: 3}
+  - {fileID: 21300000, guid: 9c1df2a0e57125345b9ff0aa1c9f6c73, type: 3}
+  teamSpritesLoaded: []
+  targetClass: 9
+  maxHp: 47
+  selectSound: {fileID: 0}
+  cost: 6
+  constructAffinityPercent: 200
+  mendAffinityPercent: 400
+  healRate: 0
+  mendRate: 0
+  teamSpritesUnderConstruction:
+  - {fileID: 21300000, guid: b2ed4752434e2f14c8080194d8027662, type: 3}
+  - {fileID: 21300000, guid: 1ca757fe5ea58854b81ceb6a9f3a329a, type: 3}
+  - {fileID: 21300000, guid: 132effeeebc5c2c4cafb96abf1c5c4ac, type: 3}
+  - {fileID: 21300000, guid: 9c1df2a0e57125345b9ff0aa1c9f6c73, type: 3}
+  power:
+    damagePerHit: 33
+    attackCount: 1
+    weapon: {fileID: 11400000, guid: 0b832f36bc7f1a74d8aa788301ed4895, type: 2}
+    minAttackRange: 1
+    maxAttackRange: 3
+    missChancePercent: 0
+    hasAreaOfEffect: 0
+    areaOfEffectRadius: 1
+    areaOfEffectDamagePercent: 50
+  visionRange: 3
+  countsTowardBuildingLimit: 0
+  countsForSurvival: 1
+  useSecondaryTargetClass: 1
+  secondaryTargetClass: 19
+  isBridge: 0
+  requiredTechnologies:
+  - {fileID: 11400000, guid: faf57df35b4ed2541a115ae295856884, type: 2}
+  upgradeTo: []
+  clearsTerrainObject: 0
+  becomesTerrainObject: {fileID: 0}
+  bridgeOverscan: 1.03
+  infantryOnlyPassable: 0
+  canBeCaptured: 0
+  canProduceUnits: 0
+  producibleUnits: []
+  garrisonCapacity: 0
+  allowAttackFromInside: 0
+  cargoRule: 0
+  armor:
+    vsNormal: 4
+    vsExplosive: 4
+  isMine: 0
+  mineDamage: 25
+  mineDamageType: 1
+  hiddenFromEnemies: 0
+  faceTargetOnAttack: 1
+  canCounterAttack: 0

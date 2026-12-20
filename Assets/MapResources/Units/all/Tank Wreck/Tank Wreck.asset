@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec0c68aa916984e45ae4d731e6ef43f9, type: 3}
+  m_Name: Tank Wreck
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.UnitDefinition
+  id: wreck
+  displayName: Tank Wreck
+  teamSprites:
+  - {fileID: 21300000, guid: 0b0022aa1a4e2ac409988f01db8377b1, type: 3}
+  teamSpritesLoaded: []
+  targetClass: 5
+  cost: 1
+  maxHp: 5
+  visionRange: 3
+  mendAffinityPercent: 100
+  speed: 0
+  power:
+    damagePerHit: 0
+    attackCount: 1
+    weapon: {fileID: 11400000, guid: d993a789262da8543bef83d2544eb672, type: 2}
+    minAttackRange: 1
+    maxAttackRange: 1
+    missChancePercent: 0
+    hasAreaOfEffect: 0
+    areaOfEffectRadius: 1
+    areaOfEffectDamagePercent: 50
+  repairPower: 0
+  healPower: 0
+  constructAffinityPercent: 100
+  moveSound: {fileID: 0}
+  moveSoundAlt: {fileID: 0}
+  moveVolume: 0.8
+  selectSound: {fileID: 0}
+  builderBuildingIds: []
+  requiredTechnologies: []
+  upgradeTo: []
+  specialAbilities: []
+  buildableBuildings: []
+  garrisonCapacity: 0
+  allowAttackFromInside: 0
+  cargoRule: 1
+  useSecondaryTargetClass: 0
+  secondaryTargetClass: 7
+  transportable: 0
+  uniqueUnit: 0
+  supplyTurns: 1
+  canCaptureBuildings: 0
+  movementUsesAction: 0
+  firstStrike: 0
+  noCounterAttack: 0
+  cannotBeCountered: 0
+  isStealthUnit: 0
+  detectsStealthUnits: 0
+  canInspectContents: 0
+  activeEffects: []
+  roleTags: 
+  armor:
+    vsNormal: 0
+    vsExplosive: 0

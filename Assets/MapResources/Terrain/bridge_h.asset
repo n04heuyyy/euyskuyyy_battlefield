@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed87ebf66715b3d4c82f98e3a26a4fc7, type: 3}
+  m_Name: bridge_h
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.TerrainTypeDefinition
+  id: bridge_h
+  walkable: 1
+  isWater: 0
+  moveCost: 1
+  sprite: {fileID: 2331781524691612709, guid: eca443f9de7dd0e44988ca14fb76bcb6, type: 3}
+  previewColor: {r: 0.46274513, g: 0.42352945, b: 0.3529412, a: 0}

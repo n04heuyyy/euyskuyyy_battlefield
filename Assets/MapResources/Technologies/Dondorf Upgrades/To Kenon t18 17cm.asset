@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a165939a4b60e149a102d52ccdf98e9, type: 3}
+  m_Name: To Kenon t18 17cm
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.TechnologyDefinition
+  id: to_kenon_t18_17cm
+  displayName: To Kenon t18 17cm
+  description: Upgrade to Kenon t18 17cm Howitzer
+  icon: {fileID: 21300000, guid: 7e0c508ec3be3054a834f0de0641905b, type: 3}
+  researchTurns: 2
+  isIndustryLevel: 0
+  industryLevel: 1
+  prerequisiteTechnologies:
+  - {fileID: 11400000, guid: cb0024c5e6bdcdb4d959f7f5fe23a3f1, type: 2}
+  researchBuildingIds:
+  - don_gunf
+  unitUpgrades:
+  - from: {fileID: 11400000, guid: 43551590db03fab44909170afa89169d, type: 2}
+    to: {fileID: 11400000, guid: 7ed3a39022abdf84fb0fa7f08c104ed2, type: 2}
+  unlocksAbilityId: 

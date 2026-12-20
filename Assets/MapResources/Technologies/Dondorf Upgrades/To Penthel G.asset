@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a165939a4b60e149a102d52ccdf98e9, type: 3}
+  m_Name: To Penthel G
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.TechnologyDefinition
+  id: to_penthel_g
+  displayName: To Penthel G
+  description: Upgrade to To Penthel Spek. G
+  icon: {fileID: 21300000, guid: fe53ef640065bbe449802be3bc8f00d0, type: 3}
+  researchTurns: 2
+  isIndustryLevel: 0
+  industryLevel: 1
+  prerequisiteTechnologies:
+  - {fileID: 11400000, guid: faf57df35b4ed2541a115ae295856884, type: 2}
+  - {fileID: 11400000, guid: cb39a6bfe185caf47899ba49a8a37f1d, type: 2}
+  researchBuildingIds:
+  - don_tankf
+  unitUpgrades:
+  - from: {fileID: 11400000, guid: 32854cde1c2e06047a076fe5e921b34f, type: 2}
+    to: {fileID: 11400000, guid: 4b691c78ce66c8147b9a54bcad9ddd84, type: 2}
+  unlocksAbilityId: 

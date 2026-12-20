@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec924af5780adca4d8092fb051de645d, type: 3}
+  m_Name: Dondorf Gun Factory
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.BuildingDefinition
+  id: don_gunf
+  displayName: Dondorf Gun Factory
+  teamSprites:
+  - {fileID: 21300000, guid: 327edf2b109c5ab4182f0d04c2f7ae5f, type: 3}
+  - {fileID: 21300000, guid: 62c3e571b318c6c4bb66a2359f0e9bff, type: 3}
+  - {fileID: 21300000, guid: 606db0f0ebeed1a4695c3b9c6e2f61a4, type: 3}
+  - {fileID: 21300000, guid: 794a49f5265b9f54899657eff597fcb7, type: 3}
+  teamSpritesLoaded:
+  - {fileID: 21300000, guid: 3463b7ff8f0f80c4fa0410b75b048444, type: 3}
+  - {fileID: 21300000, guid: 928777d7999fe894f9f507761485ca88, type: 3}
+  - {fileID: 21300000, guid: 69ba58a4cc4e06747b5c9afd8a9098d4, type: 3}
+  - {fileID: 21300000, guid: 49a32edbc1c2ce04a951a00c4bf1d44e, type: 3}
+  targetClass: 9
+  maxHp: 80
+  cost: 5
+  constructAffinityPercent: 400
+  mendAffinityPercent: 80
+  healRate: 25
+  mendRate: 10
+  teamSpritesUnderConstruction:
+  - {fileID: 21300000, guid: 327edf2b109c5ab4182f0d04c2f7ae5f, type: 3}
+  - {fileID: 21300000, guid: 62c3e571b318c6c4bb66a2359f0e9bff, type: 3}
+  - {fileID: 21300000, guid: 606db0f0ebeed1a4695c3b9c6e2f61a4, type: 3}
+  - {fileID: 21300000, guid: 794a49f5265b9f54899657eff597fcb7, type: 3}
+  power:
+    damagePerHit: 0
+    attackCount: 1
+    weapon: {fileID: 0}
+    minAttackRange: 1
+    maxAttackRange: 1
+    missChancePercent: 0
+    hasAreaOfEffect: 0
+    areaOfEffectRadius: 1
+    areaOfEffectDamagePercent: 50
+  visionRange: 3
+  countsTowardBuildingLimit: 1
+  countsForSurvival: 1
+  useSecondaryTargetClass: 0
+  secondaryTargetClass: 11
+  isBridge: 0
+  infantryOnlyPassable: 0
+  canBeCaptured: 0
+  canProduceUnits: 1
+  producibleUnits:
+  - {fileID: 11400000, guid: 6238e0855e1bd1249be9f80ced02e068, type: 2}
+  - {fileID: 11400000, guid: f265fdcc60fc0714087d323b2d4babdc, type: 2}
+  - {fileID: 11400000, guid: 8b9defa169668804db9e3372e687e6a0, type: 2}
+  - {fileID: 11400000, guid: 72f674108e7d27c4985da81f9d3c9580, type: 2}
+  - {fileID: 11400000, guid: b7833a5189f57834296e5a310f0a8098, type: 2}
+  - {fileID: 11400000, guid: 84399f95a10fe2344a1bc500e2c9fe7a, type: 2}
+  - {fileID: 11400000, guid: f61fbcab17cb9434f9c915a76ee585fc, type: 2}
+  - {fileID: 11400000, guid: 43551590db03fab44909170afa89169d, type: 2}
+  - {fileID: 11400000, guid: 7ed3a39022abdf84fb0fa7f08c104ed2, type: 2}
+  - {fileID: 11400000, guid: 9834247639e2ada479623de917ae826b, type: 2}
+  - {fileID: 11400000, guid: f2ac64306356f124fbe5764b159389b3, type: 2}
+  - {fileID: 11400000, guid: 9c21422bc52b33b4d895448974d23432, type: 2}
+  - {fileID: 11400000, guid: 6eafaa0236358ba4eb65a010f26926d9, type: 2}
+  - {fileID: 11400000, guid: 191304afde1b014479e61d8bd1df7b72, type: 2}
+  - {fileID: 11400000, guid: e2c7043e0c9a60943973a06c794c9a7c, type: 2}
+  garrisonCapacity: 3
+  allowAttackFromInside: 0
+  cargoRule: 2
+  armor:
+    vsNormal: 4
+    vsExplosive: 4
+  isMine: 0
+  mineDamage: 10
+  mineDamageType: 1
+  hiddenFromEnemies: 0
+  canCounterAttack: 0

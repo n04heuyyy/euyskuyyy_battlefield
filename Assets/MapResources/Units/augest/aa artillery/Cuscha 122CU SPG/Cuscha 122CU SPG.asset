@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec0c68aa916984e45ae4d731e6ef43f9, type: 3}
+  m_Name: Cuscha 122CU SPG
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.UnitDefinition
+  id: cuscha_122cu_spg
+  displayName: Cuscha 122CU SPG
+  teamSprites:
+  - {fileID: 21300000, guid: 14b59b320f70b2d47bf6eea41f62225a, type: 3}
+  - {fileID: 21300000, guid: a796d14440240cd44a529117ddcdba21, type: 3}
+  - {fileID: 21300000, guid: 48b4ea82040deda4ca63b67cff50bebd, type: 3}
+  - {fileID: 21300000, guid: a20c99b74ec3d0b47a9995062f97be65, type: 3}
+  teamSpritesLoaded: []
+  targetClass: 12
+  cost: 4
+  maxHp: 43
+  visionRange: 3
+  mendAffinityPercent: 100
+  speed: 5
+  power:
+    damagePerHit: 12
+    attackCount: 1
+    weapon: {fileID: 11400000, guid: a7936cd9609dd7f408576e91bfefad40, type: 2}
+    minAttackRange: 1
+    maxAttackRange: 4
+    missChancePercent: 20
+    hasAreaOfEffect: 1
+    areaOfEffectRadius: 1
+    areaOfEffectDamagePercent: 25
+  repairPower: 0
+  healPower: 0
+  constructAffinityPercent: 100
+  builderBuildingIds: []
+  requiredTechnologies:
+  - {fileID: 11400000, guid: cb0024c5e6bdcdb4d959f7f5fe23a3f1, type: 2}
+  upgradeTo: []
+  specialAbilities: []
+  buildableBuildings: []
+  garrisonCapacity: 0
+  allowAttackFromInside: 0
+  cargoRule: 1
+  useSecondaryTargetClass: 1
+  secondaryTargetClass: 7
+  transportable: 0
+  canCaptureBuildings: 0
+  movementUsesAction: 0
+  firstStrike: 0
+  noCounterAttack: 1
+  cannotBeCountered: 0
+  isStealthUnit: 0
+  detectsStealthUnits: 0
+  canInspectContents: 0
+  activeEffects: []
+  roleTags: 01000000i
+  armor:
+    vsNormal: 3
+    vsExplosive: 3

@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca93885c62e927945a302f4111d8eb44, type: 3}
+  m_Name: 27P Degitarif LMG
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.WeaponDefinition
+  id: Aug_LMG
+  damageType: 0
+  bonuses:
+  - targetClass: 4
+    bonusPercent: 325
+  - targetClass: 0
+    bonusPercent: 350
+  - targetClass: 6
+    bonusPercent: 75
+  - targetClass: 11
+    bonusPercent: 300
+  - targetClass: 9
+    bonusPercent: 100
+  - targetClass: 10
+    bonusPercent: 200
+  fireSound: {fileID: 8300000, guid: fe015d150d9036b47806ed9d8dbec8fc, type: 3}
+  fireVolume: 1
+  fireLeadSeconds: 0.35
+  impactSound: {fileID: 8300000, guid: 94c25d5d40f68ec4d90b3e839ce78b6c, type: 3}
+  impactVolume: 1
+  visual:
+    lunge: 0
+    lungeDistance: 0.35
+    lungeSeconds: 0.22
+    attackFrames:
+    - {fileID: 21300000, guid: a1f87297ac8a5624b873eedc122ba439, type: 3}
+    attackFps: 12
+    attackSize: 1
+    attackTravels: 1
+    attackSeconds: 0.4
+    constantSpeed: 0
+    attackSpeed: 3
+    attackArc: 0
+    arcHeight: 1
+    rotateToDirection: 1
+    rotationOffset: 0
+    muzzleOffset: 0.4
+    muzzleSeconds: 0.15
+    hitFrames: []
+    hitFps: 14
+    hitSize: 0.8
+  appliedEffects: []

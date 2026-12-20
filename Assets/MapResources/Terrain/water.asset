@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed87ebf66715b3d4c82f98e3a26a4fc7, type: 3}
+  m_Name: water
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.TerrainTypeDefinition
+  id: water
+  walkable: 0
+  isWater: 1
+  moveCost: 1
+  sprite: {fileID: 8509550459451208454, guid: 34b0c3e0c881ddd46b95f9271c122e87, type: 3}
+  previewColor: {r: 0.25882354, g: 0.44705886, b: 0.5686275, a: 0}

@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b6c60c47c74c414d9744a353346f8eb, type: 3}
+  m_Name: Dgr 33D AP Grenade
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.AbilityDefinition
+  id: dgr_33d_ap
+  displayName: Dgr 33D AP Grenade
+  description: Augest Union used Dgr 33D anti personnel grenade.
+  icon: {fileID: 21300000, guid: 802f4eb620fedf841a8bb77d997db6b4, type: 3}
+  showFlight: 1
+  flightSize: 0.5
+  flightSeconds: 0.5
+  flightConstantSpeed: 0
+  flightSpeed: 10
+  flightArc: 1
+  flightArcHeight: 1
+  hitFrames: []
+  hitFps: 14
+  hitSize: 0.8
+  requiredTechnology: {fileID: 0}
+  minRange: 1
+  maxRange: 1
+  allowSelf: 0
+  durationTurns: 0
+  cooldownTurns: 3
+  consumesAction: 1
+  consumesCaster: 0
+  targetTeam: 0
+  allowedTargets: 000000000d000000i
+  targetEffectLine1: 'Deals 7 damage (explosive, blocked by armor) '
+  targetEffectLine2: Can be used on enemy Infantry, Artillery
+  kind: 0
+  buildingToPlace: {fileID: 0}
+  allowedBuildingIds: []
+  power:
+    damagePerHit: 7
+    attackCount: 1
+    weapon: {fileID: 11400000, guid: 0fb0a68cef2954f4fb91a6f1d5e0d6d3, type: 2}
+    minAttackRange: 1
+    maxAttackRange: 1
+    missChancePercent: 0
+    hasAreaOfEffect: 0
+    areaOfEffectRadius: 1
+    areaOfEffectDamagePercent: 50
+  ignoreArmor: 0
+  healAmount: 0
+  healPercentOfMaxHp: 0
+  statusEffect:
+    id: 
+    displayName: 
+    description: 
+    durationTurns: 0
+    visionDelta: 0
+    armorNormalDelta: 0
+    armorExplosiveDelta: 0
+    powerDelta: 0
+    speedDelta: 0
+    maxHpPercentDelta: 0
+    healPercentOfMaxHpOnApply: 0
+    extraActions: 0
+    survivesLethalAtOne: 0
+    excludeEngineers: 0
+    burnPercentOfMaxHp: 0
+    affectedClasses: 
+    icon: {fileID: 0}

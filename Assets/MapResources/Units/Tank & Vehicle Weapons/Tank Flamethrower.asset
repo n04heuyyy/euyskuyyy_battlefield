@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca93885c62e927945a302f4111d8eb44, type: 3}
+  m_Name: Tank Flamethrower
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.WeaponDefinition
+  id: T_Flamethrower
+  damageType: 0
+  bonuses:
+  - targetClass: 4
+    bonusPercent: 180
+  - targetClass: 0
+    bonusPercent: 100
+  - targetClass: 9
+    bonusPercent: 100
+  - targetClass: 19
+    bonusPercent: 300
+  fireSound: {fileID: 8300000, guid: 2dda97be27e881e4daac4a74ff01014c, type: 3}
+  fireVolume: 1
+  fireLeadSeconds: 0.35
+  impactSound: {fileID: 8300000, guid: 94c25d5d40f68ec4d90b3e839ce78b6c, type: 3}
+  impactVolume: 1
+  visual:
+    lunge: 0
+    lungeDistance: 0.35
+    lungeSeconds: 0.22
+    attackFrames:
+    - {fileID: 21300000, guid: f86926123f7e04344b63b033f2fac2e5, type: 3}
+    attackFps: 12
+    attackSize: 0.5
+    attackTravels: 1
+    attackSeconds: 0.4
+    constantSpeed: 0
+    attackSpeed: 3
+    attackArc: 0
+    arcHeight: 1
+    rotateToDirection: 1
+    rotationOffset: 0
+    muzzleOffset: 0.4
+    muzzleSeconds: 0.15
+    hitFrames: []
+    hitFps: 14
+    hitSize: 0.8
+  appliedEffects:
+  - id: burning
+    displayName: Burning
+    description: Burns buildings to deal damage over time.
+    durationTurns: 3
+    visionDelta: 0
+    armorNormalDelta: 0
+    armorExplosiveDelta: 0
+    powerDelta: 0
+    speedDelta: 0
+    maxHpPercentDelta: 0
+    healPercentOfMaxHpOnApply: 0
+    extraActions: 0
+    survivesLethalAtOne: 0
+    excludeEngineers: 0
+    burnPercentOfMaxHp: 20
+    affectedClasses: 090000000a000000i
+    icon: {fileID: 21300000, guid: f86926123f7e04344b63b033f2fac2e5, type: 3}

@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec0c68aa916984e45ae4d731e6ef43f9, type: 3}
+  m_Name: Jusuf JT2
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.UnitDefinition
+  id: jusuf_jt2
+  displayName: Jusuf JT2
+  teamSprites:
+  - {fileID: 21300000, guid: 1d029aa648944bb468b67435b72f7584, type: 3}
+  - {fileID: 21300000, guid: e67ca8d459374c248930f88d1c2ccf02, type: 3}
+  - {fileID: 21300000, guid: a55c33d0d892d7b4786a36b466befc39, type: 3}
+  - {fileID: 21300000, guid: 737f0f34c5e4caa40b185b7489a9ef54, type: 3}
+  teamSpritesLoaded: []
+  targetClass: 8
+  cost: 7
+  maxHp: 65
+  visionRange: 4
+  mendAffinityPercent: 100
+  speed: 4
+  power:
+    damagePerHit: 45
+    attackCount: 1
+    weapon: {fileID: 11400000, guid: 6d2d1fe33f86fb345b048f5e510a0a81, type: 2}
+    minAttackRange: 1
+    maxAttackRange: 2
+    missChancePercent: 0
+    hasAreaOfEffect: 0
+    areaOfEffectRadius: 1
+    areaOfEffectDamagePercent: 50
+  repairPower: 0
+  healPower: 0
+  constructAffinityPercent: 100
+  builderBuildingIds: []
+  requiredTechnologies:
+  - {fileID: 11400000, guid: faf57df35b4ed2541a115ae295856884, type: 2}
+  - {fileID: 11400000, guid: c6d358f70e493d44d9af68cf80737e8c, type: 2}
+  - {fileID: 11400000, guid: 6ab6b2272cf2d8542a6844940a54168a, type: 2}
+  upgradeTo:
+  - {fileID: 11400000, guid: 57ecbc3650bd6cf40bc7f1be1f0920a8, type: 2}
+  specialAbilities: []
+  buildableBuildings:
+  - {fileID: 11400000, guid: e706c43b47915724e95241b96f223653, type: 2}
+  garrisonCapacity: 0
+  allowAttackFromInside: 0
+  useSecondaryTargetClass: 0
+  secondaryTargetClass: 7
+  transportable: 0
+  canCaptureBuildings: 0
+  movementUsesAction: 0
+  firstStrike: 0
+  noCounterAttack: 0
+  cannotBeCountered: 0
+  isStealthUnit: 0
+  detectsStealthUnits: 0
+  canInspectContents: 0
+  canResetProduction: 0
+  activeEffects: []
+  roleTags: 
+  armor:
+    vsNormal: 16
+    vsExplosive: 11

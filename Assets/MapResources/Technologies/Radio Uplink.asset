@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a165939a4b60e149a102d52ccdf98e9, type: 3}
+  m_Name: Radio Uplink
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.TechnologyDefinition
+  id: radio_uplink
+  displayName: Radio Uplink
+  description: Allows you to see what allies see.
+  icon: {fileID: -1161738543732869363, guid: dcd0e73219cba0349865c49aa4d20f4b, type: 3}
+  researchTurns: 4
+  isIndustryLevel: 0
+  industryLevel: 1
+  prerequisiteTechnologies: []
+  researchBuildingIds:
+  - tc
+  unitUpgrades: []
+  unlocksAbilityId: 
+  camouflageTerrainObjectIds: []
+  sharesAllyVision: 1

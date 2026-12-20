@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b6c60c47c74c414d9744a353346f8eb, type: 3}
+  m_Name: Sweep out
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.AbilityDefinition
+  id: sweep_out
+  displayName: Sweep out
+  description: Kills everyone inside certain buildings.
+  icon: {fileID: 21300000, guid: 625aa57026de1fa4f953bb42f4cc45c1, type: 3}
+  showFlight: 1
+  flightSize: 0.5
+  flightSeconds: 0.5
+  flightConstantSpeed: 0
+  flightSpeed: 10
+  flightArc: 0
+  flightArcHeight: 1
+  hitFrames: []
+  hitFps: 14
+  hitSize: 0.8
+  requiredTechnology: {fileID: 0}
+  minRange: 1
+  maxRange: 1
+  allowSelf: 0
+  durationTurns: 0
+  cooldownTurns: 3
+  consumesAction: 1
+  consumesCaster: 0
+  targetTeam: 0
+  allowedTargets: 09000000i
+  targetEffectLine1: Applies Sweep Out effect for 1 turn
+  targetEffectLine2: Can be used on enemy Bunker, Fixed Artillery
+  kind: 5
+  buildingToPlace: {fileID: 0}
+  allowedBuildingIds: []
+  power:
+    damagePerHit: 8
+    attackCount: 1
+    weapon: {fileID: 0}
+    minAttackRange: 1
+    maxAttackRange: 1
+    missChancePercent: 0
+    hasAreaOfEffect: 0
+    areaOfEffectRadius: 1
+    areaOfEffectDamagePercent: 50
+  ignoreArmor: 0
+  healAmount: 0
+  healPercentOfMaxHp: 0
+  statusEffect:
+    id: 
+    displayName: 
+    description: 
+    durationTurns: 0
+    visionDelta: 0
+    armorNormalDelta: 0
+    armorExplosiveDelta: 0
+    powerDelta: 0
+    speedDelta: 0
+    maxHpPercentDelta: 0
+    healPercentOfMaxHpOnApply: 0
+    extraActions: 0
+    survivesLethalAtOne: 0
+    excludeEngineers: 0
+    burnPercentOfMaxHp: 0
+    affectedClasses: 
+    icon: {fileID: 0}

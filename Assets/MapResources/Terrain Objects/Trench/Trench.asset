@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d65f71fc78ac82841bcf20fe975ec6cb, type: 3}
+  m_Name: Trench
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.TerrainObjectDefinition
+  id: Trench
+  category: Trench
+  previewColor: {r: 0.24705884, g: 0.18431373, b: 0.1137255, a: 0}
+  sprite: {fileID: 21300000, guid: bc735d7af3245f04fadb72b087699ec3, type: 3}
+  connectToNeighbors: 1
+  cornerSprite: {fileID: 21300000, guid: 9f81be0d36bb0a54d8b558598b6bf46f, type: 3}
+  teeSprite: {fileID: 21300000, guid: 02e7796d5ded17546a567633f7a7f345, type: 3}
+  crossSprite: {fileID: 21300000, guid: 4938f30da730c7c4e8d4b4eb95752136, type: 3}
+  endSprite: {fileID: 21300000, guid: bc735d7af3245f04fadb72b087699ec3, type: 3}
+  connectRotationOffset: 0
+  removable: 1
+  clearedTerrainId: 
+  buildable: 1
+  displayName: 
+  constructPoints: 1
+  constructAffinityPercent: 200
+  defaultPassability: 0
+  defaultMoveCostMultiplier: 2
+  defaultArmorModifier: 9
+  defaultArmorExplosiveModifier: 12
+  defaultVisionModifier: -1
+  categoryModifiers: []
+  restrictBuildableTypes: 1
+  allowedBuildingIds:
+  - terrain_clearing

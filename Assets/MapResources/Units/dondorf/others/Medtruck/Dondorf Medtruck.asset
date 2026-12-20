@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec0c68aa916984e45ae4d731e6ef43f9, type: 3}
+  m_Name: Dondorf Medtruck
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.UnitDefinition
+  id: don_medtruck
+  displayName: Dondorf Medtruck
+  teamSprites:
+  - {fileID: 21300000, guid: e4f84498da8a7854e8f2e7b5c265f013, type: 3}
+  - {fileID: 21300000, guid: ab1ee640999a770439b7ef99d4df598a, type: 3}
+  - {fileID: 21300000, guid: 79e81931d7a4d5f428d96fd433d8d711, type: 3}
+  - {fileID: 21300000, guid: 87af933d1a50e1a46af66f059366f341, type: 3}
+  teamSpritesLoaded: []
+  targetClass: 4
+  cost: 3
+  maxHp: 30
+  visionRange: 5
+  mendAffinityPercent: 100
+  speed: 4
+  power:
+    damagePerHit: 0
+    attackCount: 1
+    weapon: {fileID: 11400000, guid: d993a789262da8543bef83d2544eb672, type: 2}
+    minAttackRange: 1
+    maxAttackRange: 1
+    missChancePercent: 0
+    hasAreaOfEffect: 0
+    areaOfEffectRadius: 1
+    areaOfEffectDamagePercent: 50
+  repairPower: 0
+  healPower: 10
+  constructAffinityPercent: 100
+  builderBuildingIds: []
+  requiredTechnologies: []
+  upgradeTo: []
+  specialAbilities: []
+  buildableBuildings: []
+  garrisonCapacity: 2
+  allowAttackFromInside: 0
+  cargoRule: 0
+  useSecondaryTargetClass: 0
+  secondaryTargetClass: 7
+  transportable: 0
+  canCaptureBuildings: 0
+  movementUsesAction: 0
+  firstStrike: 0
+  noCounterAttack: 0
+  cannotBeCountered: 0
+  isStealthUnit: 0
+  detectsStealthUnits: 0
+  canInspectContents: 0
+  activeEffects: []
+  roleTags: 
+  armor:
+    vsNormal: 0
+    vsExplosive: 1

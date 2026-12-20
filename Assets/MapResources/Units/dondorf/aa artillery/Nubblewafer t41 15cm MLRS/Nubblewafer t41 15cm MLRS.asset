@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec0c68aa916984e45ae4d731e6ef43f9, type: 3}
+  m_Name: Nubblewafer t41 15cm MLRS
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.UnitDefinition
+  id: nubblewafer_t41_15cm
+  displayName: Nubblewafer t41 MLRS
+  teamSprites:
+  - {fileID: 21300000, guid: 80bd0682f71103444b94a503604b5fb3, type: 3}
+  - {fileID: 21300000, guid: c236771c930e09c4ba840f27f3aa6fbb, type: 3}
+  - {fileID: 21300000, guid: ec4ae035d629fc54082a294d81f814f3, type: 3}
+  - {fileID: 21300000, guid: 15d92ea817fd3e849aeabca23b8d05cf, type: 3}
+  targetClass: 11
+  cost: 3
+  maxHp: 10
+  visionRange: 3
+  mendAffinityPercent: 100
+  speed: 1
+  power:
+    damagePerHit: 15
+    attackCount: 2
+    weapon: {fileID: 11400000, guid: c4df78cc8a3b2414b8658ddc13155a2f, type: 2}
+    minAttackRange: 1
+    maxAttackRange: 3
+    missChancePercent: 70
+    hasAreaOfEffect: 1
+    areaOfEffectRadius: 1
+    areaOfEffectDamagePercent: 25
+  repairPower: 0
+  healPower: 0
+  constructAffinityPercent: 100
+  builderBuildingIds: []
+  requiredTechnologies:
+  - {fileID: 11400000, guid: cb0024c5e6bdcdb4d959f7f5fe23a3f1, type: 2}
+  upgradeTo: []
+  isEngineer: 0
+  detectsHidden: 0
+  detectRange: 2
+  specialAbilities: []
+  buildableBuildings: []
+  productionTurns: 2
+  garrisonCapacity: 0
+  allowAttackFromInside: 0
+  useSecondaryTargetClass: 0
+  secondaryTargetClass: 11
+  transportable: 1
+  canCaptureBuildings: 0
+  movementUsesAction: 0
+  firstStrike: 0
+  noCounterAttack: 1
+  cannotBeCountered: 0
+  isStealthUnit: 0
+  detectsStealthUnits: 0
+  canInspectContents: 0
+  canResetProduction: 0
+  activeEffects: []
+  roleTags: 
+  armor:
+    vsNormal: 0
+    vsExplosive: 0

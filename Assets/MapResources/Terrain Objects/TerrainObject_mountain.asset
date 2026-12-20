@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d65f71fc78ac82841bcf20fe975ec6cb, type: 3}
+  m_Name: TerrainObject_mountain
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.TerrainObjectDefinition
+  id: mountain
+  sprite: {fileID: 0}
+  removable: 0
+  clearedTerrainId: 
+  buildable: 0
+  defaultPassability: 1
+  defaultMoveCostMultiplier: 2
+  defaultArmorModifier: 3
+  defaultArmorExplosiveModifier: 3
+  defaultVisionModifier: 2
+  categoryModifiers:
+  - category: 0
+    canEnter: 1
+    moveCostMultiplier: 2
+    armorModifier: 3
+    armorExplosiveModifier: 3
+    visionModifier: 2
+  restrictBuildableTypes: 1
+  allowedBuildingIds: []

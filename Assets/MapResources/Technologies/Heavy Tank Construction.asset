@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a165939a4b60e149a102d52ccdf98e9, type: 3}
+  m_Name: Heavy Tank Construction
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.TechnologyDefinition
+  id: heavy_tank_construction
+  displayName: Heavy Tank Construction
+  description: Unlocks heavy tanks.
+  icon: {fileID: 3653383242593784139, guid: 4b80187cc44256e44b2b22eab3cdab52, type: 3}
+  researchTurns: 5
+  isIndustryLevel: 0
+  industryLevel: 1
+  prerequisiteTechnologies: []
+  researchBuildingIds:
+  - aug_tankf
+  - don_tankf
+  unitUpgrades: []
+  unlocksAbilityId: 

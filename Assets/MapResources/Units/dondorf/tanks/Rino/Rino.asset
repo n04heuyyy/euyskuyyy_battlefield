@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec0c68aa916984e45ae4d731e6ef43f9, type: 3}
+  m_Name: Rino
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.UnitDefinition
+  id: rino
+  displayName: Rino
+  teamSprites:
+  - {fileID: 21300000, guid: b42b0d70ebe9e444db5ed635fc40d76b, type: 3}
+  - {fileID: 21300000, guid: fea43567fa9ac0345b080ea5aade2105, type: 3}
+  - {fileID: 21300000, guid: 4ef28e7e42620194e93059ccce1eca7d, type: 3}
+  - {fileID: 21300000, guid: 80d4dcddbbcaab44bb1fde371708516a, type: 3}
+  teamSpritesLoaded: []
+  targetClass: 7
+  cost: 4
+  maxHp: 30
+  visionRange: 4
+  mendAffinityPercent: 100
+  speed: 4
+  power:
+    damagePerHit: 36
+    attackCount: 1
+    weapon: {fileID: 11400000, guid: 72c41cb8555a5434cb3d419d713123ae, type: 2}
+    minAttackRange: 1
+    maxAttackRange: 2
+    missChancePercent: 0
+    hasAreaOfEffect: 0
+    areaOfEffectRadius: 1
+    areaOfEffectDamagePercent: 50
+  repairPower: 0
+  healPower: 0
+  constructAffinityPercent: 100
+  builderBuildingIds: []
+  requiredTechnologies:
+  - {fileID: 11400000, guid: faf57df35b4ed2541a115ae295856884, type: 2}
+  upgradeTo: []
+  specialAbilities: []
+  buildableBuildings:
+  - {fileID: 11400000, guid: 903ffe6053781774ba86d5b20c57fb40, type: 2}
+  garrisonCapacity: 0
+  allowAttackFromInside: 0
+  useSecondaryTargetClass: 0
+  secondaryTargetClass: 7
+  transportable: 0
+  canCaptureBuildings: 0
+  movementUsesAction: 0
+  firstStrike: 0
+  noCounterAttack: 0
+  cannotBeCountered: 0
+  isStealthUnit: 0
+  detectsStealthUnits: 0
+  canInspectContents: 0
+  canResetProduction: 0
+  activeEffects: []
+  roleTags: 00000000i
+  armor:
+    vsNormal: 3
+    vsExplosive: 2

@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec0c68aa916984e45ae4d731e6ef43f9, type: 3}
+  m_Name: Augest Mortarmen
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.UnitDefinition
+  id: aug_mortar
+  displayName: Augest Mortarmen
+  teamSprites:
+  - {fileID: 21300000, guid: e5377c4849770f54fa84c7116e492d4e, type: 3}
+  - {fileID: 21300000, guid: d747e2f83cd3f2f4886858825504d8d4, type: 3}
+  - {fileID: 21300000, guid: e678ec025bb24894fa9a0c71a24992c5, type: 3}
+  - {fileID: 21300000, guid: 0be475a25c9e0dc4c8738cdd100ff531, type: 3}
+  teamSpritesLoaded: []
+  targetClass: 0
+  cost: 2
+  maxHp: 40
+  visionRange: 3
+  mendAffinityPercent: 100
+  speed: 2
+  power:
+    damagePerHit: 8
+    attackCount: 1
+    weapon: {fileID: 11400000, guid: 471495c94bdd95d43a56cd8a239c43fa, type: 2}
+    minAttackRange: 1
+    maxAttackRange: 2
+    missChancePercent: 0
+    hasAreaOfEffect: 0
+    areaOfEffectRadius: 1
+    areaOfEffectDamagePercent: 100
+  repairPower: 0
+  healPower: 0
+  constructAffinityPercent: 100
+  builderBuildingIds: []
+  requiredTechnologies: []
+  upgradeTo: []
+  specialAbilities: []
+  buildableBuildings: []
+  garrisonCapacity: 0
+  allowAttackFromInside: 0
+  useSecondaryTargetClass: 0
+  secondaryTargetClass: 15
+  transportable: 0
+  canCaptureBuildings: 0
+  movementUsesAction: 0
+  firstStrike: 0
+  noCounterAttack: 1
+  cannotBeCountered: 0
+  isStealthUnit: 0
+  detectsStealthUnits: 0
+  canInspectContents: 0
+  activeEffects: []
+  roleTags: 01000000i
+  armor:
+    vsNormal: 0
+    vsExplosive: 0

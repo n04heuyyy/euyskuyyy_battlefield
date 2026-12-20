@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec924af5780adca4d8092fb051de645d, type: 3}
+  m_Name: Dondorf Barracks
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.BuildingDefinition
+  id: don_barracks
+  displayName: Dondorf Barracks
+  teamSprites:
+  - {fileID: 21300000, guid: 717b962db36829a40a2e0090a28e05f5, type: 3}
+  - {fileID: 21300000, guid: 7955641593e06094d808edc96c1e75de, type: 3}
+  - {fileID: 21300000, guid: 7fc9ee078a4f14b43b210b2107dc3c38, type: 3}
+  - {fileID: 21300000, guid: 4b8b9b0d70c4f4745b1b90373163b29c, type: 3}
+  teamSpritesLoaded:
+  - {fileID: 21300000, guid: e841956e0b93f6049b12f8b28830b771, type: 3}
+  - {fileID: 21300000, guid: 160d91cffee4db041a2c55f40ef7cb25, type: 3}
+  - {fileID: 21300000, guid: b6f408b7ef46aed428704071229ab3d3, type: 3}
+  - {fileID: 21300000, guid: 4e798a366081a0f498d9544aaee75333, type: 3}
+  targetClass: 9
+  maxHp: 60
+  cost: 4
+  constructAffinityPercent: 400
+  mendAffinityPercent: 80
+  healRate: 25
+  mendRate: 0
+  teamSpritesUnderConstruction:
+  - {fileID: 21300000, guid: 717b962db36829a40a2e0090a28e05f5, type: 3}
+  - {fileID: 21300000, guid: 7955641593e06094d808edc96c1e75de, type: 3}
+  - {fileID: 21300000, guid: 7fc9ee078a4f14b43b210b2107dc3c38, type: 3}
+  - {fileID: 21300000, guid: 4b8b9b0d70c4f4745b1b90373163b29c, type: 3}
+  power:
+    damagePerHit: 0
+    attackCount: 1
+    weapon: {fileID: 0}
+    minAttackRange: 1
+    maxAttackRange: 1
+    missChancePercent: 0
+    hasAreaOfEffect: 0
+    areaOfEffectRadius: 1
+    areaOfEffectDamagePercent: 50
+  visionRange: 3
+  countsTowardBuildingLimit: 1
+  countsForSurvival: 1
+  useSecondaryTargetClass: 0
+  secondaryTargetClass: 11
+  isBridge: 0
+  infantryOnlyPassable: 0
+  canBeCaptured: 0
+  canProduceUnits: 1
+  producibleUnits:
+  - {fileID: 11400000, guid: bc68443edd5387a43bf2f3f3863965c0, type: 2}
+  - {fileID: 11400000, guid: 0abdcdbc673ca9446a9da6e2c88f067d, type: 2}
+  - {fileID: 11400000, guid: a7fbdc0e14130fd46b1aaf146ea30a80, type: 2}
+  - {fileID: 11400000, guid: 33469c5ec53b4a346bc071e65f9f4c00, type: 2}
+  - {fileID: 11400000, guid: dce5d9660e3f917428b642ef762b70ad, type: 2}
+  - {fileID: 11400000, guid: bdec7480499cf0b4fab73c0f3e7bb4da, type: 2}
+  - {fileID: 11400000, guid: e21ba788821d91c46b06cfacc3037cf5, type: 2}
+  - {fileID: 11400000, guid: 6919c3b99f298714a91af9bf8e7eac4f, type: 2}
+  - {fileID: 11400000, guid: 4a24d13d03181e540bfb2ddd620c7157, type: 2}
+  - {fileID: 11400000, guid: 7626dab92e625f146b8f8606e9c5b8af, type: 2}
+  - {fileID: 11400000, guid: 55a8a31716963b048a4b936d95e76158, type: 2}
+  - {fileID: 11400000, guid: 8fcb82fbcc495b345be9514faccfdd32, type: 2}
+  - {fileID: 11400000, guid: a4a4bde933e3a554883ae49fa6ff7058, type: 2}
+  - {fileID: 11400000, guid: f0588e64112beef43bddacdfcc0d8679, type: 2}
+  garrisonCapacity: 3
+  allowAttackFromInside: 0
+  cargoRule: 2
+  armor:
+    vsNormal: 4
+    vsExplosive: 4
+  isMine: 0
+  mineDamage: 10
+  mineDamageType: 1
+  hiddenFromEnemies: 0
+  canCounterAttack: 0

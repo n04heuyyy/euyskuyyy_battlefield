@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec0c68aa916984e45ae4d731e6ef43f9, type: 3}
+  m_Name: Thonk 26T
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.UnitDefinition
+  id: thonk_26t
+  displayName: Thonk 26T
+  teamSprites:
+  - {fileID: 21300000, guid: 037ae555544a055418fb57a2ffae800a, type: 3}
+  - {fileID: 21300000, guid: c1656ef7f2d2cd349b906f6242492ac8, type: 3}
+  - {fileID: 21300000, guid: edea3052546226f4aafac3e3d8ed0985, type: 3}
+  - {fileID: 21300000, guid: 26de241faf68c3e4498f5b3db02ee579, type: 3}
+  teamSpritesLoaded: []
+  targetClass: 6
+  cost: 2
+  maxHp: 17
+  visionRange: 4
+  mendAffinityPercent: 100
+  speed: 3
+  power:
+    damagePerHit: 15
+    attackCount: 1
+    weapon: {fileID: 11400000, guid: 57d86d8ef23bf0847bc64f7eb779c48f, type: 2}
+    minAttackRange: 1
+    maxAttackRange: 1
+    missChancePercent: 0
+    hasAreaOfEffect: 0
+    areaOfEffectRadius: 1
+    areaOfEffectDamagePercent: 50
+  repairPower: 0
+  healPower: 0
+  constructAffinityPercent: 100
+  builderBuildingIds: []
+  requiredTechnologies: []
+  upgradeTo: []
+  specialAbilities: []
+  buildableBuildings:
+  - {fileID: 11400000, guid: e706c43b47915724e95241b96f223653, type: 2}
+  - {fileID: 11400000, guid: 902b310f0422461408188d15028dcc2f, type: 2}
+  garrisonCapacity: 0
+  allowAttackFromInside: 0
+  useSecondaryTargetClass: 0
+  secondaryTargetClass: 7
+  transportable: 0
+  canCaptureBuildings: 0
+  movementUsesAction: 0
+  firstStrike: 0
+  noCounterAttack: 0
+  cannotBeCountered: 0
+  isStealthUnit: 0
+  detectsStealthUnits: 0
+  canInspectContents: 0
+  canResetProduction: 0
+  activeEffects: []
+  roleTags: 
+  armor:
+    vsNormal: 2
+    vsExplosive: 1

@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a165939a4b60e149a102d52ccdf98e9, type: 3}
+  m_Name: Hill Camouflage
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.TechnologyDefinition
+  id: hill_camo
+  displayName: Hill Camouflage
+  description: Infantries go invisible on mountains.
+  icon: {fileID: -3967997594470614930, guid: 519f5486835bfa2449192d2b27befc75, type: 3}
+  researchTurns: 5
+  isIndustryLevel: 0
+  industryLevel: 1
+  prerequisiteTechnologies: []
+  researchBuildingIds:
+  - aug_barracks
+  - don_barracks
+  unitUpgrades: []
+  unlocksAbilityId: 
+  camouflageTerrainObjectIds:
+  - Mountains
+  sharesAllyVision: 0

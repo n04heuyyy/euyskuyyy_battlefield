@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec0c68aa916984e45ae4d731e6ef43f9, type: 3}
+  m_Name: Dondorf Flamethrower
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.UnitDefinition
+  id: don_flame
+  displayName: Dondorf Flamethrower
+  teamSprites:
+  - {fileID: 21300000, guid: bb908b31128d88244ad0f3b87f56a362, type: 3}
+  - {fileID: 21300000, guid: 5bfa93f4cf0152e42be76e1a5fa85fe5, type: 3}
+  - {fileID: 21300000, guid: b1df16db5613db042a432d970d948e13, type: 3}
+  - {fileID: 21300000, guid: 6155660bf3aa88e4abdb44cfa83e34f3, type: 3}
+  teamSpritesLoaded: []
+  targetClass: 0
+  cost: 2
+  maxHp: 32
+  visionRange: 3
+  mendAffinityPercent: 100
+  speed: 3
+  power:
+    damagePerHit: 4
+    attackCount: 1
+    weapon: {fileID: 11400000, guid: 89ce3be401551584ba74a61c6d3a0c6b, type: 2}
+    minAttackRange: 1
+    maxAttackRange: 1
+    missChancePercent: 0
+    hasAreaOfEffect: 0
+    areaOfEffectRadius: 1
+    areaOfEffectDamagePercent: 100
+  repairPower: 0
+  healPower: 0
+  constructAffinityPercent: 100
+  builderBuildingIds: []
+  requiredTechnologies: []
+  upgradeTo: []
+  specialAbilities:
+  - {fileID: 11400000, guid: 8e69aed8628ac0c4bb29f8d7f972fc0e, type: 2}
+  buildableBuildings: []
+  garrisonCapacity: 0
+  allowAttackFromInside: 0
+  useSecondaryTargetClass: 0
+  secondaryTargetClass: 15
+  transportable: 0
+  canCaptureBuildings: 1
+  movementUsesAction: 0
+  firstStrike: 0
+  noCounterAttack: 0
+  cannotBeCountered: 0
+  isStealthUnit: 0
+  detectsStealthUnits: 0
+  canInspectContents: 0
+  activeEffects: []
+  roleTags: 0100000003000000i
+  armor:
+    vsNormal: 0
+    vsExplosive: 0

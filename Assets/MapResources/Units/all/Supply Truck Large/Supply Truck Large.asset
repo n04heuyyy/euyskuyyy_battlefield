@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec0c68aa916984e45ae4d731e6ef43f9, type: 3}
+  m_Name: Supply Truck Large
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.UnitDefinition
+  id: supply_3turn
+  displayName: Supply Truck (3 turns)
+  teamSprites:
+  - {fileID: 21300000, guid: fcaf4237cb58e8949b6f8be3052a0eff, type: 3}
+  - {fileID: 21300000, guid: 69a58692271031a46ba3242e05fd59ae, type: 3}
+  - {fileID: 21300000, guid: 5d41420273752754cba80c5e4c4fad50, type: 3}
+  - {fileID: 21300000, guid: a6273b1d12a5e1e4cbf3ffdef6779782, type: 3}
+  teamSpritesLoaded: []
+  targetClass: 4
+  cost: 5
+  maxHp: 25
+  visionRange: 4
+  mendAffinityPercent: 100
+  speed: 4
+  power:
+    damagePerHit: 0
+    attackCount: 1
+    weapon: {fileID: 11400000, guid: d993a789262da8543bef83d2544eb672, type: 2}
+    minAttackRange: 1
+    maxAttackRange: 1
+    missChancePercent: 0
+    hasAreaOfEffect: 0
+    areaOfEffectRadius: 1
+    areaOfEffectDamagePercent: 50
+  repairPower: 0
+  healPower: 0
+  constructAffinityPercent: 100
+  moveSound: {fileID: 0}
+  moveSoundAlt: {fileID: 0}
+  moveVolume: 0.8
+  selectSound: {fileID: 0}
+  builderBuildingIds: []
+  requiredTechnologies: []
+  upgradeTo: []
+  specialAbilities: []
+  buildableBuildings: []
+  garrisonCapacity: 0
+  allowAttackFromInside: 0
+  cargoRule: 1
+  useSecondaryTargetClass: 0
+  secondaryTargetClass: 7
+  transportable: 0
+  uniqueUnit: 0
+  supplyTurns: 3
+  canCaptureBuildings: 0
+  movementUsesAction: 0
+  firstStrike: 0
+  noCounterAttack: 0
+  cannotBeCountered: 0
+  isStealthUnit: 0
+  detectsStealthUnits: 0
+  canInspectContents: 0
+  activeEffects: []
+  roleTags: 
+  armor:
+    vsNormal: 0
+    vsExplosive: 0

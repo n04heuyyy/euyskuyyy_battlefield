@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed87ebf66715b3d4c82f98e3a26a4fc7, type: 3}
+  m_Name: pavement
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.TerrainTypeDefinition
+  id: pavement
+  walkable: 1
+  isWater: 0
+  moveCost: 1
+  sprite: {fileID: -2363976048197542091, guid: 16ea743dbaca1694094389f0f8efc326, type: 3}
+  previewColor: {r: 0.2392157, g: 0.23529413, b: 0.2392157, a: 0}

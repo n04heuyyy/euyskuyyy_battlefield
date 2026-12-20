@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec0c68aa916984e45ae4d731e6ef43f9, type: 3}
+  m_Name: Penserkrek RpsB t43 RL
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.UnitDefinition
+  id: don_rpg
+  displayName: Penserkrek RpsB t43 RL
+  teamSprites:
+  - {fileID: 21300000, guid: e057b32dc9f062643b7c5b1550784c3e, type: 3}
+  - {fileID: 21300000, guid: 0337a8b96f1cf6a44a980b54803a8b32, type: 3}
+  - {fileID: 21300000, guid: 474d946b6c5e2dc48b68dd577c6fc3bf, type: 3}
+  - {fileID: 21300000, guid: 35af9c2efb34b9e4197c29f018dcea13, type: 3}
+  teamSpritesLoaded: []
+  targetClass: 0
+  cost: 3
+  maxHp: 36
+  visionRange: 3
+  mendAffinityPercent: 100
+  speed: 3
+  power:
+    damagePerHit: 4.5
+    attackCount: 1
+    weapon: {fileID: 11400000, guid: b5bf1e02ef229664da665a1e88b78555, type: 2}
+    minAttackRange: 1
+    maxAttackRange: 1
+    missChancePercent: 0
+    hasAreaOfEffect: 0
+    areaOfEffectRadius: 1
+    areaOfEffectDamagePercent: 100
+  repairPower: 0
+  healPower: 0
+  constructAffinityPercent: 100
+  builderBuildingIds: []
+  requiredTechnologies:
+  - {fileID: 11400000, guid: cb0024c5e6bdcdb4d959f7f5fe23a3f1, type: 2}
+  upgradeTo: []
+  specialAbilities: []
+  buildableBuildings: []
+  garrisonCapacity: 0
+  allowAttackFromInside: 0
+  useSecondaryTargetClass: 1
+  secondaryTargetClass: 15
+  transportable: 0
+  canCaptureBuildings: 0
+  movementUsesAction: 0
+  firstStrike: 0
+  noCounterAttack: 0
+  cannotBeCountered: 0
+  isStealthUnit: 0
+  detectsStealthUnits: 0
+  canInspectContents: 0
+  activeEffects: []
+  roleTags: 00000000i
+  armor:
+    vsNormal: 0
+    vsExplosive: 1

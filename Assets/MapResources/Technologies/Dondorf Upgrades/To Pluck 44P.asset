@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a165939a4b60e149a102d52ccdf98e9, type: 3}
+  m_Name: To Pluck 44P
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.TechnologyDefinition
+  id: to_pluck_44p
+  displayName: To Pluck 44P AT
+  description: Upgrade to Pluck 44P 128mm AT
+  icon: {fileID: 21300000, guid: 6a489031bba359e43bec7256e51cd00f, type: 3}
+  researchTurns: 2
+  isIndustryLevel: 0
+  industryLevel: 1
+  prerequisiteTechnologies:
+  - {fileID: 11400000, guid: faf57df35b4ed2541a115ae295856884, type: 2}
+  - {fileID: 11400000, guid: a78f989ad1cb3b642978dea213ab2120, type: 2}
+  researchBuildingIds:
+  - don_gunf
+  unitUpgrades:
+  - from: {fileID: 11400000, guid: 72f674108e7d27c4985da81f9d3c9580, type: 2}
+    to: {fileID: 11400000, guid: b7833a5189f57834296e5a310f0a8098, type: 2}
+  unlocksAbilityId: 

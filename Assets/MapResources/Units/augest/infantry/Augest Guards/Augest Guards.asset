@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec0c68aa916984e45ae4d731e6ef43f9, type: 3}
+  m_Name: Augest Guards
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.UnitDefinition
+  id: aug_guards
+  displayName: Augest Guards
+  teamSprites:
+  - {fileID: 21300000, guid: 523f3ef19d2dc89409d235aaea5d1f30, type: 3}
+  - {fileID: 21300000, guid: 8e062529abc2ef8429ad00239fb14f06, type: 3}
+  - {fileID: 21300000, guid: 2160e741c0f7a7840a9d57d7db3a7fbf, type: 3}
+  - {fileID: 21300000, guid: 39dc42d121419a74692cdcf23f84d9f3, type: 3}
+  teamSpritesLoaded: []
+  targetClass: 0
+  cost: 3
+  maxHp: 48
+  visionRange: 4
+  mendAffinityPercent: 100
+  speed: 3
+  power:
+    damagePerHit: 6
+    attackCount: 1
+    weapon: {fileID: 11400000, guid: 9ce6b665387a4df409087c945efeedfa, type: 2}
+    minAttackRange: 1
+    maxAttackRange: 1
+    missChancePercent: 0
+    hasAreaOfEffect: 0
+    areaOfEffectRadius: 1
+    areaOfEffectDamagePercent: 100
+  repairPower: 0
+  healPower: 0
+  constructAffinityPercent: 100
+  moveSound: {fileID: 0}
+  moveVolume: 0.8
+  builderBuildingIds: []
+  requiredTechnologies:
+  - {fileID: 11400000, guid: cb0024c5e6bdcdb4d959f7f5fe23a3f1, type: 2}
+  upgradeTo: []
+  specialAbilities:
+  - {fileID: 11400000, guid: 7bfaf6544cd79ac4b9a19cdc0ebdb2b0, type: 2}
+  - {fileID: 11400000, guid: 0f57b002968ad19469953c7784ca6fe0, type: 2}
+  buildableBuildings: []
+  garrisonCapacity: 0
+  allowAttackFromInside: 0
+  cargoRule: 1
+  useSecondaryTargetClass: 0
+  secondaryTargetClass: 0
+  transportable: 0
+  canCaptureBuildings: 1
+  movementUsesAction: 0
+  firstStrike: 0
+  noCounterAttack: 0
+  cannotBeCountered: 0
+  isStealthUnit: 0
+  detectsStealthUnits: 0
+  canInspectContents: 0
+  activeEffects: []
+  roleTags: 
+  armor:
+    vsNormal: 1
+    vsExplosive: 0

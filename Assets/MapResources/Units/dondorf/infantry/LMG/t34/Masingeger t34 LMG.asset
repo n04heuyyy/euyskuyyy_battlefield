@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec0c68aa916984e45ae4d731e6ef43f9, type: 3}
+  m_Name: Masingeger t34 LMG
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.UnitDefinition
+  id: don_lmg_t34
+  displayName: Masingeger t34 LMG
+  teamSprites:
+  - {fileID: 21300000, guid: c7a65383bb3ba9445a137598e88d9368, type: 3}
+  - {fileID: 21300000, guid: 8647f31021f70994bbce21a541a21ee5, type: 3}
+  - {fileID: 21300000, guid: f2c9032ee968dba429ad4a388f989c65, type: 3}
+  - {fileID: 21300000, guid: e93ff2c2747dd7143967dd154bd3c061, type: 3}
+  teamSpritesLoaded: []
+  targetClass: 0
+  cost: 2
+  maxHp: 35
+  visionRange: 3
+  mendAffinityPercent: 100
+  speed: 3
+  power:
+    damagePerHit: 4
+    attackCount: 2
+    weapon: {fileID: 11400000, guid: 823f670b66555e7408baee58776d8658, type: 2}
+    minAttackRange: 1
+    maxAttackRange: 1
+    missChancePercent: 0
+    hasAreaOfEffect: 0
+    areaOfEffectRadius: 1
+    areaOfEffectDamagePercent: 100
+  repairPower: 0
+  healPower: 0
+  constructAffinityPercent: 100
+  builderBuildingIds: []
+  requiredTechnologies: []
+  upgradeTo:
+  - {fileID: 11400000, guid: cc0764cba5e23584cbe745ec4f34928e, type: 2}
+  specialAbilities: []
+  buildableBuildings: []
+  garrisonCapacity: 0
+  allowAttackFromInside: 0
+  useSecondaryTargetClass: 1
+  secondaryTargetClass: 16
+  transportable: 0
+  canCaptureBuildings: 1
+  movementUsesAction: 0
+  firstStrike: 0
+  noCounterAttack: 0
+  cannotBeCountered: 0
+  isStealthUnit: 0
+  detectsStealthUnits: 0
+  canInspectContents: 0
+  activeEffects: []
+  roleTags: 01000000i
+  armor:
+    vsNormal: 0
+    vsExplosive: 0

@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec0c68aa916984e45ae4d731e6ef43f9, type: 3}
+  m_Name: M30 122mm Howitzer
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.UnitDefinition
+  id: m30_122mm
+  displayName: M1938 122mm Howitzer
+  teamSprites:
+  - {fileID: 21300000, guid: 49286b1d6a23d4240b5f5737b24e880b, type: 3}
+  - {fileID: 21300000, guid: 13d4842c29735e645b1904c0fe14fb94, type: 3}
+  - {fileID: 21300000, guid: de81aa68d816d5540833069cd3d268b8, type: 3}
+  - {fileID: 21300000, guid: 717077bb7d3dbaa459931b0224892022, type: 3}
+  targetClass: 11
+  cost: 3
+  maxHp: 12
+  visionRange: 3
+  mendAffinityPercent: 100
+  speed: 1
+  power:
+    damagePerHit: 12
+    attackCount: 1
+    weapon: {fileID: 11400000, guid: e35a70573dac0bb4c9d235ed030778f3, type: 2}
+    minAttackRange: 1
+    maxAttackRange: 3
+    missChancePercent: 50
+    hasAreaOfEffect: 1
+    areaOfEffectRadius: 1
+    areaOfEffectDamagePercent: 75
+  repairPower: 0
+  builderBuildingIds: []
+  garrisonCapacity: 0
+  allowAttackFromInside: 0
+  useSecondaryTargetClass: 0
+  secondaryTargetClass: 11
+  transportable: 1
+  canCaptureBuildings: 0
+  movementUsesAction: 0
+  firstStrike: 0
+  noCounterAttack: 1
+  cannotBeCountered: 0
+  isStealthUnit: 0
+  detectsStealthUnits: 0
+  activeEffects: []
+  roleTags: 01000000i
+  armor:
+    vsNormal: 1
+    vsExplosive: 3

@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec0c68aa916984e45ae4d731e6ef43f9, type: 3}
+  m_Name: Pluck 44P 128mm AT
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.UnitDefinition
+  id: pluck44p_128mm
+  displayName: Pluck 44P 128mm AT
+  teamSprites:
+  - {fileID: 21300000, guid: f5312e356a53f21498c9016a0a8037d0, type: 3}
+  - {fileID: 21300000, guid: 6a489031bba359e43bec7256e51cd00f, type: 3}
+  - {fileID: 21300000, guid: d8ca4c6352b4d00429a57132cea6a507, type: 3}
+  - {fileID: 21300000, guid: aec215adba65ca940bfda926fc836bf7, type: 3}
+  targetClass: 11
+  cost: 3
+  maxHp: 18
+  visionRange: 3
+  mendAffinityPercent: 100
+  speed: 1
+  power:
+    damagePerHit: 30
+    attackCount: 1
+    weapon: {fileID: 11400000, guid: ac5b6067d4a5739459c244ff25903b9d, type: 2}
+    minAttackRange: 1
+    maxAttackRange: 2
+    missChancePercent: 0
+    hasAreaOfEffect: 0
+    areaOfEffectRadius: 1
+    areaOfEffectDamagePercent: 50
+  repairPower: 0
+  healPower: 0
+  constructAffinityPercent: 100
+  builderBuildingIds: []
+  requiredTechnologies:
+  - {fileID: 11400000, guid: faf57df35b4ed2541a115ae295856884, type: 2}
+  - {fileID: 11400000, guid: 66a36cf92c208e044b9bea25e83e30bc, type: 2}
+  upgradeTo: []
+  isEngineer: 0
+  detectsHidden: 0
+  detectRange: 2
+  specialAbilities: []
+  buildableBuildings: []
+  productionTurns: 2
+  garrisonCapacity: 0
+  allowAttackFromInside: 0
+  useSecondaryTargetClass: 0
+  secondaryTargetClass: 11
+  transportable: 1
+  canCaptureBuildings: 0
+  movementUsesAction: 0
+  firstStrike: 0
+  noCounterAttack: 1
+  cannotBeCountered: 0
+  isStealthUnit: 0
+  detectsStealthUnits: 0
+  canInspectContents: 0
+  canResetProduction: 0
+  activeEffects: []
+  roleTags: 00000000i
+  armor:
+    vsNormal: 0
+    vsExplosive: 0

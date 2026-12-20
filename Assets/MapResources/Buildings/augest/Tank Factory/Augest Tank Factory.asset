@@ -1,0 +1,102 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec924af5780adca4d8092fb051de645d, type: 3}
+  m_Name: Augest Tank Factory
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.BuildingDefinition
+  id: aug_tankf
+  displayName: Augest Tank Factory
+  teamSprites:
+  - {fileID: 21300000, guid: f145175217f82614ea1c703e8f6c3e10, type: 3}
+  - {fileID: 21300000, guid: e4c5e5138ccfed243a642012912ee607, type: 3}
+  - {fileID: 21300000, guid: 450c35924c802ef44a1d03378bcdb843, type: 3}
+  - {fileID: 21300000, guid: be05182562937d945b56df5340cb6fee, type: 3}
+  teamSpritesLoaded:
+  - {fileID: 21300000, guid: 3ca7e7029f2b220488d373f3420c77c8, type: 3}
+  - {fileID: 21300000, guid: 93e02530dec72eb4f84610e35dd15be9, type: 3}
+  - {fileID: 21300000, guid: 05f0cc090a722ed44900bfa87b945c43, type: 3}
+  - {fileID: 21300000, guid: fb6c6de4fc5665046a4475fb83461c9f, type: 3}
+  targetClass: 9
+  maxHp: 80
+  selectSound: {fileID: 0}
+  cost: 6
+  constructAffinityPercent: 350
+  mendAffinityPercent: 80
+  healRate: 25
+  mendRate: 10
+  teamSpritesUnderConstruction:
+  - {fileID: 21300000, guid: f145175217f82614ea1c703e8f6c3e10, type: 3}
+  - {fileID: 21300000, guid: e4c5e5138ccfed243a642012912ee607, type: 3}
+  - {fileID: 21300000, guid: 450c35924c802ef44a1d03378bcdb843, type: 3}
+  - {fileID: 21300000, guid: be05182562937d945b56df5340cb6fee, type: 3}
+  power:
+    damagePerHit: 0
+    attackCount: 1
+    weapon: {fileID: 0}
+    minAttackRange: 1
+    maxAttackRange: 1
+    missChancePercent: 0
+    hasAreaOfEffect: 0
+    areaOfEffectRadius: 1
+    areaOfEffectDamagePercent: 50
+  visionRange: 3
+  countsTowardBuildingLimit: 1
+  countsForSurvival: 1
+  useSecondaryTargetClass: 0
+  secondaryTargetClass: 11
+  isBridge: 0
+  requiredTechnologies: []
+  upgradeTo: []
+  clearsTerrainObject: 0
+  becomesTerrainObject: {fileID: 0}
+  bridgeOverscan: 1.03
+  infantryOnlyPassable: 0
+  canBeCaptured: 0
+  canProduceUnits: 1
+  producibleUnits:
+  - {fileID: 11400000, guid: 76608036775787f43a7b9714ee82303a, type: 2}
+  - {fileID: 11400000, guid: ace17e46c1353144487c5ad7cff5d48e, type: 2}
+  - {fileID: 11400000, guid: 52fde58830874c747a3d8f3967090209, type: 2}
+  - {fileID: 11400000, guid: bde850ec074822b479aa685b390842f3, type: 2}
+  - {fileID: 11400000, guid: b5a9ea50569a8bd459c3b3d8ed8a86a5, type: 2}
+  - {fileID: 11400000, guid: 3df2023bc2b74b144a7ef07050ddff29, type: 2}
+  - {fileID: 11400000, guid: 17dc92a9a7b4252428d8b92af2316ac5, type: 2}
+  - {fileID: 11400000, guid: a79771830315ead40a02ae530766538d, type: 2}
+  - {fileID: 11400000, guid: 11c58da71b74c0d45ab8c56359d50dd0, type: 2}
+  - {fileID: 11400000, guid: 9837291645353ec4eba509126435d4a1, type: 2}
+  - {fileID: 11400000, guid: b0bdfba611f7dc9479b41c627c476142, type: 2}
+  - {fileID: 11400000, guid: 87302c8afd1e2b840aa5aff7ac682163, type: 2}
+  - {fileID: 11400000, guid: 21da882f263083941a4d25ceac26689a, type: 2}
+  - {fileID: 11400000, guid: db6583e38b9f82645ac0f9a33c242339, type: 2}
+  - {fileID: 11400000, guid: 9db1ce4a75662cc4c91978728afd4c56, type: 2}
+  - {fileID: 11400000, guid: c8437e3a34fb83346ab117a8766f1ad5, type: 2}
+  - {fileID: 11400000, guid: fd6f6d11f0e1c30489519bf6219a98b2, type: 2}
+  - {fileID: 11400000, guid: 260a38119e87c9146a13934c80b0c226, type: 2}
+  - {fileID: 11400000, guid: 16a2a98cdd04dae42a5698f9bfd0fd61, type: 2}
+  - {fileID: 11400000, guid: cf2027af4f536cf44bf86989d1687b40, type: 2}
+  - {fileID: 11400000, guid: 66877938f8b25c54bbcb25faf1f3e12f, type: 2}
+  - {fileID: 11400000, guid: a1242ef9eea18df4a8ea9098d9e0c78d, type: 2}
+  - {fileID: 11400000, guid: 4546564b1e5f32249a77c0fa2cfc8b15, type: 2}
+  - {fileID: 11400000, guid: b3ea5d580d2a7af448bafada39f976d6, type: 2}
+  - {fileID: 11400000, guid: 242fed63b5f41c54d8d47e9e0fded530, type: 2}
+  - {fileID: 11400000, guid: efead6e60c0cb104b8d30ee84fea0d33, type: 2}
+  garrisonCapacity: 3
+  allowAttackFromInside: 0
+  cargoRule: 2
+  armor:
+    vsNormal: 4
+    vsExplosive: 4
+  isMine: 0
+  mineDamage: 10
+  mineDamageType: 1
+  hiddenFromEnemies: 0
+  faceTargetOnAttack: 0
+  canCounterAttack: 0

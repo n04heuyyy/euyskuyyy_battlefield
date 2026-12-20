@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a165939a4b60e149a102d52ccdf98e9, type: 3}
+  m_Name: To 34T M1943
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.TechnologyDefinition
+  id: to_34t_m1943
+  displayName: To 34T M1943
+  description: Upgrade to Thonk 34T model 1943
+  icon: {fileID: 21300000, guid: 531a65e672830354fb9855b11fe3b2d8, type: 3}
+  researchTurns: 3
+  isIndustryLevel: 0
+  industryLevel: 1
+  prerequisiteTechnologies:
+  - {fileID: 11400000, guid: faf57df35b4ed2541a115ae295856884, type: 2}
+  - {fileID: 11400000, guid: f1a7407e9c8e61f4c8eb69a38fac46ab, type: 2}
+  researchBuildingIds:
+  - aug_tankf
+  unitUpgrades:
+  - from: {fileID: 11400000, guid: 3df2023bc2b74b144a7ef07050ddff29, type: 2}
+    to: {fileID: 11400000, guid: 17dc92a9a7b4252428d8b92af2316ac5, type: 2}
+  unlocksAbilityId: 

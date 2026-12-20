@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec0c68aa916984e45ae4d731e6ef43f9, type: 3}
+  m_Name: Thonk 34T M1940
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.UnitDefinition
+  id: thonk_34t_m1940
+  displayName: Thonk 34T model 1940
+  teamSprites:
+  - {fileID: 21300000, guid: c79ce9254e9e9824cb6b7dde44f1205e, type: 3}
+  - {fileID: 21300000, guid: 74780224f1dcb3449b4f5bee7a90a7c9, type: 3}
+  - {fileID: 21300000, guid: a601855e89ea5e941941bcffde05b28d, type: 3}
+  - {fileID: 21300000, guid: d167363b7bc46e14eb262825a460016f, type: 3}
+  teamSpritesLoaded: []
+  targetClass: 7
+  cost: 5
+  maxHp: 38
+  visionRange: 4
+  mendAffinityPercent: 100
+  speed: 5
+  power:
+    damagePerHit: 25
+    attackCount: 1
+    weapon: {fileID: 11400000, guid: 414e051e5ed981343a10daf722fa292f, type: 2}
+    minAttackRange: 1
+    maxAttackRange: 1
+    missChancePercent: 0
+    hasAreaOfEffect: 0
+    areaOfEffectRadius: 1
+    areaOfEffectDamagePercent: 50
+  repairPower: 0
+  healPower: 0
+  constructAffinityPercent: 100
+  builderBuildingIds: []
+  requiredTechnologies: []
+  upgradeTo:
+  - {fileID: 11400000, guid: f1a7407e9c8e61f4c8eb69a38fac46ab, type: 2}
+  specialAbilities: []
+  buildableBuildings:
+  - {fileID: 11400000, guid: e706c43b47915724e95241b96f223653, type: 2}
+  - {fileID: 11400000, guid: 902b310f0422461408188d15028dcc2f, type: 2}
+  garrisonCapacity: 0
+  allowAttackFromInside: 0
+  useSecondaryTargetClass: 0
+  secondaryTargetClass: 7
+  transportable: 0
+  canCaptureBuildings: 0
+  movementUsesAction: 0
+  firstStrike: 0
+  noCounterAttack: 0
+  cannotBeCountered: 0
+  isStealthUnit: 0
+  detectsStealthUnits: 0
+  canInspectContents: 0
+  canResetProduction: 0
+  activeEffects: []
+  roleTags: 
+  armor:
+    vsNormal: 5
+    vsExplosive: 3
