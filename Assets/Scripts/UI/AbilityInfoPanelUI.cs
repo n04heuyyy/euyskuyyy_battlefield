@@ -70,9 +70,9 @@ namespace Game.Map
         public string cooldownLabel = "Cooldown";
         public string targetLabel = "Target";
         public string instantText = "Instant";
-        public string armorBlockedText = "diblokir armor";
-        public string armorIgnoredText = "abaikan armor";
-        public string turnsSuffix = "giliran";
+        public string armorBlockedText = "blocked by armor";
+        public string armorIgnoredText = "ignores armor";
+        public string turnsSuffix = "turns";
         public string noneText = "-";
 
         private readonly ModalBlocker _blocker = new ModalBlocker { sortingBoost = 400 }; // di atas full info panel
@@ -171,16 +171,16 @@ namespace Game.Map
                 {
                     var parts = new List<string>();
                     if (a.healAmount > 0) parts.Add($"+{a.healAmount} HP");
-                    if (a.healPercentOfMaxHp > 0f) parts.Add($"+{a.healPercentOfMaxHp:0.##}% HP maks");
+                    if (a.healPercentOfMaxHp > 0f) parts.Add($"+{a.healPercentOfMaxHp:0.##}% max HP");
                     return "Heal " + (parts.Count > 0 ? string.Join(" ", parts) : "0");
                 }
                 case AbilityKind.ApplyStatus:
-                    return a.statusEffect != null ? $"Menerapkan {a.statusEffect.displayName}" : "Menerapkan efek";
+                    return a.statusEffect != null ? $"Applies {a.statusEffect.displayName}" : "Applies an effect";
                 case AbilityKind.PlaceBuilding:
-                    return a.buildingToPlace != null ? $"Membangun {a.buildingToPlace.GetDisplayName()}" : "Membangun bangunan";
-                case AbilityKind.ClearMine: return "Menghilangkan ranjau musuh";
-                case AbilityKind.SweepOut: return "Sweep out: unit di dalam bangunan terbunuh";
-                case AbilityKind.SabotageProduction: return "Mereset produksi/riset bangunan musuh (pemakai terpakai)";
+                    return a.buildingToPlace != null ? $"Builds {a.buildingToPlace.GetDisplayName()}" : "Builds a building";
+                case AbilityKind.ClearMine: return "Removes enemy mines";
+                case AbilityKind.SweepOut: return "Sweep out: units inside the building are killed";
+                case AbilityKind.SabotageProduction: return "Resets the enemy building's production/research (user is consumed)";
             }
             return "";
         }
@@ -197,21 +197,21 @@ namespace Game.Map
         {
             switch (a.kind)
             {
-                case AbilityKind.PlaceBuilding: return "sel kosong";
-                case AbilityKind.ClearMine: return "ranjau musuh";
+                case AbilityKind.PlaceBuilding: return "empty cell";
+                case AbilityKind.ClearMine: return "enemy mine";
                 case AbilityKind.SweepOut:
                 case AbilityKind.SabotageProduction:
-                    return "bangunan musuh" + (a.allowedBuildingIds != null && a.allowedBuildingIds.Count > 0 ? " (" + string.Join(", ", a.allowedBuildingIds) + ")" : "");
+                    return "enemy building" + (a.allowedBuildingIds != null && a.allowedBuildingIds.Count > 0 ? " (" + string.Join(", ", a.allowedBuildingIds) + ")" : "");
             }
-            string team = a.targetTeam == AbilityTargetTeam.Enemy ? "musuh" : a.targetTeam == AbilityTargetTeam.Ally ? "sekutu" : "semua";
-            string cats = "semua unit";
+            string team = a.targetTeam == AbilityTargetTeam.Enemy ? "enemy" : a.targetTeam == AbilityTargetTeam.Ally ? "ally" : "any";
+            string cats = "all units";
             if (a.allowedTargets != null && a.allowedTargets.Count > 0)
             {
                 var names = new List<string>();
                 foreach (TargetClass t in a.allowedTargets) names.Add(UnitIconUtility.GetCategoryLabel(t));
                 cats = string.Join(", ", names);
             }
-            return $"{team} - {cats}" + (a.allowSelf ? " (termasuk diri sendiri)" : "");
+            return $"{team} - {cats}" + (a.allowSelf ? " (including self)" : "");
         }
 
         private readonly List<Image> _reqIcons = new List<Image>();
@@ -274,7 +274,7 @@ namespace Game.Map
             if (a.kind == AbilityKind.ApplyStatus && a.statusEffect != null)
             {
                 int turns = a.durationTurns > 0 ? a.durationTurns : a.statusEffect.durationTurns;
-                sb.Append($"{a.statusEffect.displayName} ({turns} giliran)");
+                sb.Append($"{a.statusEffect.displayName} ({turns} turns)");
                 string sum = a.statusEffect.BuildSummary();
                 if (!string.IsNullOrEmpty(sum)) sb.Append('\n').Append(sum);
             }
@@ -284,7 +284,7 @@ namespace Game.Map
                 {
                     if (e == null) continue;
                     if (sb.Length > 0) sb.Append('\n');
-                    sb.Append($"{e.displayName} ({e.durationTurns} giliran)");
+                    sb.Append($"{e.displayName} ({e.durationTurns} turns)");
                     string sum = e.BuildSummary();
                     if (!string.IsNullOrEmpty(sum)) sb.Append('\n').Append(sum);
                 }

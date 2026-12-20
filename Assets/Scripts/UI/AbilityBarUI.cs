@@ -28,10 +28,10 @@ namespace Game.Map
         [Tooltip("Opsional: kosong = dicari otomatis di scene. Klik KANAN ikon ability membuka info ability ini.")]
         public AbilityInfoPanelUI abilityInfoPanel;
         [Tooltip("Teks kalau ability dalam cooldown. {0} = sisa giliran.")]
-        public string cooldownFormat = "Cooldown: {0} giliran";
-        public string noActionText = "Tidak ada aksi tersisa";
-        public string mustExitText = "Keluar dulu untuk digunakan";
-        public string lockedText = "Teknologi belum ditemukan";
+        public string cooldownFormat = "Cooldown: {0} turns";
+        public string noActionText = "No remaining actions";
+        public string mustExitText = "Exit first to use this";
+        public string lockedText = "Technology not researched yet";
 
         [Header("Teks ability terpilih")]
         [Tooltip("Teks di layout (mis. \"Ability Text\"), rata kanan. Muncul saat tombol ability ditekan (terpilih): nama ability, atau alasan kalau belum bisa dipakai. Hilang saat pilihan dibatalkan.")]

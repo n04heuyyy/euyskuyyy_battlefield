@@ -26,7 +26,7 @@ namespace Game.Map
         public TMP_Text townCenterText;
         [Tooltip("Opsional: putaran & giliran pemain aktif, di grup yang sama dengan batas unit/building.")]
         public TMP_Text turnText;
-        public string turnFormat = "Putaran {0} - Pemain {1}";
+        public string turnFormat = "Turn {0} - Player {1}";
 
         public string unitFormat = "{0}/{1}";
         public string buildingFormat = "{0}/{1}";
@@ -41,7 +41,7 @@ namespace Game.Map
         [Header("Daftar pemain (klik HUD batas)")]
         [Tooltip("Opsional: dialog untuk pemberitahuan pencapaian industri pemain lain. Kosong = dicari otomatis.")]
         public NoticeDialogUI notice;
-        public string industryNoticeFormat = "Pemain {0} mencapai Industry Level {1}.";
+        public string industryNoticeFormat = "Player {0} reached Industry Level {1}.";
         [Tooltip("Ukuran huruf & tinggi baris popup daftar pemain.")]
         public float popupFontSize = 34f;
         public Color popupDimColor = new Color(0f, 0f, 0f, 0.6f);
@@ -151,8 +151,8 @@ namespace Game.Map
 
                 string name = GameSession.DisplayName(o);
                 string type = ps != null && ps.isBot ? "Bot AI" : "Human";
-                string team = ps != null && ps.team >= 0 && ps.team < 100 ? "Regu " + (ps.team + 1) : "-";
-                string status = out_ ? "Tersingkir" : (turnManager != null && turnManager.ActiveOwner == o ? "Giliran" : "");
+                string team = ps != null && ps.team >= 0 && ps.team < 100 ? "Team " + (ps.team + 1) : "-";
+                string status = out_ ? "Eliminated" : (turnManager != null && turnManager.ActiveOwner == o ? "Turn" : "");
                 AddCell(row.transform, font, name, 230f, out_, popupFontSize);
                 AddCell(row.transform, font, f != null ? f.GetDisplayName() : "-", 220f, out_, popupFontSize);
                 AddCell(row.transform, font, type, 110f, out_, popupFontSize);

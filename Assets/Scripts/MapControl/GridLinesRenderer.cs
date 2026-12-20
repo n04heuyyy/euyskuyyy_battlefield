@@ -115,7 +115,7 @@ namespace Game.Map
                     painted++;
                 }
             }
-            Debug.Log($"[GridLinesRenderer] Redraw dipanggil, {painted} sel diisi (sortingOrder={sortingOrder}).");
+            GameLog.Info($"[GridLinesRenderer] Redraw dipanggil, {painted} sel diisi (sortingOrder={sortingOrder}).");
         }
 
         /// <summary>Bangun 1 tile garis grid (digenerate procedural, tanpa perlu sprite/asset), dipakai berulang untuk semua sel.</summary>

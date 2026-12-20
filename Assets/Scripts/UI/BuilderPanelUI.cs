@@ -43,7 +43,7 @@ namespace Game.Map
         public TMP_Text tooltipText;
         public Vector2 tooltipOffset = new Vector2(16f, -16f);
         [Tooltip("{0} = nama bangunan, {1} = jumlah aksi.")]
-        public string tooltipFormat = "{0}\\n{1} aksi";
+        public string tooltipFormat = "{0}\\n{1} actions";
 
         private UnitView _unit;
         private readonly List<Button> _buttons = new List<Button>();
@@ -205,7 +205,7 @@ namespace Game.Map
                 string reason = null;
                 bool allowed = i >= _defs.Count || gameRules == null || gameRules.CanBuild(_unit.owner, _defs[i], out reason);
                 bool ok = canAct && allowed;
-                _reasons.Add(!canAct ? "Tidak ada aksi tersisa" : (allowed ? "" : (string.IsNullOrEmpty(reason) ? "Tidak bisa dibangun" : reason)));
+                _reasons.Add(!canAct ? "No remaining actions" : (allowed ? "" : (string.IsNullOrEmpty(reason) ? "Cannot be built" : reason)));
                 _buttons[i].interactable = ok;
                 if (_buttons[i].targetGraphic != null)
                 {

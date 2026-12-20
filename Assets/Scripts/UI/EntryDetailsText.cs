@@ -14,11 +14,11 @@ namespace Game.Map
             var sb = new StringBuilder();
             sb.AppendLine(d.GetDisplayName());
             sb.AppendLine(UnitIconUtility.GetCategoryLabel(d.targetClass));
-            sb.AppendLine($"Biaya: {d.cost}");
+            sb.AppendLine($"Cost: {d.cost}");
             sb.AppendLine($"HP: {d.maxHp}");
-            if (d.CanAttack) sb.AppendLine($"Kekuatan: {d.power.damagePerHit:0.##}   Jarak: {d.power.maxAttackRange}");
-            sb.AppendLine($"Zirah: {d.armor.vsNormal}/{d.armor.vsExplosive}");
-            if (d.garrisonCapacity > 0) sb.AppendLine($"Kapasitas: {d.garrisonCapacity}");
+            if (d.CanAttack) sb.AppendLine($"Power: {d.power.damagePerHit:0.##}   Range: {d.power.maxAttackRange}");
+            sb.AppendLine($"Armor: {d.armor.vsNormal}/{d.armor.vsExplosive}");
+            if (d.garrisonCapacity > 0) sb.AppendLine($"Capacity: {d.garrisonCapacity}");
             return sb.ToString();
         }
 
@@ -27,12 +27,12 @@ namespace Game.Map
             var sb = new StringBuilder();
             sb.AppendLine(t.GetDisplayName());
             if (!string.IsNullOrEmpty(t.description)) sb.AppendLine(t.description);
-            sb.AppendLine($"Riset: {Mathf.Max(1, t.researchTurns)} giliran");
+            sb.AppendLine($"Research: {Mathf.Max(1, t.researchTurns)} turns");
             if (t.prerequisiteTechnologies != null && t.prerequisiteTechnologies.Count > 0)
             {
                 var names = new List<string>();
                 foreach (TechnologyDefinition p in t.prerequisiteTechnologies) if (p != null) names.Add(p.GetDisplayName());
-                sb.AppendLine("Syarat: " + string.Join(", ", names));
+                sb.AppendLine("Requires: " + string.Join(", ", names));
             }
             if (t.unitUpgrades != null)
                 foreach (UnitUpgradeRule r in t.unitUpgrades)
@@ -45,11 +45,11 @@ namespace Game.Map
             var sb = new StringBuilder();
             sb.AppendLine(d.GetDisplayName());
             sb.AppendLine(UnitIconUtility.GetCategoryLabel(d.targetClass));
-            sb.AppendLine($"Biaya: {d.cost}   Produksi: {Mathf.Max(1, d.productionTurns)} giliran");
+            sb.AppendLine($"Cost: {d.cost}   Production: {Mathf.Max(1, d.productionTurns)} turns");
             sb.AppendLine($"HP: {d.maxHp}");
-            sb.AppendLine($"Kekuatan: {d.power.damagePerHit} x{Mathf.Max(1, d.power.attackCount)}   Jarak: {d.power.maxAttackRange}");
-            sb.AppendLine($"Zirah: {d.armor.vsNormal}/{d.armor.vsExplosive}");
-            sb.AppendLine($"Kecepatan: {d.speed}   Pandangan: {d.visionRange}");
+            sb.AppendLine($"Power: {d.power.damagePerHit} x{Mathf.Max(1, d.power.attackCount)}   Range: {d.power.maxAttackRange}");
+            sb.AppendLine($"Armor: {d.armor.vsNormal}/{d.armor.vsExplosive}");
+            sb.AppendLine($"Speed: {d.speed}   Vision: {d.visionRange}");
             var tags = d.GetRoleTags();
             if (tags.Count > 0)
             {

@@ -38,12 +38,12 @@ namespace Game.Map
         [Tooltip("Opsional: detail unit yang sedang di-hover/dipilih.")]
         public TMP_Text detailText;
 
-        public string researchTurnsFormat = "{0} giliran";
+        public string researchTurnsFormat = "{0} turns";
         public string unitTurnsFormat = "{0}";
         [Tooltip("Teks di bawah nama unit: peningkatan yang tersedia. {0} = nama teknologi upgrade.")]
         public string upgradeFormat = "Upgrade: {0}";
         [Tooltip("Teks di bawah nama unit/teknologi yang belum bisa dipakai. {0} = teknologi yang kurang.")]
-        public string requireFormat = "Butuh: {0}";
+        public string requireFormat = "Requires: {0}";
         [Tooltip("Warna teks syarat / alasan yang belum terpenuhi (di bawah nama).")]
         public Color requirementColor = new Color(0.85f, 0.15f, 0.15f);
         public string researchingText = "Already in progress";
@@ -70,7 +70,7 @@ namespace Game.Map
         public GameObject tooltipRoot;
         public TMP_Text tooltipText;
         public Vector2 tooltipOffset = new Vector2(16f, -16f);
-        public string tooltipTurnsFormat = "{0} giliran";
+        public string tooltipTurnsFormat = "{0} turns";
         public float iconOnlyIconSize = 48f;
 
         private struct Entry
@@ -765,7 +765,7 @@ namespace Game.Map
                 if (missing.Count > 0) return string.Format(requireFormat, string.Join(", ", missing));
             }
             string n = _techNote != null ? _techNote(t) : "";
-            return string.IsNullOrEmpty(n) ? "Tidak bisa diriset sekarang" : n;
+            return string.IsNullOrEmpty(n) ? "Cannot be researched now" : n;
         }
 
         /// <summary>Nama peningkatan (teknologi upgrade) yang BELUM diriset untuk unit ini; kosong kalau tidak ada.</summary>

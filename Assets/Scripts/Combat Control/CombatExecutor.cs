@@ -154,7 +154,7 @@ namespace Game.Map
             if (outcome.damageInstances.Count > 0)
             {
                 float bonus = targetClass.HasValue ? power.GetBonusPercent(targetClass.Value, null) : 0f;
-                Debug.Log($"[Combat] {label} -> {targetCell}: power {power.damagePerHit}{powerDelta:+0.##;-0.##;0} bonus {bonus}% armor {(targetArmor != null ? targetArmor.GetArmor(power.GetDamageType()) : 0)} meleset={!outcome.hit} => {outcome.damageInstances[0].amount}");
+                GameLog.Info($"[Combat] {label} -> {targetCell}: power {power.damagePerHit}{powerDelta:+0.##;-0.##;0} bonus {bonus}% armor {(targetArmor != null ? targetArmor.GetArmor(power.GetDamageType()) : 0)} meleset={!outcome.hit} => {outcome.damageInstances[0].amount}");
             }
 
             // Suara & sprite kena: muncul bersamaan dengan damage (suara tembakan sudah diputar lebih dulu oleh pemanggil).
@@ -310,7 +310,7 @@ namespace Game.Map
 
             int counterDamage = CombatResolver.CalculateCounterDamage(
                 victimDef.power, attacker.GetTargetClass(), attacker.GetEffectiveArmor(), attacker.GetSecondaryTargetClass(), victim.GetPowerDelta());
-            Debug.Log($"[Combat] {victim.unitId} ({victim.typeId}) membalas {attacker.unitId} ({attacker.typeId}) sebesar {counterDamage} damage.");
+            GameLog.Info($"[Combat] {victim.unitId} ({victim.typeId}) membalas {attacker.unitId} ({attacker.typeId}) sebesar {counterDamage} damage.");
             if (counterDamage <= 0)
             {
                 DamagePopup.Spawn(AttackAnimator.HomePosition(attacker.transform), 0, DamagePopup.ZeroColor);

@@ -136,8 +136,8 @@ namespace Game.Map
             }
             if (powerDelta != 0) parts.Add($"{powerDelta:+0.##;-0.##} Power");
             if (speedDelta != 0f) parts.Add($"{speedDelta:+0.##;-0.##} Speed");
-            if (healPerTurn > 0) parts.Add($"Heal {healPerTurn} HP/giliran");
-            if (repairPerTurn > 0) parts.Add($"Repair {repairPerTurn} HP/giliran");
+            if (healPerTurn > 0) parts.Add($"Heal {healPerTurn} HP/turn");
+            if (repairPerTurn > 0) parts.Add($"Repair {repairPerTurn} HP/turn");
             return string.Join(", ", parts);
         }
     }

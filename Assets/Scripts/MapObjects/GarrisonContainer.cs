@@ -113,7 +113,7 @@ namespace Game.Map
             string msg = "[Supply] " + name + ": truk tidak bisa dipakai di sini - " + why;
             if (msg == s_lastSupplyLog) return;
             s_lastSupplyLog = msg;
-            Debug.Log(msg);
+            GameLog.Info(msg);
         }
 
         /// <summary>Dipanggil TurnManager di AKHIR giliran pemilik: supply truck mempercepat produksi/riset lalu hilang (yang tak terpakai tetap di dalam).</summary>
@@ -131,7 +131,7 @@ namespace Game.Map
             {
                 if (!q.TryBoost(t.Definition.supplyTurns))
                 {
-                    Debug.Log($"[Supply] {name}: truk tidak terpakai - sisa giliran {q.TurnsRemaining} <= pengurang truk {t.Definition.supplyTurns} (garrison penuh: {IsFull})");
+                    GameLog.Info($"[Supply] {name}: truk tidak terpakai - sisa giliran {q.TurnsRemaining} <= pengurang truk {t.Definition.supplyTurns} (garrison penuh: {IsFull})");
                     continue; // sisa giliran terlalu kecil: truk ini tidak dipakai
                 }
                 _contents.Remove(t);
@@ -148,7 +148,7 @@ namespace Game.Map
         public bool CanLoad(UnitView cargo, out string reason)
         {
             reason = null;
-            if (cargo != null && cargo.IsGarrisoned) { reason = "Unit sudah berada di dalam."; return false; }
+            if (cargo != null && cargo.IsGarrisoned) { reason = "Unit is already inside."; return false; }
             return CanReceive(cargo, out reason);
         }
 
@@ -157,24 +157,24 @@ namespace Game.Map
         {
             reason = null;
             CacheCarrier();
-            if (cargo == null) { reason = "Unit tidak valid."; return false; }
-            if (_buildingCarrier != null && _buildingCarrier.IsUnderConstruction) { reason = "Bangunan masih dibangun."; return false; }
-            if (cargo.owner != Owner) { reason = "Hanya unit sendiri yang bisa masuk."; return false; }
-            if (_unitCarrier == cargo) { reason = "Tidak bisa masuk ke diri sendiri."; return false; }
-            if (_contents.Contains(cargo)) { reason = "Unit sudah ada di sini."; return false; }
+            if (cargo == null) { reason = "Invalid unit."; return false; }
+            if (_buildingCarrier != null && _buildingCarrier.IsUnderConstruction) { reason = "Building is still under construction."; return false; }
+            if (cargo.owner != Owner) { reason = "Only your own units can enter."; return false; }
+            if (_unitCarrier == cargo) { reason = "A unit cannot enter itself."; return false; }
+            if (_contents.Contains(cargo)) { reason = "Unit is already here."; return false; }
             bool bypass = SupplyBypass(cargo);
-            if (IsFull && !bypass) { reason = "Penuh."; return false; }
+            if (IsFull && !bypass) { reason = "Full."; return false; }
             CargoRule rule = _unitCarrier != null && _unitCarrier.Definition != null ? _unitCarrier.Definition.cargoRule
                            : _buildingCarrier != null && _buildingCarrier.Definition != null ? _buildingCarrier.Definition.cargoRule : CargoRule.AllGroundUnits;
             if (!bypass && !CargoRules.Allows(rule, cargo.Definition))
-            { reason = "Jenis unit ini tidak bisa masuk: " + CargoRules.Describe(rule) + "."; return false; }
+            { reason = "This unit type cannot enter: " + CargoRules.Describe(rule) + "."; return false; }
 
             // Cegah siklus: wadah ini tidak boleh berada di dalam unit yang dimasukkan.
             UnitView walker = _unitCarrier;
             int guard = 0;
             while (walker != null && guard++ < 32)
             {
-                if (walker == cargo) { reason = "Tidak bisa masuk ke unit di dalamnya."; return false; }
+                if (walker == cargo) { reason = "Cannot enter a unit that it contains."; return false; }
                 walker = walker.Carrier != null ? walker.Carrier.GetComponent<UnitView>() : null;
             }
             return true;

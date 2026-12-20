@@ -19,7 +19,7 @@ namespace Game.Map
         public TMP_Text messageText;
         public Button okButton;
         [Tooltip("{0} = nama teknologi yang selesai diriset. \\n = baris baru (2 baris).")]
-        public string researchFormat = "Riset selesai:\n{0}";
+        public string researchFormat = "Research done:\n{0}";
         [Tooltip("Opsional: kosong = dicari otomatis. Setelah OK, kamera dipusatkan ke bangunan tempat riset selesai.")]
         public CameraController cameraController;
 

@@ -43,9 +43,9 @@ namespace Game.Map
         public float slot2IconSize = 0f;
         [Tooltip("Opsional: konfirmasi sebelum membatalkan produksi / riset.")]
         public ConfirmDialogUI confirmDialog;
-        public string cancelProductionMessage = "Batalkan produksi ini?";
-        public string cancelResearchMessage = "Batalkan riset ini?";
-        public string replaceInProgressMessage = "Produksi / riset yang sedang berjalan akan diganti dan dimulai ulang. Lanjutkan?";
+        public string cancelProductionMessage = "Cancel this production?";
+        public string cancelResearchMessage = "Cancel this research?";
+        public string replaceInProgressMessage = "The current production / research will be replaced and restarted. Continue?";
 
         [Header("Section Isi (garrison / muatan)")]
         public GameObject contentsSectionRoot;
@@ -86,17 +86,17 @@ namespace Game.Map
         public string idleTurnsString = "";
         [Tooltip("Tampil (merah) di tempat sisa giliran saat produksi berhenti karena garrison penuh.")]
         public string completeBuildingFirstText = "Complete building first";
-        public string garrisonFullText = "Garrison penuh - produksi berhenti";
-        public string unitCapText = "Batas unit tercapai - produksi berhenti";
+        public string garrisonFullText = "Garrison full - production halted";
+        public string unitCapText = "Unit limit reached - production halted";
         public Color blockedColor = new Color(0.9f, 0.15f, 0.15f);
         private bool _turnsColorCaptured;
         private Color _turnsDefaultColor = Color.white;
         [Tooltip("Tombol batal (membatalkan produksi / riset yang sedang berjalan).")]
         public Button clearProductionButton;
-        public string pickerTitle = "Pilih Unit Produksi";
-        public string turnsFormat = "{0} giliran";
+        public string pickerTitle = "Select Production Unit";
+        public string turnsFormat = "{0} turns";
         [Tooltip("Tampil di kotak 1 saat riset (opsional, mis. kosong).")]
-        public string researchTurnsFormat = "{0} giliran";
+        public string researchTurnsFormat = "{0} turns";
 
         [Header("Area keluar (muncul kalau pembawa ada di dalam wadah lain)")]
         public GameObject exitAreaRoot;
@@ -252,7 +252,7 @@ namespace Game.Map
         // Mode mata-mata: bangunan musuh dengan unit canInspectContents bersebelahan -> isi & produksinya terlihat; tombol silang = sabotase produksi.
         private bool _spyMode, _lastSpy;
         [Tooltip("Pesan konfirmasi sabotase produksi (unit mata-mata terpakai).")]
-        public string sabotageMessage = "Sabotase produksi? Unit mata-mata akan terpakai.";
+        public string sabotageMessage = "Sabotage production? The spy unit will be consumed.";
 
         private UnitView FindSpy()
         {

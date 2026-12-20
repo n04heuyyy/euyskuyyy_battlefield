@@ -84,9 +84,9 @@ namespace Game.Map
         [Tooltip("Di BAWAH nama: peta = \"{0} pemain - {1} x {2}\"; saved game = giliran ke berapa & siapa.")]
         public TMP_Text mapInfoText;
         [Tooltip("{0} = pemain maksimal, {1} x {2} = ukuran, {3} = tipe peta.")]
-        public string mapInfoFormat = "{0} pemain maks  -  {1} x {2}  -  {3}";
+        public string mapInfoFormat = "{0} players max  -  {1} x {2}  -  {3}";
         public string[] mapKindNames = { "Preset cities", "Random" };
-        public string savedInfoFormat = "Giliran {0}  -  Pemain {1}";
+        public string savedInfoFormat = "Turn {0}  -  Player {1}";
         [Tooltip("New Skirmish: 2 halaman (pemain -> opsi).")] public DetailLayout skirmishLayout = new DetailLayout();
         [Tooltip("New SP & Tutorial: 1 halaman, selector terkunci.")] public DetailLayout scenarioLayout = new DetailLayout();
         [Tooltip("Saved games: 1 halaman, semua terkunci.")] public DetailLayout savedLayout = new DetailLayout();
@@ -104,11 +104,11 @@ namespace Game.Map
         public Vector2 tooltipOffset = new Vector2(16f, -16f);
 
         [Header("Pesan")]
-        public string botUnavailableMessage = "Bot AI belum tersedia.";
-        public string minPlayersMessage = "Minimal 2 pemain.";
+        public string botUnavailableMessage = "Bot AI is not available yet.";
+        public string minPlayersMessage = "At least 2 players are required.";
         public string[] spawnNames = { "Same as preset", "Random" };
         public string noTeamText = "-";
-        public string needTwoTeamsMessage = "Minimal ada dua regu yang berbeda.";
+        public string needTwoTeamsMessage = "There must be at least two different teams.";
 
         [Header("Teks pilihan")]
         public string[] fogNames = { "Revealed", "Explored", "Fog of war" };
@@ -117,8 +117,8 @@ namespace Game.Map
         public string[] gameModeNames = { "Elimination", "Generals" };
         [TextArea] public string[] gameModeTips =
         {
-            "Elimination: kalahkan semua musuh (hancurkan semua unit dan bangunan pentingnya).",
-            "Generals: tiap pemain mendapat 1 General (unit khusus faksi) sebagai unit awal tambahan. General bisa diproduksi lagi tapi maksimal 1 per pemain. Jika General gugur, pemain itu langsung kalah.",
+            "Elimination: defeat all enemies (destroy all of their units and key buildings).",
+            "Generals: every player gets 1 General (a faction-specific unit) as an extra starting unit. A General can be produced again, but only 1 per player. If a player's General dies, that player loses immediately.",
         };
         public string randomFactionName = "Random";
         public string teamFormat = "{0}";
@@ -435,7 +435,7 @@ namespace Game.Map
 #endif
         }
 
-        private void ShowNotice(string msg) { if (notice != null) notice.Show(msg); else Debug.Log("[MainMenu] " + msg); }
+        private void ShowNotice(string msg) { if (notice != null) notice.Show(msg); else GameLog.Info("[MainMenu] " + msg); }
 
         private void ShowDetail(bool on)
         {
@@ -640,7 +640,7 @@ namespace Game.Map
         private void LoadSelectedSave()
         {
             if (_savedSelected == null) return;
-            if (!GameSaveSystem.RequestLoad(_savedPath)) { ShowNotice("Save tidak bisa dibaca."); return; }
+            if (!GameSaveSystem.RequestLoad(_savedPath)) { ShowNotice("This save could not be read."); return; }
             SceneManager.LoadScene(gameSceneName);
         }
 
@@ -648,7 +648,7 @@ namespace Game.Map
         {
             if (_savedSelected == null) return;
             Action doDelete = () => { GameSaveSystem.DeleteSave(_savedPath); _savedSelected = null; _savedPath = null; ShowDetail(false); RefreshSaved(); };
-            if (confirmDialog != null) confirmDialog.Show("Hapus save ini?", doDelete); else doDelete();
+            if (confirmDialog != null) confirmDialog.Show("Delete this save?", doDelete); else doDelete();
         }
 
         // ---------------- Peta ----------------

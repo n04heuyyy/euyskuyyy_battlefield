@@ -29,8 +29,8 @@ namespace Game.Map
         [Header("Info")]
         public TMP_Text populationText;
         public TMP_Text turnInfoText;
-        public string populationFormat = "Populasi: {0}/{1}";
-        public string turnInfoFormat = "Putaran {0} - Pemain {1}";
+        public string populationFormat = "Population: {0}/{1}";
+        public string turnInfoFormat = "Turn {0} - Player {1}";
 
         [Header("Kamus Unit")]
         public Button dictionaryButton;
@@ -38,18 +38,18 @@ namespace Game.Map
 
         [Header("Menyerah")]
         public Button surrenderButton;
-        public string surrenderConfirmMessage = "Menyerah? Kamu akan kalah dalam permainan ini.";
+        public string surrenderConfirmMessage = "Surrender? You will lose this match.";
         [Tooltip("Panel layar penuh yang muncul setelah ada yang menyerah.")]
         public GameObject gameOverRoot;
         public TMP_Text gameOverText;
         public Button gameOverBackButton;
         [Tooltip("Mulai ulang map yang sama dengan setup yang sama (memuat ulang scene permainan ini).")]
         public Button gameOverRestartButton;
-        public string gameOverFormat = "Pemain {0} menyerah.\nPemain {1} menang!";
+        public string gameOverFormat = "Player {0} surrendered.\nPlayer {1} wins!";
 
         [Header("Keluar (simpan & ke menu utama)")]
         public Button exitButton;
-        public string exitConfirmMessage = "Simpan progres dan kembali ke menu utama?";
+        public string exitConfirmMessage = "Save progress and return to the main menu?";
 
         [Header("Referensi")]
         public GameRules gameRules;
@@ -66,9 +66,9 @@ namespace Game.Map
         public static bool GameOver { get; private set; }
         public static GameMenuUI Instance { get; private set; }
         [Tooltip("Teks game over saat pemain kalah karena kehilangan semua unit & bangunan penting. {0}=yang kalah, {1}=pemenang.")]
-        public string eliminatedFormat = "Pemain {0} kehilangan semua unit dan bangunan pentingnya.\nPemain {1} menang!";
+        public string eliminatedFormat = "Player {0} lost all units and key buildings.\nPlayer {1} wins!";
         [Tooltip("Teks game over untuk lebih dari 2 pemain kalau pemenang tidak tunggal. {0}=pemenang.")]
-        public string winnerOnlyFormat = "Pemain {0} menang!";
+        public string winnerOnlyFormat = "Player {0} wins!";
         [Tooltip("OPSIONAL. Teks game over kalau pemenangnya satu regu berisi lebih dari 1 pemain. {0}=yang kalah, {1}=nomor regu. KOSONG = ikuti 'Eliminated Format' / 'Game Over Format' yang sudah diatur (kata \"Pemain {1}\" diganti \"Regu {1}\").")]
         public string eliminatedTeamFormat = "";
         private const string OldTeamDefault = "Pemain {0} kehilangan semua unit dan bangunan pentingnya.\nRegu {1} menang!";
@@ -83,7 +83,7 @@ namespace Game.Map
                 if (!fmt.Contains("Regu {1}") && !fmt.Contains("Team {1}")) fmt = baseFormat; // format tidak memuat kata pemain: {1} tetap diisi "Regu N" di bawah
             }
             bool hasWord = fmt.Contains("Regu {1}") || fmt.Contains("Team {1}");
-            return string.Format(fmt, GameSession.DisplayName(loser), hasWord ? (team + 1).ToString() : "Regu " + (team + 1));
+            return string.Format(fmt, GameSession.DisplayName(loser), hasWord ? (team + 1).ToString() : "Team " + (team + 1));
         }
         private readonly ModalBlocker _menuBlocker = new ModalBlocker();
         private readonly ModalBlocker _gameOverBlocker = new ModalBlocker();
@@ -216,7 +216,7 @@ namespace Game.Map
             if (turnManager != null && turnManager.interactionController != null) turnManager.interactionController.ClearSelection();
             if (gameOverText != null) gameOverText.text = text;
             if (gameOverRoot != null) { gameOverRoot.SetActive(true); _gameOverBlocker.Show(gameOverRoot); }
-            else Debug.Log("[GameMenuUI] " + text.Replace("\n", " "));
+            else GameLog.Info("[GameMenuUI] " + text.Replace("\n", " "));
         }
 
         // ---------------- Keluar ----------------

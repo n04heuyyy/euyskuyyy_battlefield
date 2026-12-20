@@ -27,7 +27,7 @@ namespace Game.Map
         public UnitFullInfoPanelUI fullInfoPanel;
         [Tooltip("Dialog konfirmasi (ConfirmDialogUI). Kosong = hapus tanpa konfirmasi.")]
         public ConfirmDialogUI confirmDialog;
-        public string deleteConfirmMessage = "Hapus unit ini dari permainan?";
+        public string deleteConfirmMessage = "Delete this unit from the game?";
 
         [Header("Referensi UI (drag dari Canvas kamu)")]
         public GameObject buttonsRoot;
@@ -40,8 +40,8 @@ namespace Game.Map
 
         [Header("Bangunan")]
         [Tooltip("Pesan konfirmasi hapus banyak objek. {0} = jumlah.")]
-        public string deleteMultiConfirmMessage = "Hapus {0} unit/bangunan terpilih dari permainan?";
-        public string deleteBuildingConfirmMessage = "Hapus bangunan ini dari permainan?";
+        public string deleteMultiConfirmMessage = "Delete {0} selected units/buildings from the game?";
+        public string deleteBuildingConfirmMessage = "Delete this building from the game?";
         [Tooltip("Kalau false, TC (Town Center) tidak bisa dihapus.")]
         public bool allowDeleteTownCenter = false;
 

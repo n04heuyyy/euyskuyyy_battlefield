@@ -170,7 +170,7 @@ namespace Game.Map
             terrainObjectsTilemap.SetTile(cell, tile);
             terrainObjectsTilemap.SetTransformMatrix(cell, ((Tile)tile).transform); // paksa matriks sel = transform tile (tidak ada sisa matriks lama)
             terrainObjectsTilemap.RefreshTile(cell);
-            if (debugConnections) Debug.Log($"[Connect] {def.id} ({x},{y}) n={n} e={e} s={s} w={w} -> {kind} rot={rot}");
+            if (debugConnections) GameLog.Info($"[Connect] {def.id} ({x},{y}) n={n} e={e} s={s} w={w} -> {kind} rot={rot}");
         }
 
         private void RepaintAround(int x, int y)

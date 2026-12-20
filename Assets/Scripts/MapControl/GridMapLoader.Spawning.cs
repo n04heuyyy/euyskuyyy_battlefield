@@ -60,7 +60,7 @@ namespace Game.Map
             {
                 int neutral = 0, neutralSpawned = 0;
                 foreach (UnitPlacement up in data.units) if (up != null && up.owner < 0) { neutral++; if (spawned.ContainsKey(up.id ?? "")) neutralSpawned++; }
-                Debug.Log($"[GridMapLoader] Unit dimuat: {spawned.Count}/{data.units.Count} (netral: {neutralSpawned}/{neutral}), sumber peta: {(GameSession.LastMapJson != null ? "dari menu/session" : "langsung")}.");
+                GameLog.Info($"[GridMapLoader] Unit dimuat: {spawned.Count}/{data.units.Count} (netral: {neutralSpawned}/{neutral}), sumber peta: {(GameSession.LastMapJson != null ? "dari menu/session" : "langsung")}.");
             }
             return spawned;
         }

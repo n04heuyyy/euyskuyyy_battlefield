@@ -68,9 +68,9 @@ namespace Game.Map
 
         [Header("Label Stat (teks sebelum angka)")]
         public string hpLabel = "HP";
-        public string powerLabel = "Kekuatan";
-        public string rangeLabel = "Jarak";
-        public string armorLabel = "Zirah";
+        public string powerLabel = "Power";
+        public string rangeLabel = "Range";
+        public string armorLabel = "Armor";
         [Tooltip("Warna angka stat yang sedang dikurangi efek status (mis. Fear).")]
         public Color reducedStatColor = UIPalette.StatReduced;
         [Tooltip("Warna angka stat yang sedang dinaikkan efek (buff/aura).")]
@@ -361,7 +361,7 @@ namespace Game.Map
             {
                 Image img = _spawnedEffectIcons[0];
                 img.sprite = b.GetBurnIcon(); img.enabled = img.sprite != null;
-                _iconTooltips[img] = $"Burning x{b.burningStacks}\n-{b.GetBurnDamagePerTurn()} HP/giliran sampai diperbaiki";
+                _iconTooltips[img] = $"Burning x{b.burningStacks}\n-{b.GetBurnDamagePerTurn()} HP/turn until repaired";
                 int minTurns = int.MaxValue;
                 foreach (int t in b.BurnTurnsRemaining) minTurns = Mathf.Min(minTurns, t);
                 Color c = img.color;
@@ -372,7 +372,7 @@ namespace Game.Map
             {
                 Image img = _spawnedEffectIcons[1];
                 if (b.SweepOutIcon != null) img.sprite = b.SweepOutIcon;
-                _iconTooltips[img] = $"{b.SweepOutName} ({b.sweepOutTurnsLeft} giliran)\nUnit yang masuk terbunuh";
+                _iconTooltips[img] = $"{b.SweepOutName} ({b.sweepOutTurnsLeft} turns)\nUnits that enter are killed";
                 Color c = img.color; c.a = 1f; img.color = c;
             }
             if (vanish)
@@ -381,7 +381,7 @@ namespace Game.Map
                 GridMapLoader gl = GridMapLoader.Current;
                 img.sprite = gl != null && gl.database != null && gl.database.vanishingIcon != null ? gl.database.vanishingIcon : null;
                 img.enabled = img.sprite != null;
-                _iconTooltips[img] = "Vanishing\nTerrain object di sel ini akan hilang saat pembersihan selesai";
+                _iconTooltips[img] = "Vanishing\nThe terrain object in this cell disappears when clearing finishes";
                 Color c = img.color; c.a = Mathf.Sin(Time.time * blinkSpeed) < 0f ? 0.2f : 1f; img.color = c;
             }
         }
@@ -504,7 +504,7 @@ namespace Game.Map
                     img.sprite = ResolveEffectSprite(status.data); img.enabled = img.sprite != null;
                     _iconTooltips[img] = status.data.untilRepaired
                         ? $"{status.data.displayName} (until repaired)\n{status.data.BuildSummary()}"
-                        : $"{status.data.displayName} ({status.remainingTurns} giliran)\n{status.data.BuildSummary()}";
+                        : $"{status.data.displayName} ({status.remainingTurns} turns)\n{status.data.BuildSummary()}";
                     ending = !status.data.untilRepaired && status.remainingTurns <= blinkAtRemainingTurns;
                 }
                 else

@@ -42,7 +42,7 @@ namespace Game.Map
         public float padding = 4f;
         public float iconSize = 40f;
         public TMP_Text emptyText;
-        public string emptyMessage = "Belum ada teknologi yang selesai diriset";
+        public string emptyMessage = "No technologies have been researched yet";
 
         private readonly List<Button> _entries = new List<Button>();
         private readonly ModalBlocker _blocker = new ModalBlocker();

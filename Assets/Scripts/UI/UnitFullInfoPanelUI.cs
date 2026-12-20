@@ -981,7 +981,7 @@ namespace Game.Map
         // lalu persentase kecepatan di terrain itu dalam kurung. Water tidak ditampilkan.
         private string BuildSpeedDetailsText(UnitDefinition def, float speed)
         {
-            if (database == null) return "(GameDatabase belum di-assign)";
+            if (database == null) return "(GameDatabase is not assigned)";
 
             // Base "plains": base terrain walkable pertama selain water (grass/sand/snow semuanya moveCost 1).
             string plainsId = null;

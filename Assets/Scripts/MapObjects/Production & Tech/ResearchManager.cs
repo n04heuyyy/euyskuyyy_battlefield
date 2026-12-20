@@ -162,11 +162,11 @@ namespace Game.Map
         public string GetSlotBlockReason(BuildingView building, TechnologyDefinition tech)
         {
             if (building == null || tech == null) return "";
-            if (building.IsUnderConstruction) return "Bangunan masih dibangun";
-            if (!tech.CanResearchAt(building.typeId)) return "Tidak bisa diriset di sini";
+            if (building.IsUnderConstruction) return "Building is still under construction";
+            if (!tech.CanResearchAt(building.typeId)) return "Cannot be researched here";
             if (Has(building.owner, tech)) return "Sudah diriset";
-            if (!HasAll(building.owner, tech.prerequisiteTechnologies)) return "Syarat belum terpenuhi";
-            return CanStart(building, tech) ? "" : "Tidak bisa diriset sekarang";
+            if (!HasAll(building.owner, tech.prerequisiteTechnologies)) return "Prerequisites not met";
+            return CanStart(building, tech) ? "" : "Cannot be researched now";
         }
 
         // ---------------- Aksi ----------------
@@ -199,7 +199,7 @@ namespace Game.Map
             if (!list.Contains(tech)) list.Add(tech);
 
             ApplyUnitUpgrades(owner, tech);
-            Debug.Log($"[ResearchManager] Pemain {owner} menyelesaikan riset \"{tech.GetDisplayName()}\".");
+            GameLog.Info($"[ResearchManager] Pemain {owner} menyelesaikan riset \"{tech.GetDisplayName()}\".");
             OnResearchCompleted?.Invoke(owner, tech, building);
             OnChanged?.Invoke();
         }

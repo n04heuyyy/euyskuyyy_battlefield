@@ -15,9 +15,9 @@ namespace Game.Map
         public TurnManager turnManager;
         public ConfirmDialogUI confirmDialog;
         public Button endTurnButton;
-        public string confirmMessage = "Akhiri putaran?";
+        public string confirmMessage = "End your turn?";
         [Tooltip("{0} = jumlah bangunan (TC + lainnya) yang tidak sedang memproduksi / meriset apa pun.")]
-        public string idleWarningFormat = "Peringatan: {0} bangunan tidak sedang memproduksi apa pun.";
+        public string idleWarningFormat = "Warning: {0} buildings are not producing anything.";
 
         private void Awake()
         {

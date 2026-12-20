@@ -106,7 +106,7 @@ namespace Game.Map
                 _slots.Add(b); // klik ditangani manual di HandleSlotClick (hit-test kursor), tidak bergantung raycast EventSystem
             }
 
-            if (debugContents) Debug.Log($"[BottomPanelUI] RebuildContents: isi={_container.Contents.Count}, kapasitas={capacity}, slot={_slots.Count}, tampil={shown}, section aktif={(contentsSectionRoot != null && contentsSectionRoot.activeInHierarchy)}");
+            if (debugContents) GameLog.Info($"[BottomPanelUI] RebuildContents: isi={_container.Contents.Count}, kapasitas={capacity}, slot={_slots.Count}, tampil={shown}, section aktif={(contentsSectionRoot != null && contentsSectionRoot.activeInHierarchy)}");
 
             for (int i = 0; i < _slots.Count; i++)
             {
@@ -127,7 +127,7 @@ namespace Game.Map
                     ApplySpentTint(icon, u);
                 }
                 _slots[i].interactable = filled;
-                if (debugContents && filled) Debug.Log($"[BottomPanelUI] slot {i}: unit={u.unitId}, sprite={(icon != null && icon.sprite != null ? icon.sprite.name : "NULL")}, icon={(icon != null ? icon.name + " enabled=" + icon.enabled + " size=" + icon.rectTransform.rect.size : "NULL")}, slotAktif={_slots[i].gameObject.activeInHierarchy}");
+                if (debugContents && filled) GameLog.Info($"[BottomPanelUI] slot {i}: unit={u.unitId}, sprite={(icon != null && icon.sprite != null ? icon.sprite.name : "NULL")}, icon={(icon != null ? icon.name + " enabled=" + icon.enabled + " size=" + icon.rectTransform.rect.size : "NULL")}, slotAktif={_slots[i].gameObject.activeInHierarchy}");
                 TMP_Text label = _slots[i].GetComponentInChildren<TMP_Text>(true);
                 if (label != null) label.text = filled && showSlotHpText ? $"{u.currentHp}" : "";
 
@@ -199,7 +199,7 @@ namespace Game.Map
 
         private void OnSlotClicked(int index)
         {
-            if (debugContents) Debug.Log($"[BottomPanelUI] slot {index} diklik");
+            if (debugContents) GameLog.Info($"[BottomPanelUI] slot {index} diklik");
             if (_container == null || index < 0 || index >= _container.Contents.Count || interactionController == null) return;
             interactionController.SelectUnitFromUI(_container.Contents[index]);
         }

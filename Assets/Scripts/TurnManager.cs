@@ -161,7 +161,7 @@ namespace Game.Map
             else for (int o = 0; o < n; o++) if (_eliminated.Contains(o) || (alive > 0 && !GameSession.AreAllies(o, last))) { loser = o; break; }
             if (loser < 0) loser = last == 0 ? 1 : 0;
             if (GameMenuUI.Instance != null) GameMenuUI.Instance.ShowEliminated(loser, alive >= 1 ? last : -1);
-            else Debug.Log($"[TurnManager] Game over. Pemenang: {(alive >= 1 ? (last + 1).ToString() : "-")}");
+            else GameLog.Info($"[TurnManager] Game over. Pemenang: {(alive >= 1 ? (last + 1).ToString() : "-")}");
         }
 
         private void Update()
@@ -270,7 +270,7 @@ namespace Game.Map
             if (interactionController != null) interactionController.activeOwner = _activeOwner;
             if (Mathf.Max(1, playerCount) > 1) FocusOnOwnerStart(_activeOwner);
 
-            Debug.Log($"[TurnManager] Giliran pemain {_activeOwner} dimulai.");
+            GameLog.Info($"[TurnManager] Giliran pemain {_activeOwner} dimulai.");
             if (mapLoader != null && !GameMenuUI.GameOver)
             {
                 try { GameSaveSystem.Save(mapLoader, this); } catch (System.Exception ex) { Debug.LogWarning("[TurnManager] Autosave gagal: " + ex.Message); }
