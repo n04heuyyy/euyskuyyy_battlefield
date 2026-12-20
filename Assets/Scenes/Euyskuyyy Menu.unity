@@ -43626,8 +43626,8 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 3e32da888b5c6ab4f94311aaf8e5edda, type: 3}
   - {fileID: 21300000, guid: 889f31950eea81e449d0b9989969d7e3, type: 3}
   - {fileID: 21300000, guid: e31f9797bb5db12428fa9bb801ff16c9, type: 3}
-  - {fileID: 21300000, guid: 7a841cda4e70a044e9184ac35598f43d, type: 3}
   - {fileID: 21300000, guid: 58fc690d590dcab479315a9d3a50ebe1, type: 3}
+  - {fileID: 21300000, guid: 7a841cda4e70a044e9184ac35598f43d, type: 3}
   allLabel: All
   allFactionsLabel: All
   allCategoriesLabel: All

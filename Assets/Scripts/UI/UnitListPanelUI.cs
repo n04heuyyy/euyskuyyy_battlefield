@@ -824,7 +824,7 @@ namespace Game.Map
             }
             if (e.building != null)
             {
-                if (detailText != null) detailText.text = BuildBuildingDetails(e.building);
+                if (detailText != null) detailText.text = EntryDetailsText.Building(e.building);
             }
             else if (e.unit != null)
             {
@@ -832,7 +832,7 @@ namespace Game.Map
                 {
                     _onPick(e.unit); // panel TIDAK ditutup di sini: pemanggil menutupnya (setelah konfirmasi, kalau ada)
                 }
-                else if (detailText != null) detailText.text = BuildDetails(e.unit);
+                else if (detailText != null) detailText.text = EntryDetailsText.Unit(e.unit);
             }
             else
             {
@@ -840,7 +840,7 @@ namespace Game.Map
                 {
                     _onPickTech(e.tech);
                 }
-                else if (detailText != null) detailText.text = BuildTechDetails(e.tech);
+                else if (detailText != null) detailText.text = EntryDetailsText.Tech(e.tech);
             }
         }
 
@@ -982,7 +982,7 @@ namespace Game.Map
                         if (_entries[i].interactable && !UIPointerUtility.IsTopMostModal(panelRoot.transform)) { OnEntryClicked(i); return; }
                     }
                     Entry e = _entryDefs[i];
-                    if (detailText != null) detailText.text = e.building != null ? BuildBuildingDetails(e.building) : (e.unit != null ? BuildDetails(e.unit) : BuildTechDetails(e.tech));
+                    if (detailText != null) detailText.text = e.building != null ? EntryDetailsText.Building(e.building) : (e.unit != null ? EntryDetailsText.Unit(e.unit) : EntryDetailsText.Tech(e.tech));
                     if (rightClick && fullInfoPanel != null)
                     {
                         if (e.unit != null) fullInfoPanel.ShowDefinition(e.unit, _owner);
@@ -991,57 +991,6 @@ namespace Game.Map
                     return;
                 }
             }
-        }
-
-        public static string BuildBuildingDetails(BuildingDefinition d)
-        {
-            var sb = new StringBuilder();
-            sb.AppendLine(d.GetDisplayName());
-            sb.AppendLine(UnitIconUtility.GetCategoryLabel(d.targetClass));
-            sb.AppendLine($"Biaya: {d.cost}");
-            sb.AppendLine($"HP: {d.maxHp}");
-            if (d.CanAttack) sb.AppendLine($"Kekuatan: {d.power.damagePerHit:0.##}   Jarak: {d.power.maxAttackRange}");
-            sb.AppendLine($"Zirah: {d.armor.vsNormal}/{d.armor.vsExplosive}");
-            if (d.garrisonCapacity > 0) sb.AppendLine($"Kapasitas: {d.garrisonCapacity}");
-            return sb.ToString();
-        }
-
-        public static string BuildTechDetails(TechnologyDefinition t)
-        {
-            var sb = new StringBuilder();
-            sb.AppendLine(t.GetDisplayName());
-            if (!string.IsNullOrEmpty(t.description)) sb.AppendLine(t.description);
-            sb.AppendLine($"Riset: {Mathf.Max(1, t.researchTurns)} giliran");
-            if (t.prerequisiteTechnologies != null && t.prerequisiteTechnologies.Count > 0)
-            {
-                var names = new List<string>();
-                foreach (TechnologyDefinition p in t.prerequisiteTechnologies) if (p != null) names.Add(p.GetDisplayName());
-                sb.AppendLine("Syarat: " + string.Join(", ", names));
-            }
-            if (t.unitUpgrades != null)
-                foreach (UnitUpgradeRule r in t.unitUpgrades)
-                    if (r != null && r.from != null && r.to != null) sb.AppendLine($"{r.from.GetDisplayName()} -> {r.to.GetDisplayName()}");
-            return sb.ToString().TrimEnd();
-        }
-
-        public static string BuildDetails(UnitDefinition d)
-        {
-            var sb = new StringBuilder();
-            sb.AppendLine(d.GetDisplayName());
-            sb.AppendLine(UnitIconUtility.GetCategoryLabel(d.targetClass));
-            sb.AppendLine($"Biaya: {d.cost}   Produksi: {Mathf.Max(1, d.productionTurns)} giliran");
-            sb.AppendLine($"HP: {d.maxHp}");
-            sb.AppendLine($"Kekuatan: {d.power.damagePerHit} x{Mathf.Max(1, d.power.attackCount)}   Jarak: {d.power.maxAttackRange}");
-            sb.AppendLine($"Zirah: {d.armor.vsNormal}/{d.armor.vsExplosive}");
-            sb.AppendLine($"Kecepatan: {d.speed}   Pandangan: {d.visionRange}");
-            var tags = d.GetRoleTags();
-            if (tags.Count > 0)
-            {
-                var names = new List<string>();
-                foreach (UnitRoleTag t in tags) names.Add(UnitIconUtility.GetRoleTagLabel(t));
-                sb.AppendLine(string.Join(", ", names));
-            }
-            return sb.ToString();
         }
     }
 }

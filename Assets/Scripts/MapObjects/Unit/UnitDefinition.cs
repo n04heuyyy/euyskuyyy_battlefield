@@ -152,7 +152,7 @@ namespace Game.Map
         [Tooltip("Kalau true, BERGERAK juga memakai 1 dari actionsRemaining unit ini (jatah yang sama dipakai untuk menyerang). Kalau false (default), gerak dan serang punya jatah terpisah seperti sistem saat ini.")]
         public bool movementUsesAction = false;
 
-        [Tooltip("Serangan pertama: unit ini SELALU menyerang duluan dalam sebuah pertarungan (baik sebagai penyerang maupun yang diserang), KECUALI lawannya juga punya tag ini (dalam hal itu urutan normal berlaku). Logika urutan serang belum diterapkan di CombatResolver - ini baru data flag-nya.")]
+        [Tooltip("Serangan pertama: unit ini SELALU menyerang duluan dalam sebuah pertarungan (baik sebagai penyerang maupun yang diserang), KECUALI lawannya juga punya tag ini (dalam hal itu urutan normal berlaku). Penyerang yang punya tag ini memang selalu menyerang duluan; yang diserang membalas lebih dulu sebelum damage mendarat, meski serangan itu akan membunuhnya (kalau balasan membunuh penyerang, serangannya batal). Diterapkan di CombatExecutor.")]
         public bool firstStrike = false;
 
         [Tooltip("Tag \"tidak ada balasan serangan\": kalau true, unit ini TIDAK PERNAH membalas saat diserang (misal truk/jeep tak bersenjata, atau unit yang memang tidak boleh membalas).")]

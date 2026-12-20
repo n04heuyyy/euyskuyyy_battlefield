@@ -26,100 +26,6 @@ using UnityEngine.UI;
 
 namespace Game.Map
 {
-    [Serializable]
-    public class OptionSelector
-    {
-        public Button prev;
-        public Button next;
-        [Tooltip("Teks nilai terpilih.")] public TMP_Text label;
-
-        private List<string> _names = new List<string>();
-        private Action<int> _changed;
-        private int _index;
-        private bool _wired;
-
-        public int Index => _index;
-
-        public void Setup(List<string> names, int index, Action<int> changed)
-        {
-            _names = names ?? new List<string>();
-            _changed = changed;
-            if (!_wired)
-            {
-                _wired = true;
-                if (prev != null) prev.onClick.AddListener(() => Step(-1));
-                if (next != null) next.onClick.AddListener(() => Step(1));
-            }
-            Set(index, false);
-            SetLocked(changed == null);
-        }
-
-        private void Step(int d)
-        {
-            if (_names.Count == 0 || _changed == null) return;
-            Set((_index + d + _names.Count) % _names.Count, true);
-        }
-
-        public void Set(int index, bool notify)
-        {
-            if (_names.Count == 0) { Refresh(); return; }
-            _index = Mathf.Clamp(index, 0, _names.Count - 1);
-            Refresh();
-            if (notify) _changed?.Invoke(_index);
-        }
-
-        private void Refresh() { if (label != null) label.text = _index >= 0 && _index < _names.Count ? _names[_index] : ""; }
-
-        /// <summary>Terkunci: tombol prev/next disembunyikan (hanya teks nilai yang tampil).</summary>
-        public void SetLocked(bool locked)
-        {
-            if (prev != null) prev.gameObject.SetActive(!locked);
-            if (next != null) next.gameObject.SetActive(!locked);
-        }
-    }
-
-    /// <summary>Satu baris pemain: nama (input), tipe (human / bot / hapus), faksi, warna, regu. Tiga tombol terakhir berganti pilihan tiap ditekan.</summary>
-    [Serializable]
-    public class PlayerSlotUI
-    {
-        public GameObject root;
-        [Tooltip("Opsional: nomor pemain.")] public TMP_Text numberText;
-        public TMP_InputField nameInput;
-        [Tooltip("Tekan = Human -> Bot AI -> Hapus pemain -> Human.")] public Button typeButton;
-        public Image typeIcon;
-        [Tooltip("Tekan = ganti faksi (termasuk Random). Hover = nama faksi.")] public Button factionButton;
-        public Image factionIcon;
-        [Tooltip("Tekan = ganti warna (unik antar pemain).")] public Button colorButton;
-        public Image colorImage;
-        [Tooltip("Tekan = ganti regu.")] public Button teamButton;
-        public TMP_Text teamText;
-        [NonSerialized] public bool wired;
-    }
-
-    /// <summary>Susunan detail di kanan. skirmishLayout: halaman pemain + halaman opsi. scenarioLayout / savedLayout: 1 halaman.</summary>
-    [Serializable]
-    public class DetailLayout
-    {
-        public GameObject root;
-        [Tooltip("Halaman daftar pemain (kosong = selalu tampil).")] public GameObject playersPage;
-        [Tooltip("Halaman opsi game (kosong = tidak ada halaman terpisah).")] public GameObject optionsPage;
-        [Tooltip("Di halaman pemain: pindah ke halaman opsi.")] public Button showOptionsButton;
-        [Tooltip("Di halaman opsi: kembali ke halaman pemain.")] public Button showPlayersButton;
-        public Button resetPlayersButton;
-        public Button resetOptionsButton;
-        [Tooltip("Mulai (peta baru) / Muat (saved game) - tombol milik layout ini.")] public Button startButton;
-        [Tooltip("Hanya di layout saved games.")] public Button deleteButton;
-        public PlayerSlotUI[] slots = new PlayerSlotUI[4];
-        public OptionSelector fog;
-        public OptionSelector tech;
-        public OptionSelector unitCap;
-        public OptionSelector startingUnits;
-        public OptionSelector gameMode;
-        [Tooltip("Skirmish: jumlah pemain, dari 2 sampai batas maksimal peta.")] public OptionSelector playerCount;
-        [Tooltip("Skirmish: Same as preset / Random (spawn point acak).")] public OptionSelector spawn;
-        [NonSerialized] public bool wired;
-    }
-
     public class MainMenuUI : MonoBehaviour
     {
         private enum Section { NewSinglePlayer, NewSkirmish, Tutorial, Saved, Dictionary, Options, Quit }
@@ -640,130 +546,31 @@ namespace Game.Map
             for (int i = 0; i < _entries.Count; i++) if (_entries[i] != null) _entries[i].SetSelected(i == index, selectedEntryColor);
         }
 
-        // Preview besar: berbingkai, latar sekelilingnya digelapkan, roda mouse = zoom, geser (drag) = pindah; klik tanpa geser / Esc = tutup.
-        private GameObject _previewDim;
-        private bool _previewDragged;
-        private Vector2 _previewDragLast;
-        private bool _previewPressing;
+        // Preview besar (logika di MapPreviewViewer). Field Inspector tetap di sini.
         public Color previewBorderColor = new Color(0.9f, 0.9f, 0.95f, 1f);
         public float previewBorderWidth = 4f;
         public Color previewDimColor = new Color(0f, 0f, 0f, 0.75f);
         public Vector2 previewZoomRange = new Vector2(0.5f, 4f);
 
-        private Vector2 _previewBase;
-        private Image[] _previewFrame;
-
-        // Bingkai solid 4 sisi di luar tepi gambar (menggantikan Outline yang tampak bergerigi di sudut).
-        private void EnsurePreviewFrame(RectTransform img)
+        private MapPreviewViewer _preview;
+        private MapPreviewViewer Preview
         {
-            float w = Mathf.Max(1f, previewBorderWidth);
-            if (_previewFrame == null || _previewFrame[0] == null)
+            get
             {
-                _previewFrame = new Image[4];
-                for (int i = 0; i < 4; i++)
-                {
-                    var go = new GameObject("PreviewFrame" + i, typeof(RectTransform), typeof(Image));
-                    go.transform.SetParent(img, false);
-                    _previewFrame[i] = go.GetComponent<Image>();
-                    _previewFrame[i].raycastTarget = false;
-                }
-            }
-            for (int i = 0; i < 4; i++)
-            {
-                var r = _previewFrame[i].rectTransform;
-                _previewFrame[i].color = previewBorderColor;
-                r.anchoredPosition = Vector2.zero;
-                switch (i)
-                {
-                    case 0: r.anchorMin = new Vector2(0, 1); r.anchorMax = new Vector2(1, 1); r.pivot = new Vector2(0.5f, 0f); r.sizeDelta = new Vector2(2 * w, w); break; // atas
-                    case 1: r.anchorMin = new Vector2(0, 0); r.anchorMax = new Vector2(1, 0); r.pivot = new Vector2(0.5f, 1f); r.sizeDelta = new Vector2(2 * w, w); break; // bawah
-                    case 2: r.anchorMin = new Vector2(0, 0); r.anchorMax = new Vector2(0, 1); r.pivot = new Vector2(1f, 0.5f); r.sizeDelta = new Vector2(w, 0); break;     // kiri
-                    default: r.anchorMin = new Vector2(1, 0); r.anchorMax = new Vector2(1, 1); r.pivot = new Vector2(0f, 0.5f); r.sizeDelta = new Vector2(w, 0); break;    // kanan
-                }
+                _preview ??= new MapPreviewViewer();
+                _preview.root = previewRoot;
+                _preview.image = previewImage;
+                _preview.borderColor = previewBorderColor;
+                _preview.borderWidth = previewBorderWidth;
+                _preview.dimColor = previewDimColor;
+                _preview.zoomRange = previewZoomRange;
+                return _preview;
             }
         }
 
-        private void ShowPreview(Sprite sprite, string title)
-        {
-            if (previewRoot == null || sprite == null) return;
-            if (previewImage != null)
-            {
-                RectTransform prt = previewImage.rectTransform;
-                if (_previewBase == Vector2.zero) _previewBase = prt.rect.size;
-                previewImage.sprite = sprite; previewImage.preserveAspect = false;
-                // Ukuran gambar disesuaikan dengan rasio sprite supaya bingkai solid menempel rapat di tepi gambar (tanpa sisa letterbox).
-                float fit = Mathf.Min(_previewBase.x / sprite.rect.width, _previewBase.y / sprite.rect.height);
-                prt.anchorMin = prt.anchorMax = prt.pivot = new Vector2(0.5f, 0.5f);
-                prt.sizeDelta = new Vector2(sprite.rect.width * fit, sprite.rect.height * fit);
-                var ol = previewImage.GetComponent<Outline>();
-                if (ol != null) ol.enabled = false;
-                EnsurePreviewFrame(prt);
-                previewImage.rectTransform.localScale = Vector3.one;
-                previewImage.rectTransform.anchoredPosition = Vector2.zero;
-            }
-            EnsurePreviewDim();
-            previewRoot.SetActive(true);
-            previewRoot.transform.SetAsLastSibling();
-            if (_previewDim != null)
-            {
-                _previewDim.SetActive(true);
-                _previewDim.transform.SetSiblingIndex(Mathf.Max(0, previewRoot.transform.GetSiblingIndex() - 1)); // tepat di BAWAH preview: hanya sekelilingnya yang gelap
-            }
-            foreach (Button bt in previewRoot.GetComponentsInChildren<Button>(true)) // tidak ada tombol di preview besar
-                if (bt != null && bt.gameObject != previewRoot) bt.gameObject.SetActive(false);
-        }
-
-        // Lapisan gelap seukuran canvas di belakang preview (menghalangi klik ke belakang).
-        private void EnsurePreviewDim()
-        {
-            if (_previewDim != null || previewRoot == null) return;
-            Transform parent = previewRoot.transform.parent; // saudara previewRoot supaya urutan render-nya tepat di belakang preview
-            _previewDim = new GameObject("PreviewDim", typeof(RectTransform), typeof(Image), typeof(LayoutElement));
-            _previewDim.GetComponent<LayoutElement>().ignoreLayout = true;
-            _previewDim.transform.SetParent(parent, false);
-            var rt = (RectTransform)_previewDim.transform;
-            rt.anchorMin = Vector2.zero; rt.anchorMax = Vector2.one; rt.offsetMin = rt.offsetMax = Vector2.zero;
-            var img = _previewDim.GetComponent<Image>();
-            img.color = previewDimColor; img.raycastTarget = true;
-            _previewDim.SetActive(false);
-        }
-
-        private void ClosePreview()
-        {
-            if (previewRoot != null) previewRoot.SetActive(false);
-            if (_previewDim != null) _previewDim.SetActive(false);
-        }
-
-        private void UpdatePreviewZoom()
-        {
-            if (previewRoot == null || !previewRoot.activeSelf || previewImage == null) return;
-            var mouse = UnityEngine.InputSystem.Mouse.current;
-            if (mouse == null) return;
-            RectTransform rt = previewImage.rectTransform;
-            float wheel = mouse.scroll.ReadValue().y;
-            if (Mathf.Abs(wheel) > 0.01f)
-            {
-                float z = Mathf.Clamp(rt.localScale.x * (wheel > 0 ? 1.15f : 1f / 1.15f), previewZoomRange.x, previewZoomRange.y);
-                rt.localScale = new Vector3(z, z, 1f);
-            }
-            if (mouse.rightButton.wasPressedThisFrame) { ClosePreview(); return; }
-            Vector2 pos = mouse.position.ReadValue();
-            if (mouse.leftButton.wasPressedThisFrame) { _previewPressing = true; _previewDragged = false; _previewDragLast = pos; }
-            if (_previewPressing && mouse.leftButton.isPressed)
-            {
-                Vector2 d = pos - _previewDragLast;
-                if (d.sqrMagnitude > 0f)
-                {
-                    if (!_previewDragged && d.magnitude < 4f) return;
-                    _previewDragged = true;
-                    float ps = rt.parent != null ? rt.parent.lossyScale.x : 1f;
-                    rt.anchoredPosition += d / (ps <= 0f ? 1f : ps);
-                    _previewDragLast = pos;
-                }
-            }
-            if (mouse.leftButton.wasReleasedThisFrame) { _previewPressing = false; StartCoroutine(ClearDragFlag()); }
-        }
-        private IEnumerator ClearDragFlag() { yield return null; _previewDragged = false; }
+        private void ShowPreview(Sprite sprite, string title) => Preview.Show(sprite);
+        private void ClosePreview() => Preview.Close();
+        private void UpdatePreviewZoom() => Preview.Tick();
 
         private MapEntry FindMapById(string id)
         {
