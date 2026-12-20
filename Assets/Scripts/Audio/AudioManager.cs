@@ -1,6 +1,3 @@
-// AudioManager.cs
-// Letakkan di: Assets/Scripts/Map/AudioManager.cs (folder mana pun di luar "Editor")
-//
 // Pengelola audio GLOBAL (tetap hidup antar scene). Dibuat otomatis saat pertama dipakai - tidak wajib ditaruh di scene.
 //   Musik : AudioManager.PlayMusic(clips, shuffle, fadeSeconds)  (dipakai SceneMusic)
 //   SFX   : AudioManager.PlaySfx(clip, volume)  - selalu diputar PENUH (tidak dipotong), tanpa jeda awal (hening di awal klip dipangkas otomatis).

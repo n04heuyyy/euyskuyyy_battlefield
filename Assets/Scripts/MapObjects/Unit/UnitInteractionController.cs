@@ -313,14 +313,8 @@ namespace Game.Map
         {
             if (IsCellOccupied(cell) && GetLoadTarget(cell) == null) return false;
             // Titik yang tidak terlihat (kabut) tidak boleh jadi tujuan gerak pemain manusia.
-            if (!IsBotOwner(activeOwner) && !FogOfWar.CanSeeCell(activeOwner, cell)) return false;
+            if (!GameSession.IsBot(activeOwner) && !FogOfWar.CanSeeCell(activeOwner, cell)) return false;
             return true;
-        }
-
-        private static bool IsBotOwner(int owner)
-        {
-            SessionData s = GameSession.Current;
-            return s != null && s.players != null && owner >= 0 && owner < s.players.Count && s.players[owner] != null && s.players[owner].isBot;
         }
 
         private UnitView _selectedUnit;
@@ -824,25 +818,7 @@ namespace Game.Map
             }
         }
 
-        private void EnsureMoveRangeTile()
-        {
-            if (_moveRangeTile != null) return;
-
-            var texture = new Texture2D(4, 4, TextureFormat.RGBA32, false);
-            Color32 c = moveRangeColor;
-            var pixels = new Color32[16];
-            for (int i = 0; i < pixels.Length; i++) pixels[i] = c;
-            texture.SetPixels32(pixels);
-            texture.Apply();
-
-            var sprite = Sprite.Create(texture, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f), 4);
-            var tile = ScriptableObject.CreateInstance<Tile>();
-            tile.sprite = sprite;
-
-            Vector3 cellSize = mapLoader.grid != null ? mapLoader.grid.cellSize : Vector3.one;
-            tile.transform = Matrix4x4.Scale(cellSize);
-            _moveRangeTile = tile;
-        }
+        private void EnsureMoveRangeTile() => _moveRangeTile ??= MakeColorTile(moveRangeColor);
 
         /// <summary>
         /// Kotak MERAH yang menandai BATAS TERLUAR jangkauan serang maksimal saja (sel-sel yang
@@ -966,25 +942,7 @@ namespace Game.Map
             }
         }
 
-        private void EnsureAttackRangeTile()
-        {
-            if (_attackRangeTile != null) return;
-
-            var texture = new Texture2D(4, 4, TextureFormat.RGBA32, false);
-            Color32 c = attackRangeColor;
-            var pixels = new Color32[16];
-            for (int i = 0; i < pixels.Length; i++) pixels[i] = c;
-            texture.SetPixels32(pixels);
-            texture.Apply();
-
-            var sprite = Sprite.Create(texture, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f), 4);
-            var tile = ScriptableObject.CreateInstance<Tile>();
-            tile.sprite = sprite;
-
-            Vector3 cellSize = mapLoader.grid != null ? mapLoader.grid.cellSize : Vector3.one;
-            tile.transform = Matrix4x4.Scale(cellSize);
-            _attackRangeTile = tile;
-        }
+        private void EnsureAttackRangeTile() => _attackRangeTile ??= MakeColorTile(attackRangeColor);
 
         // --------------------------------------------------------------
         // Preview jalur & konfirmasi gerak
@@ -1662,40 +1620,10 @@ namespace Game.Map
         // Sprite ikon diisi dari Inspector (tidak ada lagi sprite bawaan hasil render); kosong = ikon itu tidak tampil.
         // Ring seleksi (area + outline) tetap punya bentuk bawaan kalau sprite-nya dikosongkan.
         private Sprite _fallbackAreaSprite, _fallbackOutlineSprite;
-        private Sprite GetAreaSprite() => selectionAreaSprite != null ? selectionAreaSprite : (_fallbackAreaSprite ??= BuildFilledCircle(64));
-        private Sprite GetOutlineSprite() => selectionOutlineSprite != null ? selectionOutlineSprite : (_fallbackOutlineSprite ??= BuildRingCircle(64, 4));
+        private Sprite GetAreaSprite() => selectionAreaSprite != null ? selectionAreaSprite : (_fallbackAreaSprite ??= ProceduralSprites.FilledCircle(64));
+        private Sprite GetOutlineSprite() => selectionOutlineSprite != null ? selectionOutlineSprite : (_fallbackOutlineSprite ??= ProceduralSprites.Ring(64, 4));
         private Sprite GetDotSprite() => pathDotSprite;
         private Sprite GetArrowSprite() => pathArrowSprite;
         private Sprite GetAttackSprite() => attackTargetSprite;
-
-        private static Sprite BuildFilledCircle(int res)
-        {
-            var tex = new Texture2D(res, res, TextureFormat.RGBA32, false);
-            Vector2 center = new Vector2(res / 2f, res / 2f);
-            float radius = res * 0.45f;
-            for (int y = 0; y < res; y++)
-                for (int x = 0; x < res; x++)
-                    tex.SetPixel(x, y, Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), center) <= radius ? Color.white : Color.clear);
-            tex.filterMode = FilterMode.Bilinear;
-            tex.Apply();
-            return Sprite.Create(tex, new Rect(0, 0, res, res), new Vector2(0.5f, 0.5f), res);
-        }
-
-        private static Sprite BuildRingCircle(int res, int thicknessPixels)
-        {
-            var tex = new Texture2D(res, res, TextureFormat.RGBA32, false);
-            Vector2 center = new Vector2(res / 2f, res / 2f);
-            float outerRadius = res * 0.48f;
-            float innerRadius = outerRadius - thicknessPixels;
-            for (int y = 0; y < res; y++)
-                for (int x = 0; x < res; x++)
-                {
-                    float dist = Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), center);
-                    tex.SetPixel(x, y, dist <= outerRadius && dist >= innerRadius ? Color.white : Color.clear);
-                }
-            tex.filterMode = FilterMode.Bilinear;
-            tex.Apply();
-            return Sprite.Create(tex, new Rect(0, 0, res, res), new Vector2(0.5f, 0.5f), res);
-        }
     }
 }

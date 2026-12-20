@@ -58,7 +58,7 @@ namespace Game.Map
         public TMP_Text bonusAmountText;
         public TMP_Text bonusCategoryText;
         [Tooltip("Warna isi kotak bonus (sama dengan valueColor di Unit Full Info Panel).")]
-        public Color bonusValueColor = new Color(0.1f, 0.2f, 0.85f);
+        public Color bonusValueColor = UIPalette.ValueBlue;
 
         [Header("Kotak efek 2: efek status yang ditempelkan ke target (seperti efek senjata)")]
         public GameObject effectRoot;

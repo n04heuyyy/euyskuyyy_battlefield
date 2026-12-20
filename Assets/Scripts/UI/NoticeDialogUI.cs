@@ -97,7 +97,7 @@ namespace Game.Map
 
             if (_current.focus != null)
             {
-                if (cameraController == null) cameraController = FindAnyObjectByType<CameraController>();
+                if (cameraController == null) cameraController = SceneRefs.CameraCtrl;
                 if (cameraController != null) cameraController.FocusOn(_current.focus.transform.position);
             }
             System.Action closed = _current.onClosed;

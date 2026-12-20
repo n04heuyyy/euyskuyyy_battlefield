@@ -61,7 +61,7 @@ namespace Game.Map
         private void Awake()
         {
             Instance = this;
-            if (mapLoader == null) mapLoader = GridMapLoader.Current != null ? GridMapLoader.Current : FindAnyObjectByType<GridMapLoader>();
+            if (mapLoader == null) mapLoader = SceneRefs.MapLoader;
         }
 
         private bool _startingApplied;
@@ -73,14 +73,14 @@ namespace Game.Map
         public void ApplyStartingIndustry()
         {
             if (_startingApplied) return;
-            var rules = GameRules.Current != null ? GameRules.Current : FindAnyObjectByType<GameRules>();
+            var rules = SceneRefs.Rules;
             if (rules == null || rules.StartingIndustryLevel <= 0) return;
-            if (mapLoader == null) mapLoader = GridMapLoader.Current != null ? GridMapLoader.Current : FindAnyObjectByType<GridMapLoader>();
+            if (mapLoader == null) mapLoader = SceneRefs.MapLoader;
             GameDatabase db = rules.database != null ? rules.database : (mapLoader != null ? mapLoader.database : null);
             if (db == null || db.technologies == null) return;
             _startingApplied = true;
 
-            var tm = FindAnyObjectByType<TurnManager>();
+            var tm = SceneRefs.Turns;
             int players = tm != null ? Mathf.Max(1, tm.playerCount) : 2;
             for (int owner = 0; owner < players; owner++)
                 foreach (TechnologyDefinition t in db.technologies)
@@ -232,7 +232,7 @@ namespace Game.Map
             if (techs == null) return;
             foreach (TechnologyDefinition t in techs) GrantSilently(owner, t, 0);
             // Unit yang sudah ada (unit awal) ikut menerima upgrade dari teknologi awal itu, berurutan sesuai urutan perolehan.
-            if (mapLoader == null) mapLoader = GridMapLoader.Current != null ? GridMapLoader.Current : FindAnyObjectByType<GridMapLoader>();
+            if (mapLoader == null) mapLoader = SceneRefs.MapLoader;
             if (_done.TryGetValue(owner, out var done))
                 foreach (TechnologyDefinition t in new List<TechnologyDefinition>(done)) ApplyUnitUpgrades(owner, t, upgradeExistingUnits);
             OnChanged?.Invoke();

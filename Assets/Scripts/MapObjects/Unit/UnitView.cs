@@ -456,8 +456,7 @@ namespace Game.Map
             {
                 if (currentHp <= 0) return false;
                 if (HasStatusEffect(StatusEffectData.DisabledId)) return true;
-                if (_viewerSource == null) _viewerSource = FindAnyObjectByType<UnitInteractionController>(); // unit di dalam bangunan tidak menjalankan LateUpdate
-                bool myTurn = _viewerSource != null && _viewerSource.activeOwner == owner;
+                bool myTurn = SceneRefs.IsOwnersTurn(owner);
                 return myTurn && NothingLeftCore();
             }
         }
@@ -475,8 +474,7 @@ namespace Game.Map
             {
                 if (currentHp <= 0) return false;
                 if (HasStatusEffect(StatusEffectData.DisabledId)) return true;
-                if (_viewerSource == null) _viewerSource = FindAnyObjectByType<UnitInteractionController>();
-                bool myTurn = _viewerSource != null && _viewerSource.activeOwner == owner;
+                bool myTurn = SceneRefs.IsOwnersTurn(owner);
                 return myTurn && actionsRemaining <= 0 && !CanMoveThisTurn;
             }
         }
@@ -548,7 +546,7 @@ namespace Game.Map
         private void UpdateSpentTint()
         {
             if (SpriteRenderer == null || _isDying) return;
-            bool myTurn = _viewerSource != null && _viewerSource.activeOwner == owner;
+            bool myTurn = SceneRefs.IsOwnersTurn(owner);
             bool disabled = !IsGarrisoned && currentHp > 0 && HasStatusEffect(StatusEffectData.DisabledId); // Disabled: gelap kapan pun, bukan hanya di giliran pemiliknya
             bool spent = IsGarrisoned ? IsSpentForDisplay : (disabled || (myTurn && HasNothingLeftToDo)); // unit di dalam bangunan: aturan sama, ditampilkan lewat IsSpentForDisplay
             Color cur = SpriteRenderer.color;
@@ -568,7 +566,6 @@ namespace Game.Map
         }
 
         // ---------------- Stealth (isStealthUnit) ----------------
-        private UnitInteractionController _viewerSource;
         private float _nextStealthCheck;
         private int _lastViewer = -99;
         private bool _barHidden;
@@ -621,8 +618,7 @@ namespace Game.Map
         private void UpdateStealthVisibility()
         {
             if (Definition == null) return;
-            if (_viewerSource == null) _viewerSource = FindAnyObjectByType<UnitInteractionController>();
-            int viewer = _viewerSource != null ? _viewerSource.activeOwner : owner;
+            int viewer = SceneRefs.ViewerOwner(owner);
             if (viewer == _lastViewer && Time.unscaledTime < _nextStealthCheck) return; // pergantian pemain aktif = cek langsung
             _lastViewer = viewer;
             _nextStealthCheck = Time.unscaledTime + 0.15f;

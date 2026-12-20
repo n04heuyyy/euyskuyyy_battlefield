@@ -44,7 +44,7 @@ namespace Game.Map
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void AutoCreate()
         {
-            if (FindAnyObjectByType<GridMapLoader>() == null) return;
+            if (SceneRefs.MapLoader == null) return;
             if (FindAnyObjectByType<TutorialMessageUI>() != null) return;
             Shown.Clear();
             new GameObject("TutorialMessageUI (auto)").AddComponent<TutorialMessageUI>();
@@ -66,7 +66,7 @@ namespace Game.Map
 
             if (_ui == null)
             {
-                _ui = FindAnyObjectByType<UnitInteractionController>();
+                _ui = SceneRefs.Interaction;
                 if (_ui != null)
                 {
                     _ui.OnSelectionChanged += OnUnitSelected;
@@ -129,7 +129,7 @@ namespace Game.Map
         {
             if (_canvasGo != null) return;
             TMP_FontAsset font = null;
-            var notice = FindAnyObjectByType<NoticeDialogUI>();
+            var notice = SceneRefs.Notice;
             if (notice != null && notice.messageText != null) font = notice.messageText.font;
 
             _canvasGo = new GameObject("TutorialCanvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
@@ -144,7 +144,7 @@ namespace Game.Map
             var prt = (RectTransform)_panel.transform;
             prt.anchorMin = prt.anchorMax = prt.pivot = new Vector2(0.5f, 0.5f);
             prt.sizeDelta = panelSize;
-            _panel.GetComponent<Image>().color = new Color(0.1f, 0.12f, 0.16f, 0.98f);
+            _panel.GetComponent<Image>().color = UIPalette.TutorialPanel;
             var v = _panel.GetComponent<VerticalLayoutGroup>();
             v.padding = new RectOffset(48, 48, 40, 40); v.spacing = 28;
             v.childControlWidth = v.childControlHeight = true; v.childForceExpandWidth = true; v.childForceExpandHeight = false;
@@ -154,7 +154,7 @@ namespace Game.Map
 
             var btnGo = new GameObject("OK", typeof(RectTransform), typeof(Image), typeof(Button), typeof(LayoutElement));
             btnGo.transform.SetParent(_panel.transform, false);
-            btnGo.GetComponent<Image>().color = new Color(0.15f, 0.55f, 0.85f, 1f);
+            btnGo.GetComponent<Image>().color = UIPalette.TutorialButton;
             var ble = btnGo.GetComponent<LayoutElement>(); ble.preferredHeight = 90f; ble.preferredWidth = 320f;
             btnGo.GetComponent<Button>().onClick.AddListener(Close);
             var lbl = new GameObject("Label", typeof(RectTransform), typeof(TextMeshProUGUI));
