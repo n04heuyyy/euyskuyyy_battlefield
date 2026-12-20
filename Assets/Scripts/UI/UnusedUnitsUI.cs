@@ -49,8 +49,8 @@ namespace Game.Map
                 if (prevButton == null || nextButton == null) Debug.LogWarning("[UnusedUnitsUI] prevButton / nextButton belum diisi di Inspector.");
                 SetVisible(false);
             }
-            if (_tm == null) _tm = FindAnyObjectByType<TurnManager>();
-            if (_ui == null) _ui = FindAnyObjectByType<UnitInteractionController>();
+            if (_tm == null) _tm = SceneRefs.Turns;
+            if (_ui == null) _ui = SceneRefs.Interaction;
             if (_loader == null) _loader = GridMapLoader.Current;
             if (_tm == null || _ui == null || _loader == null) return;
 
@@ -76,7 +76,7 @@ namespace Game.Map
         private bool BlockedByDialog()
         {
             if (TurnHandoverUI.IsShowing) return true;
-            if (_confirm == null) _confirm = FindAnyObjectByType<ConfirmDialogUI>();
+            if (_confirm == null) _confirm = SceneRefs.Confirm;
             return _confirm != null && _confirm.IsOpen;
         }
 
@@ -111,7 +111,7 @@ namespace Game.Map
 
         private void Focus(Vector3 pos)
         {
-            if (_cam == null) _cam = FindAnyObjectByType<CameraController>();
+            if (_cam == null) _cam = SceneRefs.CameraCtrl;
             if (_cam != null) _cam.FocusOnSmooth(pos);
         }
 

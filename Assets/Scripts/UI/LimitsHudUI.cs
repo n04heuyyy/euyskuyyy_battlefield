@@ -214,7 +214,7 @@ namespace Game.Map
             if (a == _lastActive) return;
             _lastActive = a;
             if (!_pending.TryGetValue(a, out var list) || list.Count == 0) return;
-            if (notice == null) notice = FindAnyObjectByType<NoticeDialogUI>();
+            if (notice == null) notice = SceneRefs.Notice;
             if (notice != null) foreach (string m in list) notice.Show(m);
             list.Clear();
         }

@@ -44,7 +44,7 @@ namespace Game.Map
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void AutoCreate()
         {
-            if (FindAnyObjectByType<GridMapLoader>() == null) return;
+            if (SceneRefs.MapLoader == null) return;
             if (FindAnyObjectByType<TutorialMessageUI>() != null) return;
             Shown.Clear();
             new GameObject("TutorialMessageUI (auto)").AddComponent<TutorialMessageUI>();
@@ -66,7 +66,7 @@ namespace Game.Map
 
             if (_ui == null)
             {
-                _ui = FindAnyObjectByType<UnitInteractionController>();
+                _ui = SceneRefs.Interaction;
                 if (_ui != null)
                 {
                     _ui.OnSelectionChanged += OnUnitSelected;
@@ -129,7 +129,7 @@ namespace Game.Map
         {
             if (_canvasGo != null) return;
             TMP_FontAsset font = null;
-            var notice = FindAnyObjectByType<NoticeDialogUI>();
+            var notice = SceneRefs.Notice;
             if (notice != null && notice.messageText != null) font = notice.messageText.font;
 
             _canvasGo = new GameObject("TutorialCanvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));

@@ -313,14 +313,8 @@ namespace Game.Map
         {
             if (IsCellOccupied(cell) && GetLoadTarget(cell) == null) return false;
             // Titik yang tidak terlihat (kabut) tidak boleh jadi tujuan gerak pemain manusia.
-            if (!IsBotOwner(activeOwner) && !FogOfWar.CanSeeCell(activeOwner, cell)) return false;
+            if (!GameSession.IsBot(activeOwner) && !FogOfWar.CanSeeCell(activeOwner, cell)) return false;
             return true;
-        }
-
-        private static bool IsBotOwner(int owner)
-        {
-            SessionData s = GameSession.Current;
-            return s != null && s.players != null && owner >= 0 && owner < s.players.Count && s.players[owner] != null && s.players[owner].isBot;
         }
 
         private UnitView _selectedUnit;

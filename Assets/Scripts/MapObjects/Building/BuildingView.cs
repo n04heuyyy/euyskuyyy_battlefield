@@ -221,7 +221,6 @@ namespace Game.Map
             RefreshSprite();
         }
         public TargetClass? GetSecondaryTargetClass() => _definition != null ? _definition.GetSecondaryTargetClass() : null;
-        private UnitInteractionController _viewerSource;
         private float _nextVisCheck;
 
         /// <summary>Apakah bangunan ini terlihat oleh pemain 'viewer'. Ranjau tersembunyi dari musuh kecuali ada pengintai aktif miliknya dalam jangkauan.</summary>
@@ -274,8 +273,7 @@ namespace Game.Map
             SyncVanishIcon(!_barHidden);
             UpdateSpentTint();
             if (!IsMine && !FogOfWar.Active) return;
-            if (_viewerSource == null) _viewerSource = FindAnyObjectByType<UnitInteractionController>();
-            int viewer = _viewerSource != null ? _viewerSource.activeOwner : owner;
+            int viewer = SceneRefs.ViewerOwner(owner);
             if (viewer == _lastViewer && Time.unscaledTime < _nextVisCheck) return;
             _lastViewer = viewer;
             _nextVisCheck = Time.unscaledTime + 0.2f;
@@ -477,8 +475,7 @@ namespace Game.Map
         private void UpdateSpentTint()
         {
             if (SpriteRenderer == null || _isDying) return;
-            if (_viewerSource == null) _viewerSource = FindAnyObjectByType<UnitInteractionController>();
-            bool myTurn = _viewerSource != null && _viewerSource.activeOwner == owner;
+            bool myTurn = SceneRefs.IsOwnersTurn(owner);
             bool spent = myTurn && HasNothingLeftToDo && !_pulsing;
             Color cur = SpriteRenderer.color;
             if (spent)

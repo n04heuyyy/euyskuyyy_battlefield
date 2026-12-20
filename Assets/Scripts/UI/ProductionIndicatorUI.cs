@@ -58,8 +58,8 @@ namespace Game.Map
 
         private void OnEnable()
         {
-            if (interactionController == null) interactionController = FindAnyObjectByType<UnitInteractionController>();
-            if (mapLoader == null) mapLoader = GridMapLoader.Current != null ? GridMapLoader.Current : FindAnyObjectByType<GridMapLoader>();
+            if (interactionController == null) interactionController = SceneRefs.Interaction;
+            if (mapLoader == null) mapLoader = SceneRefs.MapLoader;
         }
 
         private void OnDisable()

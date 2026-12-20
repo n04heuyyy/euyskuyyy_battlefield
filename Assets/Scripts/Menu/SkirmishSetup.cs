@@ -28,7 +28,7 @@ namespace Game.Map
         private static void AutoCreate()
         {
             if (GameSession.Current == null) return;
-            if (FindAnyObjectByType<GridMapLoader>() == null) return; // bukan scene permainan
+            if (SceneRefs.MapLoader == null) return; // bukan scene permainan
             if (FindAnyObjectByType<SkirmishSetup>() != null) return;
             new GameObject("SkirmishSetup (auto)").AddComponent<SkirmishSetup>();
         }
@@ -42,13 +42,13 @@ namespace Game.Map
         {
             SessionData s = GameSession.Current;
             if (s == null) return;
-            if (gameRules == null) gameRules = FindAnyObjectByType<GameRules>();
-            if (turnManager == null) turnManager = FindAnyObjectByType<TurnManager>();
-            if (fogOfWar == null) fogOfWar = FindAnyObjectByType<FogOfWar>();
+            if (gameRules == null) gameRules = SceneRefs.Rules;
+            if (turnManager == null) turnManager = SceneRefs.Turns;
+            if (fogOfWar == null) fogOfWar = SceneRefs.Fog;
 
             // Database dari GridMapLoader kalau tidak diisi di sini / di GameRules (pengaturan GameRules di scene tidak dipakai lagi; sumbernya menu).
             if (database == null && GridMapLoader.Current != null) database = GridMapLoader.Current.database;
-            if (database == null) { var ml = FindAnyObjectByType<GridMapLoader>(); if (ml != null) database = ml.database; }
+            if (database == null) { var ml = SceneRefs.MapLoader; if (ml != null) database = ml.database; }
             if (gameRules == null) Debug.LogWarning("[SkirmishSetup] Tidak ada komponen GameRules di scene: batas populasi & aturan unik/produksi tidak akan berlaku.");
             if (gameRules != null)
             {
@@ -78,7 +78,7 @@ namespace Game.Map
             var plan = new System.Collections.Generic.Dictionary<int, System.Collections.Generic.List<TechnologyDefinition>>();
             if (s == null) return plan;
             if (database == null && GridMapLoader.Current != null) database = GridMapLoader.Current.database;
-            if (database == null) { var ml = FindAnyObjectByType<GridMapLoader>(); if (ml != null) database = ml.database; }
+            if (database == null) { var ml = SceneRefs.MapLoader; if (ml != null) database = ml.database; }
             if (database == null && gameRules != null) database = gameRules.database;
             for (int owner = 0; owner < s.players.Count; owner++)
             {
@@ -87,7 +87,7 @@ namespace Game.Map
                 if (s.startingTech == StartingTech.SamePreset)
                 {
                     var md = GridMapLoader.Current != null ? GridMapLoader.Current.CurrentMapData : null;
-                    if (md == null) { try { md = PresetFromPending(); } catch { } }
+                    if (md == null) { try { md = PresetFromPending(); } catch (System.Exception ex) { Debug.LogWarning("[SkirmishSetup] Preset gagal dibaca: " + ex.Message); } }
                     if (md != null && md.startingTechs != null)
                         foreach (MapTools.PresetTechs pt in md.startingTechs)
                             if (pt != null && pt.player == owner && pt.techs != null)
