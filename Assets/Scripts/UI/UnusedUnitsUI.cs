@@ -20,10 +20,10 @@ namespace Game.Map
 
         [Header("Tombol (dibuat di editor, taruh komponen ini di objek yang SELALU aktif, bukan di tombolnya)")]
         public Button prevButton;
-        public Button nextButton;
+        [SerializeField] private Button nextButton;
         [Tooltip("Opsional: objek pembungkus kedua tombol. Kosong = tombol kiri & kanan ditampilkan / disembunyikan langsung.")]
-        public GameObject container;
-        public float refreshInterval = 0.4f;
+        [SerializeField] private GameObject container;
+        [SerializeField] private float refreshInterval = 0.4f;
 
         private TurnManager _tm;
         private UnitInteractionController _ui;

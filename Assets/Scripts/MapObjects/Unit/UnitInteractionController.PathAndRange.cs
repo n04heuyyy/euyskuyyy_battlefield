@@ -66,8 +66,8 @@ namespace Game.Map
 
         // ---------------- Overlay jangkauan: aura (kuning) & special ability (biru) ----------------
         [Header("Jangkauan aura & ability")]
-        public Color auraRangeColor = new Color(1f, 0.9f, 0.2f, 0.35f);
-        public Color abilityRangeColor = new Color(0.3f, 0.6f, 1f, 0.35f);
+        [SerializeField] private Color auraRangeColor = new Color(1f, 0.9f, 0.2f, 0.35f);
+        [SerializeField] private Color abilityRangeColor = new Color(0.3f, 0.6f, 1f, 0.35f);
 
         /// <summary>Gambar ulang jangkauan aura unit terpilih (kuning) dan ability yang sedang dipilih (biru). Jarak 1 (bersebelahan) tidak digambar.</summary>
         private void RefreshRangeOverlays(Vector2Int? overridePosition = null)

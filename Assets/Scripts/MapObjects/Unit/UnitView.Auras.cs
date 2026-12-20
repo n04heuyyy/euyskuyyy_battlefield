@@ -144,7 +144,13 @@ namespace Game.Map
 
         /// <summary>Power efektif (power dasar + perubahan, tidak di bawah 0), boleh desimal.</summary>
         public float GetEffectivePower() => Mathf.Max(0f, (_definition != null ? _definition.power.damagePerHit : 0) + GetPowerDelta());
-        public float GetSpeedDelta() { float d = 0f; foreach (var e in _statuses) d += e.data.speedDelta; foreach (var a in GetReceivedAuras()) d += a.speedDelta; return d; }
+        public float GetSpeedDelta()
+        {
+            float d = 0f;
+            foreach (var e in _statuses) d += e.data.speedDelta;
+            foreach (var a in GetReceivedAuras()) d += a.speedDelta;
+            return d;
+        }
 
         /// <summary>Speed gerak efektif setelah efek status & aura (tidak di bawah 0).</summary>
         public float GetEffectiveSpeed() => IsImmobilized ? 0f : Mathf.Max(0f, (_definition != null ? _definition.speed : 0f) + GetSpeedDelta());

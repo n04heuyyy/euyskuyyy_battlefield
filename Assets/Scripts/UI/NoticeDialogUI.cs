@@ -17,11 +17,11 @@ namespace Game.Map
     {
         public GameObject panelRoot;
         public TMP_Text messageText;
-        public Button okButton;
+        [SerializeField] private Button okButton;
         [Tooltip("{0} = nama teknologi yang selesai diriset. \\n = baris baru (2 baris).")]
-        public string researchFormat = "Riset selesai:\n{0}";
+        [SerializeField] private string researchFormat = "Research done:\n{0}";
         [Tooltip("Opsional: kosong = dicari otomatis. Setelah OK, kamera dipusatkan ke bangunan tempat riset selesai.")]
-        public CameraController cameraController;
+        [SerializeField] private CameraController cameraController;
 
         private struct Notice { public string message; public BuildingView focus; public System.Action onClosed; }
 

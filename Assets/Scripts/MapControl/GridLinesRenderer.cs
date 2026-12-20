@@ -26,7 +26,7 @@ namespace Game.Map
     [RequireComponent(typeof(TilemapRenderer))]
     public class GridLinesRenderer : MonoBehaviour
     {
-        public GridMapLoader mapLoader;
+        [SerializeField] private GridMapLoader mapLoader;
 
         [Tooltip("Warna garis grid. Alpha rendah (misal 0.10-0.15) supaya tipis dan tidak mengganggu.")]
         public Color lineColor = new Color(1f, 1f, 1f, 0.12f);
@@ -115,7 +115,7 @@ namespace Game.Map
                     painted++;
                 }
             }
-            Debug.Log($"[GridLinesRenderer] Redraw dipanggil, {painted} sel diisi (sortingOrder={sortingOrder}).");
+            GameLog.Info($"[GridLinesRenderer] Redraw dipanggil, {painted} sel diisi (sortingOrder={sortingOrder}).");
         }
 
         /// <summary>Bangun 1 tile garis grid (digenerate procedural, tanpa perlu sprite/asset), dipakai berulang untuk semua sel.</summary>

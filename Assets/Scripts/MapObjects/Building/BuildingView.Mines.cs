@@ -12,7 +12,7 @@ namespace Game.Map
     {
         // ---------------- Clear mines (vanishing) & Sweep out ----------------
         public int vanishTurnsLeft;
-        public int vanishOwner = -1;
+        [SerializeField] private int vanishOwner = -1;
         public int sweepOutTurnsLeft;
 
         /// <summary>Jatah serang bangunan bersenjata giliran ini (diisi ulang di awal giliran pemilik).</summary>

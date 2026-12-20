@@ -23,57 +23,53 @@ namespace Game.Map
 
         [Header("Panel")]
         public GameObject panelRoot;
-        public Button closeButton;
-        public Image iconImage;
+        [SerializeField] private Button closeButton;
+        [SerializeField] private Image iconImage;
 
         [Header("Teks")]
         public TMP_Text nameText;
-        public TMP_Text descriptionText;
-        public TMP_Text rangeText;
+        [SerializeField] private TMP_Text descriptionText;
+        [SerializeField] private TMP_Text rangeText;
         [Tooltip("Opsional: baris duration (disembunyikan kalau ability tidak punya durasi).")]
-        public GameObject durationRow;
-        public TMP_Text durationText;
-        public TMP_Text cooldownText;
+        [SerializeField] private GameObject durationRow;
+        [SerializeField] private TMP_Text durationText;
+        [SerializeField] private TMP_Text cooldownText;
 
         [Header("Kotak efek 1: efek utama ke target + target valid (beda tiap jenis ability)")]
         [Tooltip("Opsional: root kotak (kalau kotak dan teks beda objek).")]
         public GameObject targetEffectRoot;
         [Tooltip("Baris 1: efek (mis. \"Normal damage 5, diblokir armor\"); baris berikutnya: target valid.")]
-        public TMP_Text targetEffectText;
+        [SerializeField] private TMP_Text targetEffectText;
 
         [Header("Requirement (icon teknologi, seperti di full info panel)")]
         public GameObject requirementRoot;
-        public Transform requirementContainer;
+        [SerializeField] private Transform requirementContainer;
         [Tooltip("1 template Image; di-duplicate per teknologi syarat.")]
-        public Image requirementIconPrefab;
-        public float requirementIconSize = 40f;
+        [SerializeField] private Image requirementIconPrefab;
+        [SerializeField] private float requirementIconSize = 40f;
         [Tooltip("Tooltip nama teknologi saat icon di-hover (opsional).")]
-        public GameObject tooltipRoot;
-        public TMP_Text tooltipText;
-        public Vector2 tooltipOffset = new Vector2(16f, -16f);
+        [SerializeField] private GameObject tooltipRoot;
+        [SerializeField] private TMP_Text tooltipText;
+        [SerializeField] private Vector2 tooltipOffset = new Vector2(16f, -16f);
 
         [Header("Kotak bonus damage (hanya kalau ability Damage punya bonus)")]
         public GameObject bonusDamageRoot;
-        public TMP_Text bonusPercentText;
-        public TMP_Text bonusAmountText;
-        public TMP_Text bonusCategoryText;
+        [SerializeField] private TMP_Text bonusPercentText;
+        [SerializeField] private TMP_Text bonusAmountText;
+        [SerializeField] private TMP_Text bonusCategoryText;
         [Tooltip("Warna isi kotak bonus (sama dengan valueColor di Unit Full Info Panel).")]
-        public Color bonusValueColor = UIPalette.ValueBlue;
+        [SerializeField] private Color bonusValueColor = UIPalette.ValueBlue;
 
         [Header("Kotak efek 2: efek status yang ditempelkan ke target (seperti efek senjata)")]
         public GameObject effectRoot;
-        public TMP_Text effectText;
+        [SerializeField] private TMP_Text effectText;
 
         [Header("Label")]
         public string rangeLabel = "Range";
-        public string durationLabel = "Duration";
-        public string cooldownLabel = "Cooldown";
-        public string targetLabel = "Target";
-        public string instantText = "Instant";
-        public string armorBlockedText = "diblokir armor";
-        public string armorIgnoredText = "abaikan armor";
-        public string turnsSuffix = "giliran";
-        public string noneText = "-";
+        [SerializeField] private string instantText = "Instant";
+        [SerializeField] private string armorBlockedText = "blocked by armor";
+        [SerializeField] private string armorIgnoredText = "ignores armor";
+        [SerializeField] private string turnsSuffix = "turns";
 
         private readonly ModalBlocker _blocker = new ModalBlocker { sortingBoost = 400 }; // di atas full info panel
 
@@ -171,16 +167,16 @@ namespace Game.Map
                 {
                     var parts = new List<string>();
                     if (a.healAmount > 0) parts.Add($"+{a.healAmount} HP");
-                    if (a.healPercentOfMaxHp > 0f) parts.Add($"+{a.healPercentOfMaxHp:0.##}% HP maks");
+                    if (a.healPercentOfMaxHp > 0f) parts.Add($"+{a.healPercentOfMaxHp:0.##}% max HP");
                     return "Heal " + (parts.Count > 0 ? string.Join(" ", parts) : "0");
                 }
                 case AbilityKind.ApplyStatus:
-                    return a.statusEffect != null ? $"Menerapkan {a.statusEffect.displayName}" : "Menerapkan efek";
+                    return a.statusEffect != null ? $"Applies {a.statusEffect.displayName}" : "Applies an effect";
                 case AbilityKind.PlaceBuilding:
-                    return a.buildingToPlace != null ? $"Membangun {a.buildingToPlace.GetDisplayName()}" : "Membangun bangunan";
-                case AbilityKind.ClearMine: return "Menghilangkan ranjau musuh";
-                case AbilityKind.SweepOut: return "Sweep out: unit di dalam bangunan terbunuh";
-                case AbilityKind.SabotageProduction: return "Mereset produksi/riset bangunan musuh (pemakai terpakai)";
+                    return a.buildingToPlace != null ? $"Builds {a.buildingToPlace.GetDisplayName()}" : "Builds a building";
+                case AbilityKind.ClearMine: return "Removes enemy mines";
+                case AbilityKind.SweepOut: return "Sweep out: units inside the building are killed";
+                case AbilityKind.SabotageProduction: return "Resets the enemy building's production/research (user is consumed)";
             }
             return "";
         }
@@ -197,21 +193,21 @@ namespace Game.Map
         {
             switch (a.kind)
             {
-                case AbilityKind.PlaceBuilding: return "sel kosong";
-                case AbilityKind.ClearMine: return "ranjau musuh";
+                case AbilityKind.PlaceBuilding: return "empty cell";
+                case AbilityKind.ClearMine: return "enemy mine";
                 case AbilityKind.SweepOut:
                 case AbilityKind.SabotageProduction:
-                    return "bangunan musuh" + (a.allowedBuildingIds != null && a.allowedBuildingIds.Count > 0 ? " (" + string.Join(", ", a.allowedBuildingIds) + ")" : "");
+                    return "enemy building" + (a.allowedBuildingIds != null && a.allowedBuildingIds.Count > 0 ? " (" + string.Join(", ", a.allowedBuildingIds) + ")" : "");
             }
-            string team = a.targetTeam == AbilityTargetTeam.Enemy ? "musuh" : a.targetTeam == AbilityTargetTeam.Ally ? "sekutu" : "semua";
-            string cats = "semua unit";
+            string team = a.targetTeam == AbilityTargetTeam.Enemy ? "enemy" : a.targetTeam == AbilityTargetTeam.Ally ? "ally" : "any";
+            string cats = "all units";
             if (a.allowedTargets != null && a.allowedTargets.Count > 0)
             {
                 var names = new List<string>();
                 foreach (TargetClass t in a.allowedTargets) names.Add(UnitIconUtility.GetCategoryLabel(t));
                 cats = string.Join(", ", names);
             }
-            return $"{team} - {cats}" + (a.allowSelf ? " (termasuk diri sendiri)" : "");
+            return $"{team} - {cats}" + (a.allowSelf ? " (including self)" : "");
         }
 
         private readonly List<Image> _reqIcons = new List<Image>();
@@ -274,7 +270,7 @@ namespace Game.Map
             if (a.kind == AbilityKind.ApplyStatus && a.statusEffect != null)
             {
                 int turns = a.durationTurns > 0 ? a.durationTurns : a.statusEffect.durationTurns;
-                sb.Append($"{a.statusEffect.displayName} ({turns} giliran)");
+                sb.Append($"{a.statusEffect.displayName} ({turns} turns)");
                 string sum = a.statusEffect.BuildSummary();
                 if (!string.IsNullOrEmpty(sum)) sb.Append('\n').Append(sum);
             }
@@ -284,7 +280,7 @@ namespace Game.Map
                 {
                     if (e == null) continue;
                     if (sb.Length > 0) sb.Append('\n');
-                    sb.Append($"{e.displayName} ({e.durationTurns} giliran)");
+                    sb.Append($"{e.displayName} ({e.durationTurns} turns)");
                     string sum = e.BuildSummary();
                     if (!string.IsNullOrEmpty(sum)) sb.Append('\n').Append(sum);
                 }

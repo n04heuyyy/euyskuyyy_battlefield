@@ -170,7 +170,7 @@ namespace Game.Map
             terrainObjectsTilemap.SetTile(cell, tile);
             terrainObjectsTilemap.SetTransformMatrix(cell, ((Tile)tile).transform); // paksa matriks sel = transform tile (tidak ada sisa matriks lama)
             terrainObjectsTilemap.RefreshTile(cell);
-            if (debugConnections) Debug.Log($"[Connect] {def.id} ({x},{y}) n={n} e={e} s={s} w={w} -> {kind} rot={rot}");
+            if (debugConnections) GameLog.Info($"[Connect] {def.id} ({x},{y}) n={n} e={e} s={s} w={w} -> {kind} rot={rot}");
         }
 
         private void RepaintAround(int x, int y)
@@ -210,7 +210,10 @@ namespace Game.Map
         /// GetOrCreateTile untuk tile terrain), baru dikalikan extraMultiplier.
         /// </summary>
         /// <summary>Skala visual yang sama dengan building asli (dipakai ghost penempatan).</summary>
-        public void ApplyBuildingScaleTo(GameObject instance) { if (instance != null) ApplyVisualScale(instance, buildingSpriteScale, autoFitBuildingsToCell); }
+        public void ApplyBuildingScaleTo(GameObject instance)
+        {
+            if (instance != null) ApplyVisualScale(instance, buildingSpriteScale, autoFitBuildingsToCell);
+        }
 
         /// <summary>
         /// Skala & urutan gambar bangunan. Jembatan: pas menutup sel (sedikit melebihi supaya tidak ada celah antar jembatan, lihat BuildingDefinition.bridgeOverscan)

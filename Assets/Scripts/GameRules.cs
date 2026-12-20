@@ -21,7 +21,7 @@ namespace Game.Map
 {
     public class GameRules : MonoBehaviour
     {
-        public GridMapLoader mapLoader;
+        [SerializeField] private GridMapLoader mapLoader;
         [Tooltip("Dipakai untuk daftar unit yang boleh diproduksi per faksi (GetProducibleUnits).")]
         public GameDatabase database;
 
@@ -188,23 +188,23 @@ namespace Game.Map
             FactionDefinition faction = GetFaction(owner);
             if (faction != null && !faction.HasBuilding(def))
             {
-                reason = "Bangunan ini bukan milik faksimu";
+                reason = "This building does not belong to your faction";
                 return false;
             }
 
             if (def.requiredTechnologies != null && ResearchManager.Instance != null)
                 foreach (TechnologyDefinition t in def.requiredTechnologies)
-                    if (t != null && !ResearchManager.Instance.Has(owner, t)) { reason = "Butuh teknologi: " + t.GetDisplayName(); return false; }
+                    if (t != null && !ResearchManager.Instance.Has(owner, t)) { reason = "Requires technology: " + t.GetDisplayName(); return false; }
 
             int tc = CountTownCenters(owner);
             if (def.targetClass == TargetClass.MegaBuilding && CountMegaBuildings(owner) >= GetMegaBuildingLimit(tc))
             {
-                reason = "Batas mega building tercapai";
+                reason = "Mega building limit reached";
                 return false;
             }
             if (def.targetClass == TargetClass.Building && def.countsTowardBuildingLimit && CountFactories(owner) >= GetFactoryLimit(tc))
             {
-                reason = "Batas building tercapai";
+                reason = "Building limit reached";
                 return false;
             }
             return true;

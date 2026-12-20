@@ -75,19 +75,19 @@ namespace Game.Map
         // ---------------- Icon efek di pojok kiri atas kotak unit (di map) ----------------
         [Header("Icon Efek Status di Map")]
         [Tooltip("Ukuran tiap icon efek dalam satuan dunia (tidak terpengaruh skala visual unit).")]
-        public float statusIconWorldSize = 0.2f;
+        [SerializeField] private float statusIconWorldSize = 0.2f;
         [Tooltip("Ukuran 1 sel dalam satuan dunia - diisi otomatis oleh GridMapLoader saat unit dispawn (dari cellSize Grid).")]
         [HideInInspector] public float cellWorldSize = 1f;
-        public float statusIconMargin = 0.03f;
+        [SerializeField] private float statusIconMargin = 0.03f;
         [Tooltip("Jarak icon dari tepi ATAS sel (satuan dunia), supaya health bar di tepi atas tidak tertutup.")]
-        public float statusIconTopInset = 0.14f;
+        [SerializeField] private float statusIconTopInset = 0.14f;
         [Tooltip("Icon yang dipakai di map kalau >= 2 efek aktif..")]
         public Sprite multiEffectSprite;
         /// <summary>Icon multi-efek bersama. Urutan: field per-prefab di atas -> ini (diisi dari UnitInfoPanelUI) -> GameDatabase.multiEffectSprite -> icon bawaan.</summary>
         public static Sprite SharedMultiEffectSprite;
         [Tooltip("Icon berkedip kalau sisa giliran efek <= nilai ini.")]
-        public int statusIconBlinkAtRemainingTurns = 1;
-        public float statusIconBlinkSpeed = 12f;
+        [SerializeField] private int statusIconBlinkAtRemainingTurns = 1;
+        [SerializeField] private float statusIconBlinkSpeed = 12f;
 
         private Transform _statusIconRoot;
         private readonly System.Collections.Generic.List<SpriteRenderer> _statusIcons = new System.Collections.Generic.List<SpriteRenderer>();

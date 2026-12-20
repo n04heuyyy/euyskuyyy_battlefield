@@ -14,7 +14,7 @@ namespace Game.Map
 {
     public class TurnManager : MonoBehaviour
     {
-        public GridMapLoader mapLoader;
+        [SerializeField] private GridMapLoader mapLoader;
         public UnitInteractionController interactionController;
         public int playerCount = 2;
 
@@ -30,9 +30,9 @@ namespace Game.Map
         [Tooltip("Kamera (CameraController). Kosong = dicari otomatis.")]
         public CameraController cameraController;
         [Tooltip("Kamera dipusatkan ke titik awal pemain saat game mulai dan tiap giliran berganti (hotseat).")]
-        public bool focusCameraOnTurnStart = true;
+        [SerializeField] private bool focusCameraOnTurnStart = true;
         [Tooltip("Default: TC pertama milik pemain (lalu bangunan pertama, lalu unit pertama). Isi daftar ini untuk menentukan sendiri titik awal pemain tertentu (map tanpa TC / banyak TC).")]
-        public System.Collections.Generic.List<StartFocusOverride> startFocusOverrides = new System.Collections.Generic.List<StartFocusOverride>();
+        [SerializeField] private System.Collections.Generic.List<StartFocusOverride> startFocusOverrides = new System.Collections.Generic.List<StartFocusOverride>();
 
         private readonly System.Collections.Generic.Dictionary<int, Vector2Int> _startCells = new System.Collections.Generic.Dictionary<int, Vector2Int>();
         private bool _startInit;
@@ -74,7 +74,7 @@ namespace Game.Map
 
         [Header("Hotkey (testing hotseat, sebelum ada UI)")]
         public bool enableEndTurnHotkey = true;
-        public Key endTurnKey = Key.Enter;
+        [SerializeField] private Key endTurnKey = Key.Enter;
 
         private readonly System.Collections.Generic.HashSet<int> _eliminated = new System.Collections.Generic.HashSet<int>();
         private float _nextWinCheck;
@@ -161,7 +161,7 @@ namespace Game.Map
             else for (int o = 0; o < n; o++) if (_eliminated.Contains(o) || (alive > 0 && !GameSession.AreAllies(o, last))) { loser = o; break; }
             if (loser < 0) loser = last == 0 ? 1 : 0;
             if (GameMenuUI.Instance != null) GameMenuUI.Instance.ShowEliminated(loser, alive >= 1 ? last : -1);
-            else Debug.Log($"[TurnManager] Game over. Pemenang: {(alive >= 1 ? (last + 1).ToString() : "-")}");
+            else GameLog.Info($"[TurnManager] Game over. Pemenang: {(alive >= 1 ? (last + 1).ToString() : "-")}");
         }
 
         private void Update()
@@ -270,7 +270,7 @@ namespace Game.Map
             if (interactionController != null) interactionController.activeOwner = _activeOwner;
             if (Mathf.Max(1, playerCount) > 1) FocusOnOwnerStart(_activeOwner);
 
-            Debug.Log($"[TurnManager] Giliran pemain {_activeOwner} dimulai.");
+            GameLog.Info($"[TurnManager] Giliran pemain {_activeOwner} dimulai.");
             if (mapLoader != null && !GameMenuUI.GameOver)
             {
                 try { GameSaveSystem.Save(mapLoader, this); } catch (System.Exception ex) { Debug.LogWarning("[TurnManager] Autosave gagal: " + ex.Message); }

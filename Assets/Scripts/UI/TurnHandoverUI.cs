@@ -32,7 +32,7 @@ namespace Game.Map
             string custom = GameSession.CustomName(owner);
             string msg = string.Format(messageFormat, owner + 1, string.IsNullOrEmpty(custom) ? "" : " (" + custom + ")");
             notice.Show(msg, HideCover, true);
-            Debug.Log($"[TurnHandoverUI] Giliran pemain {owner + 1}: dialog terbuka = {notice.IsOpen}");
+            GameLog.Info($"[TurnHandoverUI] Giliran pemain {owner + 1}: dialog terbuka = {notice.IsOpen}");
         }
 
         private static void ShowCover(NoticeDialogUI notice)

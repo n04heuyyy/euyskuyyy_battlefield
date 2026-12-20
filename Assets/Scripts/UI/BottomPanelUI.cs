@@ -30,84 +30,84 @@ namespace Game.Map
         public static int ClickConsumedFrame = -1;
 
         public UnitInteractionController interactionController;
-        public GameRules gameRules;
+        [SerializeField] private GameRules gameRules;
         public GameDatabase database;
-        public UnitListPanelUI unitPicker;
+        [SerializeField] private UnitListPanelUI unitPicker;
 
         [Header("Panel tengah")]
         public GameObject centerRoot;
-        public float iconSize = 40f;
+        [SerializeField] private float iconSize = 40f;
         [Tooltip("Ukuran icon kotak produksi 1 (yang sedang dikerjakan) - dibuat lebih besar dari kotak 2.")]
-        public float slot1IconSize = 64f;
+        [SerializeField] private float slot1IconSize = 64f;
         [Tooltip("Ukuran icon kotak produksi 2 (berikutnya). 0 = pakai iconSize.")]
-        public float slot2IconSize = 0f;
+        [SerializeField] private float slot2IconSize = 0f;
         [Tooltip("Opsional: konfirmasi sebelum membatalkan produksi / riset.")]
-        public ConfirmDialogUI confirmDialog;
-        public string cancelProductionMessage = "Batalkan produksi ini?";
-        public string cancelResearchMessage = "Batalkan riset ini?";
-        public string replaceInProgressMessage = "Produksi / riset yang sedang berjalan akan diganti dan dimulai ulang. Lanjutkan?";
+        [SerializeField] private ConfirmDialogUI confirmDialog;
+        [SerializeField] private string cancelProductionMessage = "Cancel this production?";
+        [SerializeField] private string cancelResearchMessage = "Cancel this research?";
+        [SerializeField] private string replaceInProgressMessage = "The current production / research will be replaced and restarted. Continue?";
 
         [Header("Section Isi (garrison / muatan)")]
         public GameObject contentsSectionRoot;
-        public Transform contentsContainer;
+        [SerializeField] private Transform contentsContainer;
         [Tooltip("Button: 1 Image icon (selain Image tombol) + opsional 1 TMP_Text (HP).")]
-        public Button contentSlotPrefab;
+        [SerializeField] private Button contentSlotPrefab;
         [Tooltip("Slot kosong ditampilkan juga (redup) supaya kapasitas terlihat.")]
-        public bool showEmptySlots = true;
+        [SerializeField] private bool showEmptySlots = true;
         [Tooltip("Transparansi slot kosong (dibuat redup supaya beda dengan slot berisi).")]
-        [Range(0f, 1f)] public float emptySlotAlpha = 0.45f;
+        [Range(0f, 1f)] [SerializeField] private float emptySlotAlpha = 0.45f;
         [Tooltip("Tinggi bar HP kecil di dasar slot (hanya tampil kalau HP unit tidak penuh).")]
-        public float slotHpBarHeight = 6f;
-        public Color hpHighColor = UIPalette.HpHigh;
-        public Color hpMidColor = UIPalette.HpMid;
-        public Color hpLowColor = UIPalette.HpLow;
+        [SerializeField] private float slotHpBarHeight = 6f;
+        [SerializeField] private Color hpHighColor = UIPalette.HpHigh;
+        [SerializeField] private Color hpMidColor = UIPalette.HpMid;
+        [SerializeField] private Color hpLowColor = UIPalette.HpLow;
         [Tooltip("Tampilkan angka HP di teks slot (kalau prefab punya TMP_Text). Default: kosongkan teks.")]
-        public bool showSlotHpText = false;
+        [SerializeField] private bool showSlotHpText = false;
         [Tooltip("Log ke Console tiap isi garrison dibangun ulang (untuk melacak slot yang tidak muncul).")]
-        public bool debugContents = false;
+        [SerializeField] private bool debugContents = false;
 
         [Header("Section Produksi")]
         public GameObject productionSectionRoot;
-        public Button slot1Button;
-        public Image slot1Icon;
-        public TMP_Text slot1TurnsText;
-        public Button slot2Button;
-        public Image slot2Icon;
+        [SerializeField] private Button slot1Button;
+        [SerializeField] private Image slot1Icon;
+        [SerializeField] private TMP_Text slot1TurnsText;
+        [SerializeField] private Button slot2Button;
+        [SerializeField] private Image slot2Icon;
         [Tooltip("Opsional: judul statis, mis. \"Now Producing:\" (teks diatur lewat nowProducingString / nowResearchingString).")]
-        public TMP_Text nowProducingLabel;
+        [SerializeField] private TMP_Text nowProducingLabel;
         [Tooltip("Nama unit / teknologi yang sedang dikerjakan.")]
-        public TMP_Text producingNameText;
+        [SerializeField] private TMP_Text producingNameText;
         [Tooltip("Sisa giliran, mis. \"3 turns remaining\".")]
-        public TMP_Text producingTurnsText;
-        public string nowProducingString = "Now Producing:";
-        public string nowResearchingString = "Now Researching:";
-        public string idleNameString = "-";
-        public string remainingFormat = "{0} turns remaining";
-        public string idleTurnsString = "";
+        [SerializeField] private TMP_Text producingTurnsText;
+        [SerializeField] private string nowProducingString = "Now Producing:";
+        [SerializeField] private string nowResearchingString = "Now Researching:";
+        [SerializeField] private string idleNameString = "-";
+        [SerializeField] private string remainingFormat = "{0} turns remaining";
+        [SerializeField] private string idleTurnsString = "";
         [Tooltip("Tampil (merah) di tempat sisa giliran saat produksi berhenti karena garrison penuh.")]
-        public string completeBuildingFirstText = "Complete building first";
-        public string garrisonFullText = "Garrison penuh - produksi berhenti";
-        public string unitCapText = "Batas unit tercapai - produksi berhenti";
-        public Color blockedColor = new Color(0.9f, 0.15f, 0.15f);
+        [SerializeField] private string completeBuildingFirstText = "Complete building first";
+        [SerializeField] private string garrisonFullText = "Garrison full - production halted";
+        [SerializeField] private string unitCapText = "Unit limit reached - production halted";
+        [SerializeField] private Color blockedColor = new Color(0.9f, 0.15f, 0.15f);
         private bool _turnsColorCaptured;
         private Color _turnsDefaultColor = Color.white;
         [Tooltip("Tombol batal (membatalkan produksi / riset yang sedang berjalan).")]
-        public Button clearProductionButton;
-        public string pickerTitle = "Pilih Unit Produksi";
-        public string turnsFormat = "{0} giliran";
+        [SerializeField] private Button clearProductionButton;
+        [SerializeField] private string pickerTitle = "Select Production Unit";
+        [SerializeField] private string turnsFormat = "{0} turns";
         [Tooltip("Tampil di kotak 1 saat riset (opsional, mis. kosong).")]
-        public string researchTurnsFormat = "{0} giliran";
+        [SerializeField] private string researchTurnsFormat = "{0} turns";
 
         [Header("Area keluar (muncul kalau pembawa ada di dalam wadah lain)")]
         public GameObject exitAreaRoot;
         [Tooltip("Icon wadah di atasnya (mis. icon bangunan TC).")]
-        public Image exitAreaIcon;
+        [SerializeField] private Image exitAreaIcon;
         [Tooltip("Opsional: Image kecil yang mengikuti kursor saat menyeret unit dengan klik kanan.")]
-        public Image dragGhost;
+        [SerializeField] private Image dragGhost;
         [Tooltip("Ukuran icon di area keluar (exitAreaIcon), biasanya lebih kecil dari icon slot garrison. 0 = pakai iconSize.")]
-        public float exitAreaIconSize = 28f;
+        [SerializeField] private float exitAreaIconSize = 28f;
         [Tooltip("Ukuran icon dragGhost saat menyeret unit. 0 = pakai iconSize.")]
-        public float dragGhostSize = 0f;
+        [SerializeField] private float dragGhostSize = 0f;
 
         private UnitView _unit;
         private BuildingView _building;
@@ -252,7 +252,7 @@ namespace Game.Map
         // Mode mata-mata: bangunan musuh dengan unit canInspectContents bersebelahan -> isi & produksinya terlihat; tombol silang = sabotase produksi.
         private bool _spyMode, _lastSpy;
         [Tooltip("Pesan konfirmasi sabotase produksi (unit mata-mata terpakai).")]
-        public string sabotageMessage = "Sabotase produksi? Unit mata-mata akan terpakai.";
+        [SerializeField] private string sabotageMessage = "Sabotage production? The spy unit will be consumed.";
 
         private UnitView FindSpy()
         {

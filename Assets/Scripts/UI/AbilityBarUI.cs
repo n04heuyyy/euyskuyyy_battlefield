@@ -20,18 +20,18 @@ namespace Game.Map
         public UnitInteractionController interactionController;
 
         public GameObject barRoot;
-        public Transform container;
-        public Button abilityButtonPrefab;
-        public float iconSize = 50f;
-        public int maxAbilities = 4;
+        [SerializeField] private Transform container;
+        [SerializeField] private Button abilityButtonPrefab;
+        [SerializeField] private float iconSize = 50f;
+        [SerializeField] private int maxAbilities = 4;
 
         [Tooltip("Opsional: kosong = dicari otomatis di scene. Klik KANAN ikon ability membuka info ability ini.")]
         public AbilityInfoPanelUI abilityInfoPanel;
         [Tooltip("Teks kalau ability dalam cooldown. {0} = sisa giliran.")]
-        public string cooldownFormat = "Cooldown: {0} giliran";
-        public string noActionText = "Tidak ada aksi tersisa";
-        public string mustExitText = "Keluar dulu untuk digunakan";
-        public string lockedText = "Teknologi belum ditemukan";
+        [SerializeField] private string cooldownFormat = "Cooldown: {0} turns";
+        [SerializeField] private string noActionText = "No remaining actions";
+        [SerializeField] private string mustExitText = "Exit first to use this";
+        [SerializeField] private string lockedText = "Technology not researched yet";
 
         [Header("Teks ability terpilih")]
         [Tooltip("Teks di layout (mis. \"Ability Text\"), rata kanan. Muncul saat tombol ability ditekan (terpilih): nama ability, atau alasan kalau belum bisa dipakai. Hilang saat pilihan dibatalkan.")]
@@ -39,7 +39,7 @@ namespace Game.Map
 
         [Header("Susunan grid (2x2, baris berikutnya muncul DI BAWAH)")]
         public int columns = 2;
-        public Vector2 cellSpacing = new Vector2(8f, 8f);
+        [SerializeField] private Vector2 cellSpacing = new Vector2(8f, 8f);
 
         [Header("Tombol")]
         [Tooltip("Transparansi tombol ability milik pemain aktif yang belum bisa dipakai (cooldown, tidak ada aksi, harus keluar, teknologi belum ada). Tombol tetap bisa ditekan untuk melihat jangkauannya. 1 = tidak dibedakan.")]

@@ -41,13 +41,13 @@ namespace Game.Map
     public partial class UnitInteractionController : MonoBehaviour
     {
         [Header("Referensi")]
-        public GridMapLoader mapLoader;
+        [SerializeField] private GridMapLoader mapLoader;
         public GameDatabase database;
         public Camera targetCamera;
         [Tooltip("Tilemap khusus untuk highlight area gerak (putih transparan). Buat Tilemap terpisah, jangan pakai BaseTerrain/TerrainObjects.")]
-        public Tilemap moveRangeTilemap;
+        [SerializeField] private Tilemap moveRangeTilemap;
         [Tooltip("Tilemap terpisah untuk menandai SELURUH area jangkauan serang (bukan cuma sel yang ada musuhnya) - hanya dipakai kalau maxAttackRange unit >= 2.")]
-        public Tilemap attackRangeTilemap;
+        [SerializeField] private Tilemap attackRangeTilemap;
 
         [Header("Animasi Gerak")]
         [Tooltip("Durasi TOTAL animasi jalan unit menuju tujuan, dalam detik - SAMA untuk jarak dekat maupun jauh (lihat catatan di UnitView.MoveAlongPath). Naikkan kalau unit jarak jauh (misal pesawat) terasa terlalu cepat, turunkan kalau terasa lambat.")]
@@ -56,28 +56,28 @@ namespace Game.Map
         [Header("Warna & Icon (isi dengan sprite asli; kosong = ikon tidak tampil)")]
         public Color moveRangeColor = new Color(1f, 1f, 1f, 0.35f);
         [Tooltip("Warna kotak batas terluar jangkauan serang maksimal (untuk unit dengan maxAttackRange >= 2).")]
-        public Color attackRangeColor = new Color(1f, 0f, 0f, 0.3f);
+        [SerializeField] private Color attackRangeColor = new Color(1f, 0f, 0f, 0.3f);
         [Tooltip("Sprite lingkaran/area transparan di bawah unit terpilih, akan ditinting warna tim. Kosong = lingkaran bawaan.")]
-        public Sprite selectionAreaSprite;
+        [SerializeField] private Sprite selectionAreaSprite;
         [Tooltip("Sprite outline/ring di sekitar unit terpilih, akan ditinting warna tim. Kosong = ring bawaan.")]
-        public Sprite selectionOutlineSprite;
+        [SerializeField] private Sprite selectionOutlineSprite;
         [Tooltip("Icon titik penanda titik tengah jalur (dipakai kalau jarak tujuan > 1 sel).")]
-        public Sprite pathDotSprite;
+        [SerializeField] private Sprite pathDotSprite;
         [Tooltip("Icon panah, digambar menghadap ATAS secara default - kode akan merotasinya sesuai arah gerak.")]
-        public Sprite pathArrowSprite;
+        [SerializeField] private Sprite pathArrowSprite;
         [Tooltip("Icon target serang transparan.")]
-        public Sprite attackTargetSprite;
+        [SerializeField] private Sprite attackTargetSprite;
 
         [Tooltip("Skala icon titik jalur, relatif terhadap 1 sel (1 = sebesar 1 sel penuh). Naikkan kalau sprite custom kamu terlihat kekecilan.")]
         public float dotSizeMultiplier = 0.7f;
         [Tooltip("Skala icon panah jalur, relatif terhadap 1 sel.")]
-        public float arrowSizeMultiplier = 1.1f;
+        [SerializeField] private float arrowSizeMultiplier = 1.1f;
 
         [Header("Ring seleksi unit (elips di tengah-bawah sel)")]
         [Tooltip("Ukuran elips relatif terhadap 1 sel (x = lebar, y = tinggi). Boleh melewati batas sel.")]
         public Vector2 selectionEllipseSize = new Vector2(1.5f, 0.9f);
         [Tooltip("Pergeseran vertikal ring dari tengah sel (negatif = ke bawah), satuan sel.")]
-        public float selectionOffsetY = -0.22f;
+        [SerializeField] private float selectionOffsetY = -0.22f;
 
         [Header("Giliran")]
         [Tooltip("Owner yang sedang gilirannya. Unit dengan owner lain tidak bisa dipilih.")]
@@ -279,12 +279,12 @@ namespace Game.Map
         [Header("Animasi membangun")]
         [Tooltip("Sprite (icon palu) yang terbang dari builder ke sel yang dibangun / diperbaiki. Kosong = pakai Build Target Sprite.")]
         public Sprite builderFxSprite;
-        [Min(0f)] public float builderFxSize = 0.5f;
+        [Min(0f)] [SerializeField] private float builderFxSize = 0.5f;
         [Tooltip("Waktu terbang (detik), sama untuk jarak berapa pun - sama seperti icon ability. Default 1 detik.")]
-        [Min(0.1f)] public float builderFxSeconds = 1f;
+        [Min(0.1f)] [SerializeField] private float builderFxSeconds = 1f;
         [Tooltip("Centang untuk kecepatan tetap (sel per detik) menggantikan waktu tetap.")]
-        public bool builderFxConstantSpeed = false;
-        [Min(0.5f)] public float builderFxSpeed = 8f;
+        [SerializeField] private bool builderFxConstantSpeed = false;
+        [Min(0.5f)] [SerializeField] private float builderFxSpeed = 8f;
 
         /// <summary>Icon palu terbang dari builder ke target (dipanggil saat memulai / melanjutkan membangun / memperbaiki).</summary>
         public void PlayBuilderFx(Vector3 from, Vector3 to)
