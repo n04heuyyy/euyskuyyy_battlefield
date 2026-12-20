@@ -20,7 +20,7 @@ namespace Game.Map
 
         /// <summary>
         /// Unit pengintai (isStealthUnit) hanya terlihat oleh pemiliknya, atau oleh lawan yang punya unit (di luar garrison)
-        /// bersebelahan dengannya, atau unit bertag detectsStealthUnits dalam jarak visionRange-nya.
+        /// bersebelahan ORTOGONAL dengannya (diagonal tidak terhitung), atau unit bertag detectsStealthUnits dalam jarak visionRange-nya.
         /// </summary>
         public bool IsVisibleTo(int viewer)
         {
@@ -34,7 +34,7 @@ namespace Game.Map
             {
                 if (u == null || u == this || u.owner != viewer || u.currentHp <= 0 || u.IsGarrisoned || u.Definition == null) continue;
                 int dist = Mathf.Abs(u.gridX - gridX) + Mathf.Abs(u.gridY - gridY);
-                if (Mathf.Max(Mathf.Abs(u.gridX - gridX), Mathf.Abs(u.gridY - gridY)) <= 1) return true; // bersebelahan, termasuk diagonal
+                if (dist == 1) return true; // bersebelahan SECARA ORTOGONAL (atas/bawah/kiri/kanan); diagonal tidak dihitung
                 if (u.Definition.detectsStealthUnits && dist <= u.GetEffectiveVisionRange()) return true;
             }
             return false;
