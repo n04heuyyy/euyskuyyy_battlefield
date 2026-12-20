@@ -72,9 +72,9 @@ namespace Game.Map
         public string rangeLabel = "Jarak";
         public string armorLabel = "Zirah";
         [Tooltip("Warna angka stat yang sedang dikurangi efek status (mis. Fear).")]
-        public Color reducedStatColor = new Color(1f, 0.4f, 0.4f);
+        public Color reducedStatColor = UIPalette.StatReduced;
         [Tooltip("Warna angka stat yang sedang dinaikkan efek (buff/aura).")]
-        public Color increasedStatColor = new Color(0.4f, 0.9f, 0.45f);
+        public Color increasedStatColor = UIPalette.StatIncreased;
 
         [Header("Active Effects (letakkan di antara nama dan HP)")]
         public Transform statusEffectContainer;

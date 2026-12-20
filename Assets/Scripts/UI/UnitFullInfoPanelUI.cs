@@ -133,7 +133,7 @@ namespace Game.Map
         public TMP_Text tagsText;
 
         [Header("Warna (gaya 2 kolom)")]
-        public Color valueColor = new Color(0.1f, 0.2f, 0.85f);
+        public Color valueColor = UIPalette.ValueBlue;
         [Tooltip("Terapkan valueColor saat start. Matikan kalau mau atur warna manual di Inspector.")]
         public bool applyColors = true;
 

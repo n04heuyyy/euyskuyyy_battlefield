@@ -596,10 +596,10 @@ namespace Game.Map
                 var handle = new GameObject("Handle", typeof(RectTransform), typeof(Image)).GetComponent<RectTransform>();
                 handle.SetParent(area, false);
                 handle.anchorMin = Vector2.zero; handle.anchorMax = Vector2.one; handle.offsetMin = handle.offsetMax = Vector2.zero;
-                var img = handle.GetComponent<Image>(); img.color = new Color(0.8f, 0.8f, 0.8f, 1f);
+                var img = handle.GetComponent<Image>(); img.color = UIPalette.ScrollHandle;
                 scrollbar.handleRect = handle;
                 scrollbar.targetGraphic = img;
-                if (sbRt.GetComponent<Image>() == null) sbRt.gameObject.AddComponent<Image>().color = new Color(0f, 0f, 0f, 0.35f);
+                if (sbRt.GetComponent<Image>() == null) sbRt.gameObject.AddComponent<Image>().color = UIPalette.ScrollTrack;
             }
             if (scrollbar.targetGraphic == null && scrollbar.handleRect != null) scrollbar.targetGraphic = scrollbar.handleRect.GetComponent<Graphic>();
             scrollbar.interactable = true;
@@ -893,7 +893,7 @@ namespace Game.Map
             var go = new GameObject("ListTooltip", typeof(RectTransform), typeof(Image), typeof(CanvasGroup));
             go.transform.SetParent(root.transform, false);
             go.GetComponent<CanvasGroup>().blocksRaycasts = false;
-            go.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0.85f);
+            go.GetComponent<Image>().color = UIPalette.DarkOverlay;
             go.GetComponent<Image>().raycastTarget = false;
             var rt = (RectTransform)go.transform;
             rt.pivot = new Vector2(0f, 1f);

@@ -45,9 +45,9 @@ namespace Game.Map
         public float width = 0.8f;
         public float height = 0.1f;
         public Color backgroundColor = new Color(0f, 0f, 0f, 0.6f);
-        public Color highColor = new Color(0.2f, 0.85f, 0.2f);  // >60%
-        public Color midColor = new Color(0.95f, 0.85f, 0.15f); // 31-60%
-        public Color lowColor = new Color(0.9f, 0.2f, 0.2f);    // <=30%
+        public Color highColor = UIPalette.HpHigh;  // >60%
+        public Color midColor = UIPalette.HpMid; // 31-60%
+        public Color lowColor = UIPalette.HpLow;    // <=30%
         public Color constructionColor = new Color(0.6f, 0.6f, 0.6f); // bangunan yang sedang dibangun
         public int sortingOrder = 10;
 
