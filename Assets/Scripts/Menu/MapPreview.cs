@@ -32,7 +32,7 @@ namespace Game.Map
             if (s_cache.TryGetValue(key, out MapMeta m) && m != null && m.icon != null) return m; // icon hasil render bisa hancur saat play ulang (Unity null) -> render ulang, jangan pakai cache lama
             m = new MapMeta { players = SkirmishBuilder.CountMapPlayers(entry, db) };
             GameMapData d = null;
-            try { if (entry.mapJson != null) d = JsonConvert.DeserializeObject<GameMapData>(entry.mapJson.text); } catch { }
+            try { if (entry.mapJson != null) d = JsonConvert.DeserializeObject<GameMapData>(entry.mapJson.text); } catch (System.Exception ex) { Debug.LogWarning("[MapPreview] JSON peta tidak valid: " + ex.Message); }
             if (d != null) { m.width = d.mapWidth; m.height = d.mapHeight; }
             List<int> colors = null;
             if (!skirmish && entry.scenario != null && entry.scenario.players != null)
@@ -178,7 +178,7 @@ namespace Game.Map
                     foreach (Color p in pix) { if (p.a < 0.5f) continue; R += p.r; G += p.g; B += p.b; n++; }
                     if (n > 0) { c = new Color(R / n, G / n, B / n, 1f); ok = true; }
                 }
-                catch { }
+                catch (System.Exception ex) { Debug.LogWarning("[MapPreview] Gagal membaca warna sprite (" + id + "), pakai tebakan: " + ex.Message); }
             }
             if (!ok) c = Guess(id);
             s_colors[id] = c;

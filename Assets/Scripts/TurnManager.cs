@@ -66,7 +66,7 @@ namespace Game.Map
         private void FocusOnOwnerStart(int owner)
         {
             if (!focusCameraOnTurnStart || mapLoader == null || mapLoader.CurrentMapData == null) return;
-            if (cameraController == null) cameraController = FindAnyObjectByType<CameraController>();
+            if (cameraController == null) cameraController = SceneRefs.CameraCtrl;
             if (cameraController == null) return;
             if (!_startCells.TryGetValue(owner, out Vector2Int c)) return;
             cameraController.FocusOn(mapLoader.GetWorldPosition(c.x, c.y, mapLoader.CurrentMapData.mapHeight));

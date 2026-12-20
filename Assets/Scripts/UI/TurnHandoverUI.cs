@@ -20,12 +20,12 @@ namespace Game.Map
         public static void NotifyTurnStart(int owner)
         {
             SessionData s = GameSession.Current;
-            if (s == null || s.players == null || owner < 0 || owner >= s.players.Count || s.players[owner] == null || s.players[owner].isBot) return;
+            if (s == null || !GameSession.IsValidPlayer(owner) || GameSession.IsBot(owner)) return;
             int humans = 0;
             foreach (PlayerSetup p in s.players) if (p != null && !p.isBot) humans++;
             if (humans < 2) return;
 
-            var notice = Object.FindAnyObjectByType<NoticeDialogUI>();
+            var notice = SceneRefs.Notice;
             if (notice == null || notice.panelRoot == null) { Debug.LogWarning("[TurnHandoverUI] NoticeDialogUI tidak ditemukan di scene, layar serah-terima giliran dilewati."); return; }
 
             ShowCover(notice);

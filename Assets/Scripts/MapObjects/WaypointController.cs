@@ -61,8 +61,8 @@ namespace Game.Map
         private void Awake()
         {
             Current = this;
-            if (mapLoader == null) mapLoader = GridMapLoader.Current != null ? GridMapLoader.Current : FindAnyObjectByType<GridMapLoader>();
-            if (interactionController == null) interactionController = FindAnyObjectByType<UnitInteractionController>();
+            if (mapLoader == null) mapLoader = SceneRefs.MapLoader;
+            if (interactionController == null) interactionController = SceneRefs.Interaction;
         }
 
         private void OnDestroy()
@@ -430,7 +430,7 @@ namespace Game.Map
                 var sr = go.AddComponent<SpriteRenderer>();
                 sr.sprite = s;
                 sr.sortingOrder = _owner.sortingOrder;
-                FogOfWar fog = Object.FindAnyObjectByType<FogOfWar>();
+                FogOfWar fog = SceneRefs.Fog;
                 if (fog != null && !string.IsNullOrEmpty(fog.sortingLayerName)) sr.sortingLayerID = SortingLayer.NameToID(fog.sortingLayerName); // satu layer dengan kabut
                 if (fog != null && sr.sortingOrder <= fog.sortingOrder) sr.sortingOrder = fog.sortingOrder + 100;
                 return sr;

@@ -97,6 +97,15 @@ namespace Game.Map
         /// <summary>Satu regu (termasuk pemain yang sama).</summary>
         public static bool AreAllies(int a, int b) => a == b || (Current != null && TeamOf(a) == TeamOf(b));
 
+        /// <summary>Netral = owner negatif (tidak dimiliki pemain mana pun).</summary>
+        public static bool IsNeutral(int owner) => owner < 0;
+
+        /// <summary>Indeks pemain valid di sesi aktif.</summary>
+        public static bool IsValidPlayer(int owner) => Current != null && Current.players != null && owner >= 0 && owner < Current.players.Count && Current.players[owner] != null;
+
+        /// <summary>True kalau pemain ini dikendalikan bot (owner tidak valid = bukan bot).</summary>
+        public static bool IsBot(int owner) => IsValidPlayer(owner) && Current.players[owner].isBot;
+
         public static GameMode Mode => Current != null ? Current.gameMode : GameMode.Elimination;
 
         /// <summary>Nama kustom pemain (null kalau memakai nama bawaan).</summary>

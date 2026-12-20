@@ -55,8 +55,8 @@ namespace Game.Map
         {
             _instance = this;
             Mode = GameSession.Current != null ? GameSession.Current.fog : defaultMode;
-            if (mapLoader == null) mapLoader = GridMapLoader.Current != null ? GridMapLoader.Current : FindAnyObjectByType<GridMapLoader>();
-            if (interactionController == null) interactionController = FindAnyObjectByType<UnitInteractionController>();
+            if (mapLoader == null) mapLoader = SceneRefs.MapLoader;
+            if (interactionController == null) interactionController = SceneRefs.Interaction;
         }
 
         private void OnDestroy() { if (_instance == this) _instance = null; }
@@ -249,7 +249,7 @@ namespace Game.Map
         private void Update()
         {
             if (Mode == FogMode.Revealed || mapLoader == null || mapLoader.CurrentMapData == null) return;
-            if (interactionController == null) interactionController = FindAnyObjectByType<UnitInteractionController>();
+            if (interactionController == null) interactionController = SceneRefs.Interaction;
             int viewer = interactionController != null ? interactionController.activeOwner : 0;
             if (viewer != _viewer) { _viewer = viewer; _next = 0f; }
             if (Time.unscaledTime < _next) return;

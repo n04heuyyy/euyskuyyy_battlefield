@@ -94,7 +94,7 @@ namespace Game.Map
                     GameSave g = JsonConvert.DeserializeObject<GameSave>(File.ReadAllText(path));
                     if (g != null) list.Add(new SaveFile { path = path, save = g, time = File.GetLastWriteTime(path) });
                 }
-                catch { }
+                catch (System.Exception ex) { Debug.LogWarning("[GameSaveSystem] Save rusak dilewati (" + Path.GetFileName(path) + "): " + ex.Message); }
             }
             list.Sort((a, b) => b.time.CompareTo(a.time));
             return list;
@@ -355,7 +355,7 @@ namespace Game.Map
             if (save.tutorialShown != null) foreach (string k in save.tutorialShown) TutorialMessageUI.Shown.Add(k);
             if (FogOfWar.Instance != null && (save.fogExplored != null || save.fogSeenBuildings != null)) FogOfWar.Instance.ImportState(save.fogExplored, save.fogSeenBuildings);
 
-            TurnManager turns = Object.FindAnyObjectByType<TurnManager>();
+            TurnManager turns = SceneRefs.Turns;
             if (turns != null) turns.RestoreState(save.activeOwner, save.turnNumber);
         }
     }
