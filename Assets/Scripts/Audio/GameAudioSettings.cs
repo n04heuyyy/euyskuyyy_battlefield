@@ -41,6 +41,10 @@ namespace Game.Map
         public AudioClip[] captureSound;
         [Range(0f, 1f)] public float captureVolume = 0.9f;
 
+        [Header("Suara ranjau diinjak (hanya ranjau jadi; yang masih dibangun tidak berbunyi)")]
+        public AudioClip[] mineSound;
+        [Range(0f, 1f)] public float mineVolume = 1f;
+
         public static GameAudioSettings Current
         {
             get
@@ -96,6 +100,12 @@ namespace Game.Map
         {
             GameAudioSettings s = Current;
             if (s != null) AudioManager.PlaySfx(on ? s.waypointOnSound : s.waypointOffSound, s.waypointVolume);
+        }
+
+        public static void PlayMine()
+        {
+            GameAudioSettings s = Current;
+            if (s != null) AudioManager.PlaySfx(s.mineSound, s.mineVolume);
         }
 
         public static void PlayCapture()

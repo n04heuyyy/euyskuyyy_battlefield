@@ -65,9 +65,17 @@ namespace Game.Map
         [Min(1f)] public float hitFps = 14f;
         [Tooltip("Ukuran sisi terpanjang sprite dalam satuan sel (0 = ukuran asli).")]
         [Min(0f)] public float hitSize = 0.8f;
+        [Tooltip("SEMENTARA: pakai efek kena hasil render kode (letupan + cincin yang membesar lalu memudar) menggantikan Hit Frames. Dipakai selagi sprite kena belum siap; tidak semua senjata perlu. Ukuran = Hit Size.")]
+        public bool useRenderedHit = false;
+        [Tooltip("Warna efek kena versi render (hanya kalau Use Rendered Hit dicentang).")]
+        public Color renderedHitColor = new Color(1f, 0.65f, 0.15f, 1f);
+        [Tooltip("Lama efek kena versi render (detik).")]
+        [Min(0.05f)] public float renderedHitSeconds = 0.35f;
 
         public bool HasAttackSprite => attackFrames != null && attackFrames.Length > 0 && attackFrames[0] != null;
         public bool HasHitSprite => hitFrames != null && hitFrames.Length > 0 && hitFrames[0] != null;
+        /// <summary>Ada efek kena yang bisa diputar: versi render (opsi) atau sprite kena.</summary>
+        public bool HasHitEffect => useRenderedHit || HasHitSprite;
         public bool HasMotion => lunge || HasAttackSprite;
     }
 
@@ -170,6 +178,38 @@ namespace Game.Map
         {
             if (frames == null || frames.Length == 0 || frames[0] == null) return;
             Run(HitRoutine(map, at, frames, fps, sizeCells));
+        }
+
+        /// <summary>Efek kena versi render (tanpa sprite): letupan bulat + cincin yang membesar lalu memudar. Fire-and-forget.</summary>
+        public static void PlayRenderedHit(GridMapLoader map, Vector3 at, float sizeCells, Color color, float seconds)
+        {
+            Run(RenderedHitRoutine(map, at, sizeCells, color, Mathf.Max(0.05f, seconds)));
+        }
+
+        private static Sprite s_hitDisc, s_hitRing;
+
+        private static IEnumerator RenderedHitRoutine(GridMapLoader map, Vector3 at, float sizeCells, Color color, float seconds)
+        {
+            if (s_hitDisc == null) s_hitDisc = ProceduralSprites.FilledCircle(64);
+            if (s_hitRing == null) s_hitRing = ProceduralSprites.Ring(64, 5);
+            float cell = CellUnit(map);
+            float size = sizeCells > 0f ? sizeCells : 0.8f;
+            SpriteRenderer disc = MakeSprite(s_hitDisc, at, 0f, cell, null, 2, out GameObject discGo);
+            SpriteRenderer ring = MakeSprite(s_hitRing, at, 0f, cell, null, 3, out GameObject ringGo);
+            float unit = cell * size / Mathf.Max(0.0001f, s_hitDisc.bounds.size.x); // skala yang membuat sprite selebar 'size' sel
+            float t = 0f;
+            while (t < seconds && discGo != null && ringGo != null)
+            {
+                t += Time.deltaTime;
+                float k = Mathf.Clamp01(t / seconds);
+                discGo.transform.localScale = Vector3.one * unit * Mathf.Lerp(0.35f, 0.85f, 1f - (1f - k) * (1f - k));
+                ringGo.transform.localScale = Vector3.one * unit * Mathf.Lerp(0.5f, 1.2f, k);
+                disc.color = new Color(color.r, color.g, color.b, color.a * (1f - k) * 0.9f);
+                ring.color = new Color(1f, 1f, 1f, color.a * (1f - k));
+                yield return null;
+            }
+            if (discGo != null) UnityEngine.Object.Destroy(discGo);
+            if (ringGo != null) UnityEngine.Object.Destroy(ringGo);
         }
 
         private static IEnumerator HitRoutine(GridMapLoader map, Vector3 at, Sprite[] frames, float fps, float sizeCells)

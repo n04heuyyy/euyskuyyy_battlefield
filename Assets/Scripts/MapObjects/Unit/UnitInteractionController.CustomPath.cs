@@ -117,7 +117,7 @@ namespace Game.Map
 
             return MovementRangeCalculator.ValidatePath(
                 mapLoader.CurrentMapData, database, path, _selectedUnit.GetCategory(), _selectedUnit.GetRemainingMoveBudget(),
-                isOccupied: cell => mapLoader.GetUnitAt(cell) != null && GetLoadTarget(cell) == null,
+                isOccupied: cell => VisibleUnitAt(cell, _selectedUnit.owner) != null && GetLoadTarget(cell) == null,
                 isBlockedByOther: MakeBlockedByOtherPredicate(_selectedUnit.owner), fixedStepCost: _selectedUnit.Definition.HasFixedStepCost);
         }
 
@@ -147,15 +147,26 @@ namespace Game.Map
             Vector2Int mineCell = new Vector2Int(mine.gridX, mine.gridY);
             BuildingDefinition mdef = mine.Definition;
 
-            int raw = mdef != null ? mdef.mineDamage : 0;
+            bool unfinished = mine.IsUnderConstruction; // ranjau yang masih dibangun: tidak meledak (tanpa damage), hanya menghentikan gerakan lalu hilang
+            int raw = mdef != null && !unfinished ? mdef.mineDamage : 0;
             int armor = mdef != null ? unit.GetEffectiveArmor().GetArmor(mdef.mineDamageType) : 0;
             int damage = raw > 0 ? Mathf.Max(CombatResolver.MinimumDamage, raw - armor) : 0;
 
             mine.TakeDamage(mine.currentHp);
             mapLoader.RemoveBuilding(mine, mineCell);
 
-            DamagePopup.Spawn(unit.transform.position, damage, damage > 0 ? DamagePopup.NormalColor : DamagePopup.ZeroColor);
-            unit.TakeDamage(damage);
+            if (!unfinished)
+            {
+                GameAudioSettings.PlayMine(); // hanya ranjau jadi yang berbunyi
+                if (mdef != null)
+                {
+                    Vector3 minePos = mapLoader.GetWorldPosition(mineCell.x, mineCell.y, mapLoader.CurrentMapData.mapHeight);
+                    if (mdef.mineUseRenderedHit) AttackAnimator.PlayRenderedHit(mapLoader, minePos, mdef.mineHitSize, mdef.mineRenderedHitColor, mdef.mineRenderedHitSeconds);
+                    else AttackAnimator.PlayHit(mapLoader, minePos, mdef.mineHitFrames, mdef.mineHitFps, mdef.mineHitSize); // kosong = tidak ada efek
+                }
+                DamagePopup.Spawn(unit.transform.position, damage, damage > 0 ? DamagePopup.NormalColor : DamagePopup.ZeroColor);
+                unit.TakeDamage(damage);
+            }
             if (unit.currentHp <= 0)
             {
                 mapLoader.RemoveUnit(unit, new Vector2Int(unit.gridX, unit.gridY));
@@ -163,11 +174,19 @@ namespace Game.Map
                 return;
             }
 
-            // Gerakan terputus: bukan gerakan penuh, jadi jatah gerak belum habis; hanya biaya yang sudah ditempuh terpakai.
+            FinishInterruptedMove(unit, spentCost);
+        }
+
+        /// <summary>
+        /// Gerakan terputus di tengah jalan (ranjau / terhalang unit tersembunyi): bukan gerakan penuh, jadi jatah gerak belum habis;
+        /// hanya biaya yang sudah ditempuh terpakai. Unit bertag movementUsesAction tetap kehilangan 1 aksi untuk gerakan apa pun
+        /// (sudah dikurangi di ConfirmMove, tidak dikembalikan): kalau aksi habis, sisa gerak tidak bisa dipakai (lihat CanMoveThisTurn).
+        /// </summary>
+        private void FinishInterruptedMove(UnitView unit, float spentCost)
+        {
+            if (unit == null) return;
             unit.movementSpentThisTurn += spentCost;
             unit.hasMovedThisTurn = unit.GetRemainingMoveBudget() <= 0.0001f;
-            if (unit.Definition != null && unit.Definition.movementUsesAction && !unit.hasMovedThisTurn)
-                unit.actionsRemaining++; // aksi gerak baru dikenakan saat gerakan benar-benar selesai
             if (_selectedUnit == unit) SelectUnit(unit);
         }
 
@@ -242,24 +261,45 @@ namespace Game.Map
             List<Vector2Int> path = _activeCustomPath ?? MovementRangeCalculator.ReconstructPath(oldCell, destination, _cameFrom);
             _activeCustomPath = null;
 
-            // Ranjau musuh di jalur: gerakan berhenti TEPAT di sel ranjau pertama (sisa gerak masih bisa dipakai setelahnya).
+            // Gerakan bisa terputus di tengah jalur oleh: (a) ranjau musuh (termasuk yang masih dibangun): berhenti TEPAT di sel ranjau,
+            // atau (b) unit musuh tersembunyi yang tidak terlihat saat jalur direncanakan: berhenti di sel terjauh sebelum terblokir.
+            // Sisa gerak (kalau ada) masih bisa dipakai setelahnya.
             BuildingView triggeredMine = null;
-            float mineStopCost = 0f;
+            bool blockedByHidden = false;
+            float interruptCost = 0f;
             if (path != null)
             {
                 for (int i = 1; i < path.Count; i++)
                 {
+                    UnitView occupant = mapLoader.GetUnitAt(path[i]);
+                    if (occupant != null && occupant != _selectedUnit && !occupant.IsVisibleTo(_selectedUnit.owner))
+                    {
+                        int stop = i - 1;
+                        while (stop >= 1 && IsCellOccupied(path[stop])) stop--; // mundur sampai sel yang boleh jadi tempat berhenti (bukan sel unit lain)
+                        if (stop < 1)
+                        {
+                            // Terhalang langsung di sel pertama: tidak ada gerakan. Unit tersembunyi itu kini bersebelahan sehingga terlihat; segarkan jangkauan.
+                            _activeCustomPath = null;
+                            SelectUnit(_selectedUnit);
+                            return;
+                        }
+                        path = path.GetRange(0, stop + 1);
+                        destination = path[path.Count - 1];
+                        blockedByHidden = true;
+                        break;
+                    }
                     BuildingView mb = mapLoader.GetBuildingAt(path[i]);
-                    if (mb != null && mb.IsMine && !mb.IsUnderConstruction && mb.owner != _selectedUnit.owner && mb.currentHp > 0 && mb.vanishTurnsLeft <= 0)
+                    if (mb != null && mb.IsMine && mb.owner != _selectedUnit.owner && mb.currentHp > 0 && mb.vanishTurnsLeft <= 0)
                     {
                         triggeredMine = mb;
                         path = path.GetRange(0, i + 1);
                         destination = path[path.Count - 1];
-                        mineStopCost = MovementRangeCalculator.PathCost(mapLoader.CurrentMapData, database, path, _selectedUnit.GetCategory(),
-                            MakeBlockedByOtherPredicate(_selectedUnit.owner), _selectedUnit.Definition.HasFixedStepCost);
                         break;
                     }
                 }
+                if (triggeredMine != null || blockedByHidden)
+                    interruptCost = MovementRangeCalculator.PathCost(mapLoader.CurrentMapData, database, path, _selectedUnit.GetCategory(),
+                        MakeBlockedByOtherPredicate(_selectedUnit.owner), _selectedUnit.Definition.HasFixedStepCost);
             }
             Vector3 destWorldPos = mapLoader.GetWorldPosition(destination.x, destination.y, mapLoader.CurrentMapData.mapHeight);
 
@@ -270,8 +310,8 @@ namespace Game.Map
                 _selectedUnit.Carrier.ReleaseForMove(_selectedUnit);
 
             // Tujuan berupa pembawa / building sendiri: unit masuk begitu tiba (tidak didaftarkan di sel itu).
-            GarrisonContainer loadTarget = triggeredMine != null ? null : GetLoadTarget(destination);
-            BuildingView captureTarget = triggeredMine == null && loadTarget == null && CanCaptureByEntering(mapLoader.GetBuildingAt(destination), _selectedUnit) ? mapLoader.GetBuildingAt(destination) : null;
+            GarrisonContainer loadTarget = triggeredMine != null || blockedByHidden ? null : GetLoadTarget(destination);
+            BuildingView captureTarget = triggeredMine == null && !blockedByHidden && loadTarget == null && CanCaptureByEntering(mapLoader.GetBuildingAt(destination), _selectedUnit) ? mapLoader.GetBuildingAt(destination) : null;
             if (loadTarget != null) mapLoader.RemoveUnit(_selectedUnit, oldCell);
             else mapLoader.SetUnitCell(_selectedUnit, oldCell, destination);
 
@@ -298,7 +338,8 @@ namespace Game.Map
                     unitMoveDurationSeconds,
                     () =>
                     {
-                        if (triggeredMine != null) { TriggerMine(movedUnit, triggeredMine, mineStopCost); return; }
+                        if (triggeredMine != null) { TriggerMine(movedUnit, triggeredMine, interruptCost); return; }
+                        if (blockedByHidden) { FinishInterruptedMove(movedUnit, interruptCost); return; }
                         if (loadTarget != null) { loadTarget.TryLoad(movedUnit); if (_selectedUnit == movedUnit) Deselect(); return; }
                         if (CompleteCapture(movedUnit, captureTarget)) return;
                         if (_selectedUnit == movedUnit) { RefreshAttackIcons(); ShowAttackRangeHighlight(); }

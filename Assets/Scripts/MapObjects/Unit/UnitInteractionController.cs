@@ -518,6 +518,7 @@ namespace Game.Map
         private static bool BuildingPassable(BuildingView b, UnitView u)
         {
             if (b == null || b.Definition == null) return true;
+            if (b.IsUnderConstruction) return b.IsMine; // bangunan yang sedang dibangun memblokir semua unit; hanya ranjau (dalam pembangunan) yang bisa diinjak
             if (b.IsWalkable) return true;
             if (b.Definition.infantryOnlyPassable && u != null && u.Definition != null && u.Definition.category == UnitCategory.Infantry && GameSession.AreAllies(b.owner, u.owner)) return true;
             return false;
@@ -540,10 +541,11 @@ namespace Game.Map
         {
             return cell =>
             {
-                UnitView occupantUnit = mapLoader.GetUnitAt(cell);
+                UnitView occupantUnit = VisibleUnitAt(cell, ownerId); // unit tersembunyi (stealth/fog) tidak diketahui pemain: tidak ikut memblokir perencanaan jalur
                 if (occupantUnit != null && occupantUnit.owner != ownerId) return true;
 
                 BuildingView occupantBuilding = mapLoader.GetBuildingAt(cell);
+                if (occupantBuilding != null && occupantBuilding.IsUnderConstruction && !occupantBuilding.IsMine && occupantBuilding.currentHp > 0) return true; // sedang dibangun: memblokir unit siapa pun, termasuk pemiliknya
                 if (occupantBuilding != null && !(_selectedUnit != null && _selectedUnit.owner == ownerId && CanCaptureByEntering(occupantBuilding, _selectedUnit)) && !BuildingPassable(occupantBuilding, _selectedUnit) && occupantBuilding.owner != ownerId) return true; // bangunan sendiri (termasuk hedgehog) bisa dilewati unit sendiri // ranjau tidak menghalangi (justru memicu)
 
                 return false;
@@ -569,7 +571,8 @@ namespace Game.Map
             // Ranjau SENDIRI dilewati seperti unit sendiri: boleh transit, tidak boleh jadi tujuan akhir. Ranjau musuh memicu; jembatan tidak menempati.
             bool ownMine = b != null && b.IsMine && _selectedUnit != null && b.owner == _selectedUnit.owner && b.currentHp > 0;
             bool capturable = b != null && CanCaptureByEntering(b, _selectedUnit);
-            return mapLoader.GetUnitAt(cell) != null || (b != null && !capturable && !BuildingPassable(b, _selectedUnit)) || ownMine; // ranjau/jembatan bisa diinjak/dilewati siapa pun
+            UnitView known = VisibleUnitAt(cell, _selectedUnit != null ? _selectedUnit.owner : activeOwner); // unit tersembunyi tidak terlihat -> sel dianggap kosong
+            return known != null || (b != null && !capturable && !BuildingPassable(b, _selectedUnit)) || ownMine; // ranjau/jembatan bisa diinjak/dilewati siapa pun
         }
 
         private Vector2Int? GetCellUnderMouse()
