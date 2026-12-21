@@ -67,6 +67,10 @@ namespace Game.Map
         [Tooltip("Tombol buka/tutup detail AoE. GameObject tombol ini otomatis disembunyikan kalau senjata tidak punya AoE sama sekali.")]
         [SerializeField] private RectTransform powerGroup;
         [SerializeField] private float powerGap = 6f;
+        [Tooltip("Otomatis menyamakan tengah icon action dengan tengah glyph angka power, apa pun fontnya. Matikan kalau mau atur sendiri lewat Power Icon Offset Y.")]
+        [SerializeField] private bool autoAlignPowerIcons = true;
+        [Tooltip("Geser icon action secara vertikal (piksel UI) setelah penyelarasan otomatis. Positif = naik, negatif = turun.")]
+        [SerializeField] private float powerIconOffsetY = 0f;
         [SerializeField] private Button aoeToggleButton;
         [SerializeField] private GameObject aoeDetailsRoot;
         [SerializeField] private TMP_Text aoeDetailsText;
@@ -480,7 +484,7 @@ namespace Game.Map
                 if (powerText != null) powerText.text = noneStatText;
                 if (rangeText != null) rangeText.text = noneStatText;
             }
-            if (powerGroup != null) UnitIconUtility.LayoutPowerGroup(powerGroup, powerText, powerIconContainer, iconSize, powerGap, !canAttack, rangeText != null ? rangeText.rectTransform : null, noneValueX);
+            if (powerGroup != null) UnitIconUtility.LayoutPowerGroup(powerGroup, powerText, powerIconContainer, iconSize, powerGap, !canAttack, rangeText != null ? rangeText.rectTransform : null, noneValueX, powerIconOffsetY, autoAlignPowerIcons);
 
             // Bonus damage: tampil untuk bangunan yang menyerang (ranjau & bangunan tanpa serangan: disembunyikan).
             bool showBonus = def.CanAttack && !isMine && bonusDamageRoot != null;
@@ -681,7 +685,7 @@ namespace Game.Map
             RefreshPowerIcons(unit, def.power);
             if (powerGroup != null)
             {
-                UnitIconUtility.LayoutPowerGroup(powerGroup, powerText, powerIconContainer, iconSize, powerGap);
+                UnitIconUtility.LayoutPowerGroup(powerGroup, powerText, powerIconContainer, iconSize, powerGap, false, null, 205f, powerIconOffsetY, autoAlignPowerIcons);
             }
             bool hasAoe = def.power.hasAreaOfEffect;
             if (aoeToggleButton != null) aoeToggleButton.gameObject.SetActive(hasAoe);
@@ -982,6 +986,14 @@ namespace Game.Map
         // Per JENIS terrain akhir: Plains (semua base terrain kecuali water) + tiap terrain object (forest, mountains, roads, trench).
         // Tiap baris: nama, jumlah tile yang bisa dilalui kalau HANYA melewati terrain itu (speed / biaya, dibulatkan ke bawah),
         // lalu persentase kecepatan di terrain itu dalam kurung. Water tidak ditampilkan.
+        /// <summary>Object ini tidak bisa dimasuki SATU PUN kategori unit (blocking object).</summary>
+        private bool BlocksAllUnits(string plainsId, string objectId)
+        {
+            foreach (UnitCategory c in System.Enum.GetValues(typeof(UnitCategory)))
+                if (database.ResolveMovement(plainsId, objectId, c).canEnter) return false;
+            return true;
+        }
+
         private string BuildSpeedDetailsText(UnitDefinition def, float speed)
         {
             if (database == null) return "(GameDatabase is not assigned)";
@@ -1010,6 +1022,7 @@ namespace Game.Map
                 foreach (TerrainObjectDefinition obj in database.terrainObjects)
                 {
                     if (obj == null || string.IsNullOrEmpty(obj.id)) continue;
+                    if (BlocksAllUnits(plainsId, obj.id)) continue; // blocking object (tak bisa dilewati siapa pun): jelas, tidak perlu ditampilkan
                     string cat = obj.MainCategory;
                     if (!shownCategories.Add(cat)) continue; // 1 baris per kategori utama (object lain di kategori yang sama dilewati)
                     if (string.Equals(UnitInfoText.TerrainName(cat), "Plains", System.StringComparison.OrdinalIgnoreCase)) continue; // object yang efektif = plains: jangan dobel
