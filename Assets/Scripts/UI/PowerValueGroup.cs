@@ -21,7 +21,7 @@ namespace Game.Map
         private Vector3 _rightMiddleLocal; // titik tepi-kanan-tengah, koordinat lokal parent grup
         private Vector3 _centerLocal;      // titik tengah rect angka awal, koordinat lokal parent grup
 
-        public void Layout(TMP_Text value, Transform iconContainer, float iconSize, float gap, bool noIcons = false, RectTransform noIconsReference = null, float noIconsX = 205f)
+        public void Layout(TMP_Text value, Transform iconContainer, float iconSize, float gap, bool noIcons = false, RectTransform noIconsReference = null, float noIconsX = 205f, float iconOffsetY = 0f, bool autoAlignIcons = false)
         {
             if (_rt == null) _rt = (RectTransform)transform;
 
@@ -115,7 +115,16 @@ namespace Game.Map
                 cr.anchorMin = cr.anchorMax = new Vector2(0f, 0.5f);
                 cr.pivot = new Vector2(0f, 0.5f);
                 cr.sizeDelta = new Vector2(iconsWidth, height);
-                cr.anchoredPosition = new Vector2(textWidth + (count > 0 && textWidth > 0f ? gap : 0f), 0f);
+                // Naik-turun icon: otomatis menyamakan tengah icon dengan tengah GLYPH angka (bukan tengah baris font, yang beda-beda tiap font),
+                // ditambah offset manual (positif = naik).
+                float alignY = 0f;
+                if (autoAlignIcons && value != null && !string.IsNullOrEmpty(value.text))
+                {
+                    value.ForceMeshUpdate();
+                    Bounds tb = value.textBounds;
+                    if (tb.size.y > 0.01f) alignY = tb.center.y; // relatif terhadap tengah rect angka (pivot tengah vertikal)
+                }
+                cr.anchoredPosition = new Vector2(textWidth + (count > 0 && textWidth > 0f ? gap : 0f), alignY + iconOffsetY);
 
                 if (iconContainer.GetComponent<LayoutGroup>() == null)
                 {

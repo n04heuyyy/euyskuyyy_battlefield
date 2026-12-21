@@ -20,8 +20,8 @@ namespace Game.Map
         public static UnitInteractionController Interaction => Get(ref _interaction);
         public static TurnManager Turns => Get(ref _turns);
         public static CameraController CameraCtrl => Get(ref _camera);
-        public static NoticeDialogUI Notice => Get(ref _notice);
-        public static ConfirmDialogUI Confirm => Get(ref _confirm);
+        public static NoticeDialogUI Notice => GetIncludingInactive(ref _notice); // dialog sering berupa objek nonaktif (prefab / panel yang disembunyikan)
+        public static ConfirmDialogUI Confirm => GetIncludingInactive(ref _confirm);
         public static FogOfWar Fog => Get(ref _fog);
 
         /// <summary>Utamakan singleton Current; kalau belum ada, cari di scene.</summary>
@@ -40,6 +40,14 @@ namespace Game.Map
         {
             UnitInteractionController c = Interaction;
             return c != null && c.activeOwner == owner;
+        }
+
+        // Untuk dialog: komponen bisa berada di GameObject yang nonaktif (mis. root prefab dialog = panelRoot yang disembunyikan), yang TIDAK ditemukan
+        // oleh FindAnyObjectByType biasa.
+        private static T GetIncludingInactive<T>(ref T cache) where T : Object
+        {
+            if (cache == null) cache = Object.FindAnyObjectByType<T>(FindObjectsInactive.Include);
+            return cache;
         }
 
         private static T Get<T>(ref T cache) where T : Object

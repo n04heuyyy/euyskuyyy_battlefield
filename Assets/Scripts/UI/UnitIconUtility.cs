@@ -73,12 +73,12 @@ namespace Game.Map
         /// Rapatkan angka power + icon action dalam 1 grup yang sisi kanannya tetap dan melebar ke KIRI sesuai
         /// jumlah icon (lihat PowerValueGroup). Panggil SETIAP KALI jumlah icon / teks power berubah.
         /// </summary>
-        public static void LayoutPowerGroup(RectTransform group, TMP_Text valueText, Transform iconContainer, float iconSize, float gap, bool noIcons = false, RectTransform noIconsReference = null, float noIconsX = 205f)
+        public static void LayoutPowerGroup(RectTransform group, TMP_Text valueText, Transform iconContainer, float iconSize, float gap, bool noIcons = false, RectTransform noIconsReference = null, float noIconsX = 205f, float iconOffsetY = 0f, bool autoAlignIcons = false)
         {
             if (group == null) return;
             var g = group.GetComponent<PowerValueGroup>();
             if (g == null) g = group.gameObject.AddComponent<PowerValueGroup>();
-            g.Layout(valueText, iconContainer, iconSize, gap, noIcons, noIconsReference, noIconsX);
+            g.Layout(valueText, iconContainer, iconSize, gap, noIcons, noIconsReference, noIconsX, iconOffsetY, autoAlignIcons);
         }
 
         /// <summary>
