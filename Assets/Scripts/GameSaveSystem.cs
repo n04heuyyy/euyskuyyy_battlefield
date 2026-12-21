@@ -132,6 +132,7 @@ namespace Game.Map
 
             save.tutorialShown = new List<string>(TutorialMessageUI.Shown);
             FogOfWar fog = FogOfWar.Instance;
+            if (fog != null) fog.RefreshNow(); // pastikan jelajah pemain aktif sudah terhitung (autosave pergantian giliran)
             if (fog != null) { save.fogExplored = fog.ExportExplored(); save.fogSeenBuildings = fog.ExportSeenBuildings(); }
             WaypointController wps = WaypointController.Current;
             var unitWp = new Dictionary<string, Vector2Int>();

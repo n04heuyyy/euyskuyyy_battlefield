@@ -61,6 +61,17 @@ namespace Game.Map
 
         private void OnDestroy() { if (_instance == this) _instance = null; }
 
+        /// <summary>Hitung ulang sekarang juga untuk pemain yang sedang giliran (dipanggil sebelum save supaya memori jelajahnya
+        /// sudah terisi, mis. autosave tepat saat pergantian giliran sebelum Update sempat berjalan).</summary>
+        public void RefreshNow()
+        {
+            if (Mode == FogMode.Revealed || mapLoader == null || mapLoader.CurrentMapData == null) return;
+            if (interactionController == null) interactionController = SceneRefs.Interaction;
+            _viewer = interactionController != null ? interactionController.activeOwner : 0;
+            _next = Time.unscaledTime + refreshInterval;
+            Recompute();
+        }
+
         // ---- Save/load: sel yang pernah dijelajahi & bangunan yang pernah terlihat per regu ----
         public Dictionary<int, List<int>> ExportExplored()
         {
