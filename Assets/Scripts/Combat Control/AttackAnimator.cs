@@ -88,7 +88,10 @@ namespace Game.Map
             return s_runner;
         }
 
-        public static void Run(IEnumerator routine) { if (routine != null) GetRunner().StartCoroutine(routine); }
+        public static void Run(IEnumerator routine)
+        {
+            if (routine != null) GetRunner().StartCoroutine(routine);
+        }
 
         private static float CellUnit(GridMapLoader map)
         {

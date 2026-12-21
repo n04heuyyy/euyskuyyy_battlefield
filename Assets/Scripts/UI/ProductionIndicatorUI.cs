@@ -17,28 +17,28 @@ namespace Game.Map
     public class ProductionIndicatorUI : MonoBehaviour
     {
         public UnitInteractionController interactionController;
-        public GridMapLoader mapLoader;
+        [SerializeField] private GridMapLoader mapLoader;
         [Tooltip("Ikon bangunan menganggur. Kosong = ikon jeda (dua batang) bawaan.")]
-        public Sprite idleIcon;
+        [SerializeField] private Sprite idleIcon;
         [Tooltip("Font angka giliran (TMP Font Asset). Kosong = font default TMP.")]
         public TMP_FontAsset font;
-        public Color backgroundColor = new Color(0.85f, 0.85f, 0.85f, 0.35f);
-        public Color blockedColor = new Color(1f, 0.3f, 0.3f, 1f);
+        [SerializeField] private Color backgroundColor = new Color(0.85f, 0.85f, 0.85f, 0.35f);
+        [SerializeField] private Color blockedColor = new Color(1f, 0.3f, 0.3f, 1f);
         [Tooltip("Ukuran icon dalam sel. Tinggi total gelembung (icon + padding + ujung) dijaga < 1 sel supaya dua indikator bersebelahan tidak saling menutupi.")]
-        public float iconSizeInCells = 0.66f;
-        public float paddingInCells = 0.06f;
+        [SerializeField] private float iconSizeInCells = 0.66f;
+        [SerializeField] private float paddingInCells = 0.06f;
         [Tooltip("Tinggi baris angka di BAWAH icon (sel).")]
-        public float numberHeightInCells = 0.4f;
+        [SerializeField] private float numberHeightInCells = 0.4f;
         [Tooltip("Tinggi ujung runcing (sel).")]
-        public float tipHeightInCells = 0.12f;
+        [SerializeField] private float tipHeightInCells = 0.12f;
         [Tooltip("Jarak titik ujung runcing di atas titik tengah bangunan (sel). 0 = ujung tepat di tengah tinggi kotak bangunan.")]
-        public float tipAboveCenterInCells = 0f;
+        [SerializeField] private float tipAboveCenterInCells = 0f;
         [Tooltip("Pergeseran indikator ke kanan (sel).")]
-        public float offsetXInCells = 0.2f;
+        [SerializeField] private float offsetXInCells = 0.2f;
         [Tooltip("Jarak aman antara dua indikator yang bertumpuk vertikal (sel); tinggi gelembung dibatasi 1 - nilai ini.")]
-        public float stackGapInCells = 0.08f;
+        [SerializeField] private float stackGapInCells = 0.08f;
         [Tooltip("Ukuran font angka (TextMeshPro world).")]
-        public float numberFontSize = 4f;
+        [SerializeField] private float numberFontSize = 4f;
         [Tooltip("Warna garis bingkai gelembung (seluruh indikator).")]
         public Color borderColor = new Color(0.92f, 0.92f, 0.92f, 0.8f);
         public int sortingOrder = 210;
@@ -77,11 +77,13 @@ namespace Game.Map
             BuildingView selected = interactionController.SelectedBuilding;
 
             // Produsen (bangunan/TC) milik pemain terpilih -> indikator SEMUA produsen yang sedang bekerja tampil.
-            bool showAll = selected != null && selected.owner == owner && selected.Definition != null && selected.Definition.canProduceUnits;
+            bool showAll = !ScenarioRules.ProductionDisabled && selected != null && selected.owner == owner && selected.Definition != null && selected.Definition.canProduceUnits;
 
             _seen.Clear();
+            bool nothingToProduce = ScenarioRules.ProductionDisabled; // skenario: tidak ada produksi/riset yang bisa dilakukan -> tidak ada indikator
             foreach (BuildingView b in mapLoader.GetAllBuildings())
             {
+                if (nothingToProduce) break;
                 if (b == null || b.owner != owner || b.currentHp <= 0 || b.IsUnderConstruction || b.Definition == null || !b.Definition.canProduceUnits) continue;
                 ProductionQueue q = ProductionQueue.GetOrCreate(b.gameObject);
                 if (q == null) continue;

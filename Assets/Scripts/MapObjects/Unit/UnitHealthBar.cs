@@ -44,11 +44,11 @@ namespace Game.Map
 
         public float width = 0.8f;
         public float height = 0.1f;
-        public Color backgroundColor = new Color(0f, 0f, 0f, 0.6f);
-        public Color highColor = UIPalette.HpHigh;  // >60%
-        public Color midColor = UIPalette.HpMid; // 31-60%
-        public Color lowColor = UIPalette.HpLow;    // <=30%
-        public Color constructionColor = new Color(0.6f, 0.6f, 0.6f); // bangunan yang sedang dibangun
+        [SerializeField] private Color backgroundColor = new Color(0f, 0f, 0f, 0.6f);
+        [SerializeField] private Color highColor = UIPalette.HpHigh;  // >60%
+        [SerializeField] private Color midColor = UIPalette.HpMid; // 31-60%
+        [SerializeField] private Color lowColor = UIPalette.HpLow;    // <=30%
+        [SerializeField] private Color constructionColor = new Color(0.6f, 0.6f, 0.6f); // bangunan yang sedang dibangun
         public int sortingOrder = 10;
 
         private SpriteRenderer _fill;

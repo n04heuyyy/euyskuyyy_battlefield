@@ -10,7 +10,7 @@ using MapTools;
 namespace Game.Map
 {
     [RequireComponent(typeof(SpriteRenderer))]
-    public class BuildingView : MonoBehaviour
+    public partial class BuildingView : MonoBehaviour
     {
         public string buildingId;
         public string typeId;
@@ -28,7 +28,7 @@ namespace Game.Map
         [Tooltip("Lebar health bar dalam satuan dunia (TIDAK terpengaruh skala visual building).")]
         public float healthBarWidth = 0.8f;
         [Tooltip("Tinggi health bar di atas titik tengah building, dalam satuan dunia.")]
-        public float healthBarOffsetY = 0.5f;
+        [SerializeField] private float healthBarOffsetY = 0.5f;
 
         private UnitHealthBar _healthBar;
         private BuildingDefinition _definition;
@@ -124,185 +124,6 @@ namespace Game.Map
             }
         }
 
-        // ---------------- Konstruksi ----------------
-        /// <summary>True selama bangunan masih dibangun: belum bisa produksi / riset / garrison, dan menerima damage lebih besar.</summary>
-        public bool IsUnderConstruction { get; private set; }
-
-        /// <summary>Mulai konstruksi (setelah diletakkan): HP awal 1. Pembangunan dilanjutkan lewat AddConstruction.</summary>
-        public void BeginConstruction()
-        {
-            if (_definition == null || _isDying) return;
-            IsUnderConstruction = true;
-            currentHp = 1;
-            RefreshHealthBar();
-            RefreshSprite();
-        }
-
-        /// <summary>Pulihkan status konstruksi dari save.</summary>
-        public void SetUnderConstruction(bool value)
-        {
-            IsUnderConstruction = value;
-            RefreshSprite();
-            RefreshHealthBar(); // warna bar abu-abu khas konstruksi ikut dipulihkan
-        }
-
-        /// <summary>Satu aksi membangun oleh unit dengan daya buat tertentu. Mengembalikan HP yang bertambah. Selesai saat HP penuh.</summary>
-        public int AddConstruction(float builderPower)
-        {
-            if (!IsUnderConstruction || _isDying || _definition == null) return 0;
-            int before = currentHp;
-            currentHp = Mathf.Min(_definition.maxHp, currentHp + _definition.GetConstructGain(builderPower));
-            if (currentHp >= _definition.maxHp) IsUnderConstruction = false;
-            RefreshHealthBar();
-            RefreshSprite();
-            int gained = currentHp - before;
-            if (!IsUnderConstruction && _definition.becomesTerrainObject != null)
-            {
-                CompleteIntoTerrainObject();
-                return gained;
-            }
-            if (!IsUnderConstruction && _definition.clearsTerrainObject)
-            {
-                // Bangunan pembersih terrain: selesai dibangun -> terrain object di sel ini dan bangunannya sendiri lenyap.
-                GridMapLoader loader = GridMapLoader.Current;
-                if (loader != null)
-                {
-                    loader.ClearTerrainObjectAt(gridX, gridY);
-                    loader.RemoveBuilding(this, new Vector2Int(gridX, gridY));
-                }
-                Kill();
-            }
-            return gained;
-        }
-
-        /// <summary>Tahap pembangunan terrain object selesai: bangunan ini lenyap seketika dan sel berganti menjadi terrain object (netral).</summary>
-        public void CompleteIntoTerrainObject()
-        {
-            if (_isDying || _definition == null || _definition.becomesTerrainObject == null) return;
-            _isDying = true;
-            IsUnderConstruction = false;
-            GridMapLoader loader = GridMapLoader.Current;
-            if (loader != null)
-            {
-                loader.RemoveBuilding(this, new Vector2Int(gridX, gridY));
-                loader.PlaceTerrainObjectAt(gridX, gridY, _definition.becomesTerrainObject.id);
-            }
-            SpriteRenderer.enabled = false;
-            if (_healthBar != null) _healthBar.Hidden = true;
-            Destroy(gameObject);
-        }
-
-        /// <summary>Pengali damage akhir: bangunan yang sedang dibangun menerima damage sebesar constructAffinity/100 kali lebih banyak (armor tetap berlaku).</summary>
-        public float DamageTakenMultiplier => IsUnderConstruction && _definition != null ? Mathf.Max(1f, _definition.constructAffinityPercent / 100f) : 1f;
-
-        /// <summary>Perbaikan oleh unit: HP pulih = daya buat x mend affinity bangunan / 100 (minimal 1). Mengembalikan HP yang bertambah.</summary>
-        public int RepairBy(float builderPower)
-        {
-            if (IsUnderConstruction || _isDying || _definition == null) return 0;
-            int before = currentHp;
-            Repair(Mathf.Max(1, Mathf.RoundToInt(builderPower * _definition.mendAffinityPercent / 100f)));
-            return currentHp - before;
-        }
-
-        public bool IsMine => _definition != null && _definition.isMine;
-        public bool IsBridge => _definition != null && _definition.isBridge;
-        /// <summary>Ranjau / jembatan: unit (siapa pun pemiliknya) boleh menempati dan melewati sel ini.</summary>
-        public bool IsWalkable => _definition != null && _definition.IsWalkable;
-        public bool IsWalkableFor(UnitCategory category) => _definition != null && _definition.IsWalkableFor(category);
-        public bool IsCapturable => _definition != null && _definition.IsCapturable && !IsMine;
-
-        /// <summary>Direbut: pemilik berganti, sprite tim diperbarui, produksi/riset dibatalkan, isi garnisun (milik pemilik lama) dikeluarkan tidak ditangani di sini.</summary>
-        public void Capture(int newOwner)
-        {
-            if (newOwner == owner) return;
-            var q = GetComponent<ProductionQueue>();
-            if (q != null) q.ClearAll();
-            owner = newOwner;
-            RefreshSprite();
-        }
-        public TargetClass? GetSecondaryTargetClass() => _definition != null ? _definition.GetSecondaryTargetClass() : null;
-        private float _nextVisCheck;
-
-        /// <summary>Apakah bangunan ini terlihat oleh pemain 'viewer'. Ranjau tersembunyi dari musuh kecuali ada pengintai aktif miliknya dalam jangkauan.</summary>
-        public bool IsVisibleTo(int viewer)
-        {
-            if (!GameSession.AreAllies(owner, viewer) && FogOfWar.Active && !FogOfWar.CanSeeBuilding(viewer, this)) return false; // fog of war
-            if (!IsMine || _definition == null || !_definition.hiddenFromEnemies || GameSession.AreAllies(owner, viewer)) return true;
-            GridMapLoader loader = GridMapLoader.Current;
-            if (loader == null) return false;
-            foreach (UnitView u in loader.GetAllUnits())
-            {
-                if (u == null || u.owner != viewer || u.currentHp <= 0 || u.IsGarrisoned || u.Definition == null || !u.Definition.detectsStealthUnits) continue;
-                int dist = Mathf.Abs(u.gridX - gridX) + Mathf.Abs(u.gridY - gridY);
-                if (dist <= u.GetEffectiveVisionRange()) return true;
-            }
-            // Unit tanpa tag pendeteksi tetap melihat ranjau yang bersebelahan dengannya.
-            foreach (UnitView u in loader.GetAllUnits())
-            {
-                if (u == null || u.owner != viewer || u.currentHp <= 0 || u.IsGarrisoned) continue;
-                if (Mathf.Abs(u.gridX - gridX) + Mathf.Abs(u.gridY - gridY) <= 1) return true;
-            }
-            return false;
-        }
-
-        private bool _pulsing;
-
-        private void Update()
-        {
-            // Efek vanishing (ranjau yang akan hilang giliran depan / bangunan pembersih terrain): sprite berdenyut.
-            bool vanishing = !_isDying && _definition != null && vanishTurnsLeft > 0; // pembersih terrain: tidak berkedip di sprite, tandanya icon status 'Vanishing' (SyncVanishIcon)
-            if (vanishing)
-            {
-                _pulsing = true;
-                Color pc = SpriteRenderer.color;
-                pc.a = Mathf.Lerp(0.3f, 1f, (Mathf.Sin(Time.unscaledTime * 5f) + 1f) * 0.5f);
-                SpriteRenderer.color = pc;
-            }
-            else if (_pulsing) { _pulsing = false; if (!_isDying) RefreshSprite(); }
-
-        }
-
-        private int _lastViewer = -99;
-        private bool _barHidden;
-
-        // Dihitung di LateUpdate (setelah pergantian giliran diproses) dan langsung saat pemain aktif berganti, supaya tidak berkedip.
-        private void LateUpdate()
-        {
-            SyncBurnIcon(!_barHidden);
-            SyncSweepIcon(!_barHidden);
-            SyncVanishIcon(!_barHidden);
-            UpdateSpentTint();
-            if (!IsMine && !FogOfWar.Active) return;
-            int viewer = SceneRefs.ViewerOwner(owner);
-            if (viewer == _lastViewer && Time.unscaledTime < _nextVisCheck) return;
-            _lastViewer = viewer;
-            _nextVisCheck = Time.unscaledTime + 0.2f;
-            if (_isDying) return;
-            bool visible = IsVisibleTo(viewer);
-            bool showReal = visible;
-            bool showGhost = false;
-            if (FogOfWar.Active && !GameSession.AreAllies(owner, viewer))
-            {
-                int key = FogOfWar.KeyOf(viewer);
-                if (visible && FogOfWar.IsLive(viewer, this))
-                {
-                    _snaps[key] = new LastSeen { sprite = SpriteRenderer.sprite, color = SpriteRenderer.color, flipX = SpriteRenderer.flipX }; // keadaan terbaru yang terlihat
-                }
-                else if (visible)
-                {
-                    // Tidak terlihat sekarang tapi pernah terlihat / TC awal: tampilkan keadaan terakhir, bukan keadaan sebenarnya.
-                    if (!_snaps.ContainsKey(key) && FogOfWar.IsStartTownCenter(this))
-                        _snaps[key] = new LastSeen { sprite = SpriteRenderer.sprite, color = SpriteRenderer.color, flipX = SpriteRenderer.flipX };
-                    if (_snaps.TryGetValue(key, out LastSeen snap) && snap.sprite != null) { showGhost = true; showReal = false; SetGhost(snap); }
-                }
-            }
-            if (!showGhost && _ghost != null) _ghost.enabled = false;
-            if (showGhost && _ghost != null) _ghost.enabled = true;
-            SpriteRenderer.enabled = showReal;
-            _barHidden = !showReal;
-            if (_healthBar != null) _healthBar.Hidden = _barHidden;
-        }
-
         // ---------------- Tampilan terakhir yang terlihat (fog of war) ----------------
         private struct LastSeen { public Sprite sprite; public Color color; public bool flipX; }
         private readonly Dictionary<int, LastSeen> _snaps = new Dictionary<int, LastSeen>();
@@ -330,111 +151,9 @@ namespace Game.Map
                 FogOfWar.AddOrphan(kv.Key, new Vector2Int(gridX, gridY), kv.Value.sprite, kv.Value.color, kv.Value.flipX, transform.position, transform.lossyScale, SpriteRenderer.sortingLayerID, SpriteRenderer.sortingOrder);
         }
 
-        // ---------------- Clear mines (vanishing) & Sweep out ----------------
-        public int vanishTurnsLeft;
-        public int vanishOwner = -1;
-        public int sweepOutTurnsLeft;
-
-        /// <summary>Jatah serang bangunan bersenjata giliran ini (diisi ulang di awal giliran pemilik).</summary>
-        public int actionsRemaining;
-        public int MaxActions => _definition != null && _definition.CanAttack ? Mathf.Max(1, _definition.power.attackCount) : 0;
-        public void ResetActions() { actionsRemaining = MaxActions; }
-
-        public bool IsSweepOutActive => sweepOutTurnsLeft > 0;
-        /// <summary>Icon & nama efek sweep out (dari ability) untuk ditampilkan di panel info selama efek aktif.</summary>
-        public Sprite SweepOutIcon { get; private set; }
-        public string SweepOutName { get; private set; }
-
-        /// <summary>Efek vanishing: setelah N giliran pemberinya, bangunan kehilangan semua nyawa (dipakai clear mines).</summary>
-        public void StartVanishing(int turns, int byOwner)
-        {
-            if (_isDying || vanishTurnsLeft > 0) return;
-            vanishTurnsLeft = Mathf.Max(1, turns);
-            vanishOwner = byOwner;
-        }
-
-        /// <summary>Sweep out: semua unit di dalam langsung terbunuh; unit yang masuk selama efek aktif juga terbunuh.</summary>
-        public void StartSweepOut(int turns, int byOwner, Sprite icon = null, string effectName = null)
-        {
-            if (_isDying) return;
-            SweepOutIcon = icon;
-            SweepOutName = string.IsNullOrEmpty(effectName) ? "Sweep out" : effectName;
-            sweepOutTurnsLeft = Mathf.Max(1, turns);
-            _sweepOwner = byOwner;
-            var gc = GetComponent<GarrisonContainer>();
-            if (gc != null) gc.KillAllContents();
-        }
-        private int _sweepOwner = -1;
-
-        /// <summary>Dipanggil TurnManager di awal giliran 'activeOwner': kurangi efek yang diberikan pemain itu.</summary>
-        public void OnTurnStartOf(int activeOwner)
-        {
-            if (_isDying) return;
-            if (owner == activeOwner) ResetActions();
-            if (sweepOutTurnsLeft > 0 && _sweepOwner == activeOwner) sweepOutTurnsLeft--;
-            if (vanishTurnsLeft > 0 && vanishOwner == activeOwner)
-            {
-                vanishTurnsLeft--;
-                if (vanishTurnsLeft <= 0)
-                {
-                    GridMapLoader loader = GridMapLoader.Current;
-                    TakeDamage(currentHp);
-                    if (loader != null) loader.RemoveBuilding(this, new Vector2Int(gridX, gridY));
-                }
-            }
-        }
-
-        // ---------------- Burning (flamethrower) ----------------
-        /// <summary>Durasi (giliran pemilik) tiap penerapan burning. Tiap penerapan punya sisa durasinya sendiri.</summary>
-        public const int BurnDuration = 3;
-        private readonly System.Collections.Generic.List<int> _burnTurns = new System.Collections.Generic.List<int>();
-        private float _burnPercentOfMaxHp = 0f;
-        /// <summary>Data efek burning terakhir yang diterapkan (untuk icon); null bila dimuat dari save (icon tidak tampil).</summary>
-        public StatusEffectData BurnEffect { get; private set; }
-
-        /// <summary>Icon efek burning untuk UI (icon efek; null kalau belum diisi).</summary>
-        public Sprite GetBurnIcon()
-        {
-            return BurnEffect != null ? BurnEffect.icon : null;
-        }
-
-        // Icon burning di pojok kiri-atas kotak bangunan (map), berkedip kalau tumpukan hampir habis.
-        private SpriteRenderer _burnIconRenderer;
-        private void SyncBurnIcon(bool visible)
-        {
-            bool on = visible && !_isDying && _burnTurns.Count > 0;
-            if (!on && _burnIconRenderer == null) return;
-            if (_burnIconRenderer == null)
-            {
-                var go = new GameObject("BurnIcon");
-                go.transform.SetParent(transform, false);
-                _burnIconRenderer = go.AddComponent<SpriteRenderer>();
-            }
-            _burnIconRenderer.gameObject.SetActive(on);
-            if (!on) return;
-            Sprite sp = GetBurnIcon();
-            _burnIconRenderer.sprite = sp;
-            if (sp == null) { _burnIconRenderer.gameObject.SetActive(false); return; }
-            _burnIconRenderer.sortingLayerID = SpriteRenderer.sortingLayerID;
-            _burnIconRenderer.sortingOrder = SpriteRenderer.sortingOrder + 5;
-            GridMapLoader l = GridMapLoader.Current;
-            float cell = l != null && l.grid != null ? l.grid.cellSize.x : 1f;
-            float parentScale = Mathf.Max(0.0001f, Mathf.Abs(transform.lossyScale.x));
-            const float size = 0.2f;
-            float w = Mathf.Max(0.0001f, sp.bounds.size.x);
-            float k = size / w / parentScale;
-            _burnIconRenderer.transform.localScale = new Vector3(k, k, 1f);
-            _burnIconRenderer.transform.localPosition = new Vector3((-cell * 0.5f + 0.03f + size * 0.5f) / parentScale, (cell * 0.5f - 0.14f - size * 0.5f) / parentScale, 0f);
-            int minTurns = int.MaxValue;
-            foreach (int t in _burnTurns) minTurns = Mathf.Min(minTurns, t);
-            Color c = _burnIconRenderer.color;
-            c.a = minTurns <= 1 && Mathf.Sin(Time.time * 12f) < 0f ? 0.2f : 1f;
-            _burnIconRenderer.color = c;
-        }
-
         // ---------------- Bangunan penyerang yang jatah serangnya habis digelapkan (giliran pemiliknya) ----------------
         [Tooltip("Kecerahan sprite bangunan penyerang yang tidak punya aksi tersisa (1 = tanpa efek).")]
-        [Range(0.3f, 1f)] public float spentBrightness = 0.65f;
+        [Range(0.3f, 1f)] [SerializeField] private float spentBrightness = 0.65f;
         private bool _spentTinted;
         private Color _preSpentColor, _spentAppliedColor;
 

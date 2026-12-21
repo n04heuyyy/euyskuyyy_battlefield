@@ -17,6 +17,9 @@
 //   maupun tidak.
 // - Yang membalas hanya UNIT yang selamat (HP > 0) dan milik owner BERBEDA dari penyerang
 //   (tembakan nyasar yang kena kawan sendiri tidak memicu balasan). Building tidak membalas.
+// - FIRST STRIKE (UnitDefinition.firstStrike): unit yang diserang dan punya tag ini membalas LEBIH DULU, sebelum damage
+//   penyerang mendarat, meski serangan itu akan membunuhnya. Kalau balasan itu membunuh penyerang, serangannya batal.
+//   Kalau penyerang juga punya tag ini, urutan normal berlaku. Penyerang first strike memang sudah menyerang duluan.
 // - Balasan tidak memakai jatah aksi (actionsRemaining) unit yang membalas, tidak bisa
 //   meleset, dan tidak punya splash.
 
@@ -46,12 +49,22 @@ namespace Game.Map
 
             plan ??= PlanShot(mapLoader, attackerDef.power, attacker.GetPowerDelta(), targetCell);
             if (plan == null) return;
+
+            // First strike: target yang punya tag ini (dan penyerang tidak) membalas LEBIH DULU, sebelum damage penyerang mendarat,
+            // meski serangan itu akan membunuhnya. Kalau balasan itu membunuh penyerang, serangannya tidak pernah terjadi.
+            bool victimStrikesFirst = StrikesFirst(attackerDef, plan.originalUnit);
+            if (victimStrikesFirst)
+            {
+                TryCounterAttack(mapLoader, attacker, plan.originalUnit);
+                if (attacker.currentHp <= 0) { attacker.actionsRemaining--; return; }
+            }
+
             if (!ApplyShot(mapLoader, plan, attackerDef.power, attacker.owner, attacker.GetPowerDelta(), attacker.typeId)) return;
 
             attacker.actionsRemaining--;
 
-            // Yang membalas SELALU target asli (kena maupun meleset), sesuai aturan counter.
-            TryCounterAttack(mapLoader, attacker, plan.originalUnit);
+            // Yang membalas SELALU target asli (kena maupun meleset), sesuai aturan counter. (Sudah dibalas lebih dulu kalau first strike.)
+            if (!victimStrikesFirst) TryCounterAttack(mapLoader, attacker, plan.originalUnit);
             TryBuildingCounterAttack(mapLoader, attacker, plan.originalBuilding);
         }
 
@@ -62,10 +75,26 @@ namespace Game.Map
             if (attacker.actionsRemaining <= 0 || attacker.IsUnderConstruction || attacker.Definition == null || !attacker.Definition.CanAttack) return;
             plan ??= PlanShot(mapLoader, attacker.Definition.power, 0f, targetCell);
             if (plan == null) return;
+
+            // First strike: unit target membalas lebih dulu (bangunan tidak punya tag ini, jadi tidak ada kasus "sama-sama first strike").
+            bool victimStrikesFirst = plan.originalUnit != null && plan.originalUnit.Definition != null && plan.originalUnit.Definition.firstStrike;
+            if (victimStrikesFirst)
+            {
+                TryCounterAgainstBuilding(mapLoader, attacker, plan.originalUnit, null);
+                if (attacker.currentHp <= 0) { attacker.actionsRemaining--; return; }
+            }
+
             if (!ApplyShot(mapLoader, plan, attacker.Definition.power, attacker.owner, 0f, attacker.typeId)) return;
             attacker.actionsRemaining--;
 
-            TryCounterAgainstBuilding(mapLoader, attacker, plan.originalUnit, plan.originalBuilding);
+            if (!victimStrikesFirst) TryCounterAgainstBuilding(mapLoader, attacker, plan.originalUnit, plan.originalBuilding);
+        }
+
+        /// <summary>True kalau yang diserang (victim) punya tag firstStrike sedangkan penyerang tidak. Kalau keduanya punya, urutan normal berlaku.</summary>
+        private static bool StrikesFirst(UnitDefinition attackerDef, UnitView victim)
+        {
+            if (victim == null || victim.Definition == null || !victim.Definition.firstStrike) return false;
+            return attackerDef == null || !attackerDef.firstStrike;
         }
 
         /// <summary>Hasil lemparan satu tembakan yang sudah ditentukan SEBELUM animasi (supaya animasi bisa menuju sel dampak sebenarnya).</summary>
@@ -125,7 +154,7 @@ namespace Game.Map
             if (outcome.damageInstances.Count > 0)
             {
                 float bonus = targetClass.HasValue ? power.GetBonusPercent(targetClass.Value, null) : 0f;
-                Debug.Log($"[Combat] {label} -> {targetCell}: power {power.damagePerHit}{powerDelta:+0.##;-0.##;0} bonus {bonus}% armor {(targetArmor != null ? targetArmor.GetArmor(power.GetDamageType()) : 0)} meleset={!outcome.hit} => {outcome.damageInstances[0].amount}");
+                GameLog.Info($"[Combat] {label} -> {targetCell}: power {power.damagePerHit}{powerDelta:+0.##;-0.##;0} bonus {bonus}% armor {(targetArmor != null ? targetArmor.GetArmor(power.GetDamageType()) : 0)} meleset={!outcome.hit} => {outcome.damageInstances[0].amount}");
             }
 
             // Suara & sprite kena: muncul bersamaan dengan damage (suara tembakan sudah diputar lebih dulu oleh pemanggil).
@@ -281,7 +310,7 @@ namespace Game.Map
 
             int counterDamage = CombatResolver.CalculateCounterDamage(
                 victimDef.power, attacker.GetTargetClass(), attacker.GetEffectiveArmor(), attacker.GetSecondaryTargetClass(), victim.GetPowerDelta());
-            Debug.Log($"[Combat] {victim.unitId} ({victim.typeId}) membalas {attacker.unitId} ({attacker.typeId}) sebesar {counterDamage} damage.");
+            GameLog.Info($"[Combat] {victim.unitId} ({victim.typeId}) membalas {attacker.unitId} ({attacker.typeId}) sebesar {counterDamage} damage.");
             if (counterDamage <= 0)
             {
                 DamagePopup.Spawn(AttackAnimator.HomePosition(attacker.transform), 0, DamagePopup.ZeroColor);

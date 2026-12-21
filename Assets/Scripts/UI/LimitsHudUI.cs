@@ -14,41 +14,41 @@ namespace Game.Map
 {
     public class LimitsHudUI : MonoBehaviour
     {
-        public GameRules gameRules;
-        public TurnManager turnManager;
+        [SerializeField] private GameRules gameRules;
+        [SerializeField] private TurnManager turnManager;
         [Tooltip("Opsional: warna pemain (teamColors) untuk teks giliran.")]
         public GameDatabase database;
 
         public TMP_Text unitText;
-        public TMP_Text buildingText;
-        public TMP_Text megaBuildingText;
+        [SerializeField] private TMP_Text buildingText;
+        [SerializeField] private TMP_Text megaBuildingText;
         [Tooltip("Opsional: jumlah TC yang dimiliki (penentu batas building & mega building).")]
-        public TMP_Text townCenterText;
+        [SerializeField] private TMP_Text townCenterText;
         [Tooltip("Opsional: putaran & giliran pemain aktif, di grup yang sama dengan batas unit/building.")]
-        public TMP_Text turnText;
-        public string turnFormat = "Putaran {0} - Pemain {1}";
+        [SerializeField] private TMP_Text turnText;
+        [SerializeField] private string turnFormat = "Turn {0} - Player {1}";
 
         public string unitFormat = "{0}/{1}";
-        public string buildingFormat = "{0}/{1}";
-        public string megaBuildingFormat = "{0}/{1}";
-        public string townCenterFormat = "TC: {0}";
+        [SerializeField] private string buildingFormat = "{0}/{1}";
+        [SerializeField] private string megaBuildingFormat = "{0}/{1}";
+        [SerializeField] private string townCenterFormat = "TC: {0}";
 
         public Color normalColor = Color.white;
-        public Color fullColor = new Color(1f, 0.4f, 0.4f);
+        [SerializeField] private Color fullColor = new Color(1f, 0.4f, 0.4f);
         [Tooltip("Jeda refresh (detik) - hitungan tidak perlu tiap frame.")]
-        public float refreshInterval = 0.25f;
+        [SerializeField] private float refreshInterval = 0.25f;
 
         [Header("Daftar pemain (klik HUD batas)")]
         [Tooltip("Opsional: dialog untuk pemberitahuan pencapaian industri pemain lain. Kosong = dicari otomatis.")]
         public NoticeDialogUI notice;
-        public string industryNoticeFormat = "Pemain {0} mencapai Industry Level {1}.";
+        [SerializeField] private string industryNoticeFormat = "Player {0} reached Industry Level {1}.";
         [Tooltip("Ukuran huruf & tinggi baris popup daftar pemain.")]
-        public float popupFontSize = 34f;
-        public Color popupDimColor = new Color(0f, 0f, 0f, 0.6f);
-        public Color popupPanelColor = new Color(0.12f, 0.14f, 0.18f, 0.97f);
+        [SerializeField] private float popupFontSize = 34f;
+        [SerializeField] private Color popupDimColor = new Color(0f, 0f, 0f, 0.6f);
+        [SerializeField] private Color popupPanelColor = new Color(0.12f, 0.14f, 0.18f, 0.97f);
         [Tooltip("Ukuran ikon faksi (px) & tinggi baris di popup daftar pemain. Nilai lama popupRowSize tidak dipakai lagi.")]
-        public float popupFactionIconSize = 140f;
-        public float popupRowWidth = 1250f;
+        [SerializeField] private float popupFactionIconSize = 140f;
+        [SerializeField] private float popupRowWidth = 1250f;
         private float RowH => Mathf.Max(popupFactionIconSize + 8f, 90f);
 
         private float _nextRefresh;
@@ -151,8 +151,8 @@ namespace Game.Map
 
                 string name = GameSession.DisplayName(o);
                 string type = ps != null && ps.isBot ? "Bot AI" : "Human";
-                string team = ps != null && ps.team >= 0 && ps.team < 100 ? "Regu " + (ps.team + 1) : "-";
-                string status = out_ ? "Tersingkir" : (turnManager != null && turnManager.ActiveOwner == o ? "Giliran" : "");
+                string team = ps != null && ps.team >= 0 && ps.team < 100 ? "Team " + (ps.team + 1) : "-";
+                string status = out_ ? "Eliminated" : (turnManager != null && turnManager.ActiveOwner == o ? "Turn" : "");
                 AddCell(row.transform, font, name, 230f, out_, popupFontSize);
                 AddCell(row.transform, font, f != null ? f.GetDisplayName() : "-", 220f, out_, popupFontSize);
                 AddCell(row.transform, font, type, 110f, out_, popupFontSize);

@@ -22,17 +22,17 @@ namespace Game.Map
 {
     public class FogOfWar : MonoBehaviour
     {
-        public GridMapLoader mapLoader;
+        [SerializeField] private GridMapLoader mapLoader;
         public UnitInteractionController interactionController;
         [Tooltip("Dipakai kalau tidak ada GameSession (mis. tes langsung dari scene permainan).")]
-        public FogMode defaultMode = FogMode.Revealed;
+        [SerializeField] private FogMode defaultMode = FogMode.Revealed;
         [Header("Tampilan")]
-        public Color unexploredColor = new Color(0f, 0f, 0f, 1f);
+        [SerializeField] private Color unexploredColor = new Color(0f, 0f, 0f, 1f);
         public Color dimColor = new Color(0f, 0f, 0f, 0.5f);
         public int sortingOrder = 1000;
         [Tooltip("Sorting layer tempat penutup digambar (kosong = Default). Samakan dengan layer unit/bangunan kalau memakai layer sendiri.")]
         public string sortingLayerName = "";
-        [Min(0.02f)] public float refreshInterval = 0.12f;
+        [Min(0.02f)] [SerializeField] private float refreshInterval = 0.12f;
 
         private static FogOfWar _instance;
         public static FogOfWar Instance => _instance;
@@ -112,7 +112,13 @@ namespace Game.Map
             if (_tilemap != null) _tilemap.ClearAllTiles();
         }
 
-        public void SetMode(FogMode mode) { Mode = mode; _viewer = -1; _drawn.Clear(); if (_tilemap != null) _tilemap.ClearAllTiles(); }
+        public void SetMode(FogMode mode)
+        {
+            Mode = mode;
+            _viewer = -1;
+            _drawn.Clear();
+            if (_tilemap != null) _tilemap.ClearAllTiles();
+        }
 
         /// <summary>Kunci memori jelajah / bangunan terlihat: tanpa radio uplink tiap pemain punya memori sendiri (tidak ikut dilihat sekutu);
         /// dengan radio uplink memori dibagi satu regu. Format kunci pemain tunggal: -1000 - nomor pemain.</summary>

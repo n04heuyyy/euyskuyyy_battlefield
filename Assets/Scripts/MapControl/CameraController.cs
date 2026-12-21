@@ -18,28 +18,28 @@ namespace Game.Map
     {
         [Header("Pan (WASD / Arrow Keys)")]
         [Tooltip("Kecepatan pergeseran kamera dalam unit dunia per detik, saat orthographic size = 1.")]
-        public float panSpeed = 8f;
+        [SerializeField] private float panSpeed = 8f;
 
         [Header("Zoom (Mouse Scroll)")]
         [Tooltip("Perubahan orthographic size per 1 'klik' scroll wheel (umumnya bernilai raw delta 120 pada Input System baru).")]
         public float zoomSpeed = 5f;
         [Tooltip("Batas zoom-in (orthographic size terkecil = paling dekat). Naikkan kalau terlalu dekat.")]
-        public float minZoom = 3f;
+        [SerializeField] private float minZoom = 3f;
         [Tooltip("Batas zoom-out mutlak (orthographic size terbesar). Dipakai juga sebagai batas atas kalau autoLimitZoomOutToMap aktif.")]
-        public float maxZoom = 20f;
+        [SerializeField] private float maxZoom = 20f;
         [Tooltip("Kalau true, batas zoom-out dihitung otomatis dari ukuran map (map sebesar layar + margin), lalu dibatasi maxZoom.")]
-        public bool autoLimitZoomOutToMap = true;
+        [SerializeField] private bool autoLimitZoomOutToMap = true;
         [Tooltip("Margin di luar map saat zoom-out penuh, dalam sel. 0 = map pas memenuhi layar.")]
-        public float zoomOutMarginCells = 2f;
+        [SerializeField] private float zoomOutMarginCells = 2f;
 
         [Header("Batas Pergerakan")]
         [Tooltip("Kalau true, kamera dibatasi supaya tidak menampilkan area kosong terlalu jauh dari map.")]
         public bool clampToMapBounds = true;
         [Tooltip("Referensi ke GridMapLoader, dipakai untuk mengetahui ukuran map saat clamp. Boleh dikosongkan kalau clampToMapBounds = false.")]
-        public GridMapLoader mapLoader;
+        [SerializeField] private GridMapLoader mapLoader;
         [Range(0f, 1f)]
         [Tooltip("Minimal proporsi layar (0-1) yang HARUS masih menampilkan isi map saat kamera digeser ke posisi paling ekstrem (misal ke sudut). 1 = kamera tidak pernah bisa melihat area kosong sama sekali (unit di pojok map akan mentok di pojok layar, tidak bisa ditengahkan). 0.5 (default) = kamera boleh geser sampai separuh layar kosong, cukup supaya unit tepat di pojok map masih bisa ditaruh persis di tengah layar. 0 = kamera bebas geser sampai seluruh layar kosong (tidak disarankan).")]
-        public float minVisibleFraction = 0.5f;
+        [SerializeField] private float minVisibleFraction = 0.5f;
 
         // Raw delta scroll wheel Input System baru umumnya ±120 per notch di kebanyakan platform,
         // dibagi di sini supaya nilai zoomSpeed terasa mirip skala versi Input Manager lama.
@@ -58,7 +58,7 @@ namespace Game.Map
 
         /// <summary>Pusatkan kamera ke titik dunia (batas map tetap dihormati lewat clamp di Update).</summary>
         [Tooltip("Lama gerak halus kamera saat FocusOnSmooth (detik, makin kecil makin cepat).")]
-        public float focusSmoothTime = 0.25f;
+        [SerializeField] private float focusSmoothTime = 0.25f;
         private bool _focusing;
         private Vector3 _focusTarget, _focusVel;
         private float _focusTimer;

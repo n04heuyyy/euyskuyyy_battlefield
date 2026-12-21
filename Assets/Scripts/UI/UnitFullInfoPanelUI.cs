@@ -41,9 +41,9 @@ namespace Game.Map
 
         [Header("Header")]
         public GameObject panelRoot;
-        public Button closeButton;
+        [SerializeField] private Button closeButton;
         public TMP_Text nameText;
-        public Image unitSpriteImage;
+        [SerializeField] private Image unitSpriteImage;
 
         [Header("Kategori (box di ATAS, sesuai referensi)")]
         [Tooltip("Menampilkan targetClass (format dibikin lebih enak dibaca, misal \"TankMedium\" -> \"Tank Medium\") + \"Anti Tank\" kalau senjatanya antitank - dipisah koma, meniru box \"Categories\" di referensi.")]
@@ -51,25 +51,25 @@ namespace Game.Map
 
         [Header("Stat Dasar")]
         public TMP_Text costText;
-        public TMP_Text hpText;
+        [SerializeField] private TMP_Text hpText;
 
         [Header("Power (angka damage + icon action sebanyak jumlah serangan)")]
         [Tooltip("Angka power (damage per serangan, sudah termasuk efek status/aura kalau unit ada di map). Icon action menyusul di sebelahnya.")]
         public TMP_Text powerText;
-        public Transform powerIconContainer;
+        [SerializeField] private Transform powerIconContainer;
         [Tooltip("1 GameObject template dengan Image component, akan di-duplicate sejumlah attackCount.")]
-        public Image powerIconPrefab;
-        [Range(0f, 1f)] public float usedIconAlpha = 0.35f;
+        [SerializeField] private Image powerIconPrefab;
+        [Range(0f, 1f)] [SerializeField] private float usedIconAlpha = 0.35f;
         [Tooltip("Icon peluru (DamageType.Normal). Kosong = icon tidak tampil.")]
-        public Sprite bulletIconSprite;
+        [SerializeField] private Sprite bulletIconSprite;
         [Tooltip("Icon ledakan (DamageType.Explosive). Kosong = icon tidak tampil.")]
-        public Sprite explosiveIconSprite;
+        [SerializeField] private Sprite explosiveIconSprite;
         [Tooltip("Tombol buka/tutup detail AoE. GameObject tombol ini otomatis disembunyikan kalau senjata tidak punya AoE sama sekali.")]
-        public RectTransform powerGroup;
-        public float powerGap = 6f;
-        public Button aoeToggleButton;
-        public GameObject aoeDetailsRoot;
-        public TMP_Text aoeDetailsText;
+        [SerializeField] private RectTransform powerGroup;
+        [SerializeField] private float powerGap = 6f;
+        [SerializeField] private Button aoeToggleButton;
+        [SerializeField] private GameObject aoeDetailsRoot;
+        [SerializeField] private TMP_Text aoeDetailsText;
 
         [Header("Jarak")]
         public TMP_Text rangeText;
@@ -77,17 +77,17 @@ namespace Game.Map
         [Header("Armor (2 baris terpisah, masing-masing dengan icon damage type sendiri)")]
         [Tooltip("Semua icon (power, armor) dipaksa muat dalam kotak sebesar ini (piksel UI), berapa pun dimensi file aslinya. 0 = pakai ukuran template.")]
         public float iconSize = 30f;
-        public Image armorNormalIcon;
-        public TMP_Text armorNormalText;
-        public Image armorExplosiveIcon;
-        public TMP_Text armorExplosiveText;
+        [SerializeField] private Image armorNormalIcon;
+        [SerializeField] private TMP_Text armorNormalText;
+        [SerializeField] private Image armorExplosiveIcon;
+        [SerializeField] private TMP_Text armorExplosiveText;
 
         [Header("Speed")]
         public TMP_Text speedText;
-        public Button speedToggleButton;
-        public GameObject speedDetailsRoot;
+        [SerializeField] private Button speedToggleButton;
+        [SerializeField] private GameObject speedDetailsRoot;
         [Tooltip("1 Text multi-baris berisi daftar semua terrain type & terrain object beserta biaya/persentase speed untuk unit ini.")]
-        public TMP_Text speedDetailsText;
+        [SerializeField] private TMP_Text speedDetailsText;
 
         [Header("Penglihatan")]
         public TMP_Text visionText;
@@ -95,38 +95,38 @@ namespace Game.Map
         [Header("Susunan baris kondisional (opsional)")]
         [Tooltip("RectTransform BARIS vision & BARIS speed (anak dari parent yang sama dengan baris-baris kondisional di bawah). Kalau diisi, baris kondisional yang tampil disusun BERDEKATAN tepat di bawah baris vision, urutan tetap, jarak antar baris = jarak vision-speed. Kosongkan kalau memakai Vertical Layout Group.")]
         public RectTransform visionRowRect;
-        public RectTransform speedRowRect;
+        [SerializeField] private RectTransform speedRowRect;
         [Tooltip("0 = otomatis dari jarak baris speed ke baris vision.")]
-        public float conditionalRowSpacing = 0f;
+        [SerializeField] private float conditionalRowSpacing = 0f;
 
         [Header("Stat Kondisional (tiap baris disembunyikan total kalau tidak relevan)")]
         [Tooltip("Muncul kalau garrisonCapacity > 0. Tombol detail (opsional) menampilkan jenis muatan yang bisa diangkut.")]
         public GameObject capacityRow;
-        public TMP_Text capacityText;
-        public Button capacityToggleButton;
-        public GameObject capacityDetailsRoot;
-        public TMP_Text capacityDetailsText;
+        [SerializeField] private TMP_Text capacityText;
+        [SerializeField] private Button capacityToggleButton;
+        [SerializeField] private GameObject capacityDetailsRoot;
+        [SerializeField] private TMP_Text capacityDetailsText;
 
         [Tooltip("Miss chance senjata (%). Hanya tampil kalau > 0. Unit: ikut disusun bersama baris kondisional lain; bangunan: menggantikan baris speed.")]
         public GameObject missChanceRow;
-        public TMP_Text missChanceText;
+        [SerializeField] private TMP_Text missChanceText;
 
         [Tooltip("Daya buat = UnitDefinition.repairPower. Muncul kalau > 0.")]
         public GameObject repairPowerRow;
-        public TMP_Text repairPowerText;
+        [SerializeField] private TMP_Text repairPowerText;
 
         [Tooltip("Daya sembuh = UnitDefinition.healPower. Muncul kalau > 0.")]
         public GameObject healPowerRow;
-        public TMP_Text healPowerText;
+        [SerializeField] private TMP_Text healPowerText;
 
         [Tooltip("Mend affinity (efektivitas MENERIMA heal/repair). Muncul kalau bukan 100% (atau selalu, kalau alwaysShowMendAffinity dicentang).")]
         public GameObject mendAffinityRow;
-        public TMP_Text mendAffinityText;
-        public bool alwaysShowMendAffinity = true;
+        [SerializeField] private TMP_Text mendAffinityText;
+        [SerializeField] private bool alwaysShowMendAffinity = true;
 
         [Tooltip("Construct affinity (komponen proses construction - dipakai nanti bersama sistem building). Muncul kalau bukan 100%.")]
         public GameObject constructAffinityRow;
-        public TMP_Text constructAffinityText;
+        [SerializeField] private TMP_Text constructAffinityText;
 
         [Header("Tag Karakteristik (baris PALING BAWAH statbox, 1 baris penuh dipisah koma)")]
         [Tooltip("Cukup teks saja (tanpa root); dikosongkan kalau tidak ada tag.")]
@@ -135,21 +135,21 @@ namespace Game.Map
         [Header("Warna (gaya 2 kolom)")]
         public Color valueColor = UIPalette.ValueBlue;
         [Tooltip("Terapkan valueColor saat start. Matikan kalau mau atur warna manual di Inspector.")]
-        public bool applyColors = true;
+        [SerializeField] private bool applyColors = true;
 
         [Header("Efek status (warna angka)")]
         [Tooltip("Warna angka yang sedang DINAIKKAN / DITURUNKAN efek (status, aura) pada unit di map.")]
         public Color buffColor = new Color(0.1f, 0.6f, 0.15f);
-        public Color debuffColor = new Color(0.85f, 0.15f, 0.15f);
+        [SerializeField] private Color debuffColor = new Color(0.85f, 0.15f, 0.15f);
 
         [Header("Detail toggle (label & ukuran latar)")]
         public string aoeRangeLabel = "AoE range:";
-        public string aoeTileLabel = "Tile";
-        public string tilesLabel = "tile";
-        public string impassableLabel = "Impassable";
-        public string canOnlyCarryLabel = "Can only carry:";
+        [SerializeField] private string aoeTileLabel = "Tile";
+        [SerializeField] private string tilesLabel = "tile";
+        [SerializeField] private string impassableLabel = "Impassable";
+        [SerializeField] private string canOnlyCarryLabel = "Can only carry:";
         [Tooltip("Latar detail (AoE/speed/muatan) diubah tingginya mengikuti teks. Padding dalam piksel (x kiri-kanan, y atas-bawah). Teks harus di-stretch penuh di dalam root detail.")]
-        public Vector2 detailPadding = new Vector2(8f, 6f);
+        [SerializeField] private Vector2 detailPadding = new Vector2(8f, 6f);
 
         [Header("Modal")]
         [Tooltip("Selama panel terbuka, semua UI lain & map diblokir sampai tombol keluar ditekan (pakai layar penuh transparan yang dibuat otomatis).")]
@@ -157,55 +157,53 @@ namespace Game.Map
 
         [Header("Active Effects (efek yang DITERAPKAN unit ini: lewat senjata & aura; box disembunyikan kalau tidak ada)")]
         public string weaponLabel = "weapon";
-        public string auraLabel = "aura";
-        public string turnsLabel = "turns";
-        public string auraRangeLabel = "tiles";
-        public string appliesLabel = "Applies";
-        public string onLabel = "on";
-        public string allTargetsLabel = "all units";
-        public GameObject activeEffectsRoot;
-        public TMP_Text activeEffectsText;
+        [SerializeField] private string auraLabel = "aura";
+        [SerializeField] private string turnsLabel = "turns";
+        [SerializeField] private string auraRangeLabel = "tiles";
+        [SerializeField] private string appliesLabel = "Applies";
+        [SerializeField] private string onLabel = "on";
+        [SerializeField] private string allTargetsLabel = "all units";
+        [SerializeField] private GameObject activeEffectsRoot;
+        [SerializeField] private TMP_Text activeEffectsText;
 
         [Header("Area ikon: special abilities (kuning, 2x2), requirement (merah), upgrade to (biru)")]
         [Tooltip("Tiap bagian disembunyikan sendiri-sendiri kalau tidak ada isinya. Container sebaiknya Grid Layout Group (kuning) / Horizontal Layout Group (merah, biru). Info tiap ikon muncul saat di-hover.")]
         public GameObject specialAbilitiesRoot;
-        public Transform specialAbilitiesContainer;
-        public GameObject requirementRoot;
-        public Transform requirementContainer;
-        public GameObject upgradeToRoot;
-        public Transform upgradeToContainer;
+        [SerializeField] private Transform specialAbilitiesContainer;
+        [SerializeField] private GameObject requirementRoot;
+        [SerializeField] private Transform requirementContainer;
+        [SerializeField] private GameObject upgradeToRoot;
+        [SerializeField] private Transform upgradeToContainer;
         [Tooltip("1 template Image; di-duplicate per ikon (template sendiri disembunyikan).")]
-        public Image largeIconPrefab;
-        public float specialAbilityIconSize = 70f;
-        public float techIconSize = 40f;
-        public int maxSpecialAbilities = 4;
+        [SerializeField] private Image largeIconPrefab;
+        [SerializeField] private float specialAbilityIconSize = 70f;
+        [SerializeField] private float techIconSize = 40f;
+        [SerializeField] private int maxSpecialAbilities = 4;
         [Tooltip("Jarak antar ikon (px) di tiap container.")]
-        public float iconSpacing = 10f;
-        public string requirementLabel = "Requirement";
-        public string upgradeLabel = "Upgrade to";
+        [SerializeField] private float iconSpacing = 10f;
         [Tooltip("Tooltip ikon (hit-test manual saat hover).")]
-        public GameObject techTooltipRoot;
-        public TMP_Text techTooltipText;
-        public Vector2 techTooltipOffset = new Vector2(16f, -16f);
+        [SerializeField] private GameObject techTooltipRoot;
+        [SerializeField] private TMP_Text techTooltipText;
+        [SerializeField] private Vector2 techTooltipOffset = new Vector2(16f, -16f);
 
         [Header("Bangunan: pemulihan unit di dalam")]
         [Tooltip("Teks power / jarak bangunan yang tidak menyerang.")]
         public string noneStatText = "None:(";
-        public GameObject healRateRow;
-        public TMP_Text healRateText;
-        public GameObject mendRateRow;
-        public TMP_Text mendRateText;
+        [SerializeField] private GameObject healRateRow;
+        [SerializeField] private TMP_Text healRateText;
+        [SerializeField] private GameObject mendRateRow;
+        [SerializeField] private TMP_Text mendRateText;
 
         [Header("Bonus Damage (box disembunyikan otomatis kalau senjata tidak punya bonus)")]
         public GameObject bonusDamageRoot;
         [Tooltip("Tulisan di kolom persentase kalau senjata tidak punya bonus.")]
-        public string noBonusLabel = "None :(";
+        [SerializeField] private string noBonusLabel = "None :(";
         [Tooltip("Kolom KIRI: persentase (+xxx%), 1 baris per bonus.")]
-        public TMP_Text bonusPercentText;
+        [SerializeField] private TMP_Text bonusPercentText;
         [Tooltip("Kolom TENGAH: jumlah tambahan damage (angka).")]
-        public TMP_Text bonusAmountText;
+        [SerializeField] private TMP_Text bonusAmountText;
         [Tooltip("Kolom KANAN: kategori unit yang terkena bonus.")]
-        public TMP_Text bonusCategoryText;
+        [SerializeField] private TMP_Text bonusCategoryText;
 
         private readonly List<Image> _spawnedPowerIcons = new List<Image>();
         private bool _aoeExpanded;
@@ -667,7 +665,7 @@ namespace Game.Map
                 unitSpriteImage.enabled = sprite != null;
             }
 
-            if (categoryText != null) categoryText.text = BuildCategoryText(def);
+            if (categoryText != null) categoryText.text = UnitInfoText.Category(def);
 
             int hp = live ? unit.currentHp : def.maxHp;
             int maxHpValue = live ? unit.GetMaxHp() : def.maxHp;
@@ -749,11 +747,11 @@ namespace Game.Map
             if (showMissUnit && missChanceText != null) missChanceText.text = $"{miss:0.#}%";
             LayoutConditionalRows(hasCapacity, hasRepair, hasHeal, showMend, showConstructAff, false, false, showMissUnit);
 
-            if (tagsText != null) tagsText.text = BuildTagsText(def);
+            if (tagsText != null) tagsText.text = UnitInfoText.Tags(def);
 
             FillExtras(def);
 
-            bool hasEffects = HasAppliedEffects(def);
+            bool hasEffects = UnitInfoText.HasAppliedEffects(def);
             if (activeEffectsRoot != null) activeEffectsRoot.SetActive(hasEffects);
             if (hasEffects && activeEffectsText != null) activeEffectsText.text = BuildActiveEffectsText(def);
 
@@ -769,7 +767,12 @@ namespace Game.Map
         }
 
         private Vector2 _missOrigin; private bool _missOriginSet;
-        private void RememberMissOrigin(RectTransform rt) { if (_missOriginSet || rt == null) return; _missOrigin = rt.anchoredPosition; _missOriginSet = true; }
+        private void RememberMissOrigin(RectTransform rt)
+        {
+            if (_missOriginSet || rt == null) return;
+            _missOrigin = rt.anchoredPosition;
+            _missOriginSet = true;
+        }
 
         private static void SetRow(GameObject row, bool visible)
         {
@@ -959,14 +962,6 @@ namespace Game.Map
             }
         }
 
-        private string BuildCategoryText(UnitDefinition def)
-        {
-            var parts = new List<string> { UnitIconUtility.GetCategoryLabel(def.targetClass) };
-            TargetClass? secondary = def.GetSecondaryTargetClass();
-            if (secondary.HasValue) parts.Add(UnitIconUtility.GetCategoryLabel(secondary.Value));
-            foreach (UnitRoleTag tag in def.GetRoleTags()) parts.Add(UnitIconUtility.GetRoleTagLabel(tag));
-            return string.Join(", ", parts);
-        }
 
         private string BuildAoeDetailsText(UnitDefinition def, float power)
         {
@@ -989,7 +984,7 @@ namespace Game.Map
         // lalu persentase kecepatan di terrain itu dalam kurung. Water tidak ditampilkan.
         private string BuildSpeedDetailsText(UnitDefinition def, float speed)
         {
-            if (database == null) return "(GameDatabase belum di-assign)";
+            if (database == null) return "(GameDatabase is not assigned)";
 
             // Base "plains": base terrain walkable pertama selain water (grass/sand/snow semuanya moveCost 1).
             string plainsId = null;
@@ -1017,25 +1012,14 @@ namespace Game.Map
                     if (obj == null || string.IsNullOrEmpty(obj.id)) continue;
                     string cat = obj.MainCategory;
                     if (!shownCategories.Add(cat)) continue; // 1 baris per kategori utama (object lain di kategori yang sama dilewati)
-                    if (string.Equals(TerrainDisplayName(cat), "Plains", System.StringComparison.OrdinalIgnoreCase)) continue; // object yang efektif = plains: jangan dobel
+                    if (string.Equals(UnitInfoText.TerrainName(cat), "Plains", System.StringComparison.OrdinalIgnoreCase)) continue; // object yang efektif = plains: jangan dobel
                     TerrainMovementResult r = database.ResolveMovement(plainsId, obj.id, def.category);
-                    AppendSpeedLine(sb, TerrainDisplayName(cat), r.canEnter, r.moveCost, plainsCost, speed, def.HasFixedStepCost);
+                    AppendSpeedLine(sb, UnitInfoText.TerrainName(cat), r.canEnter, r.moveCost, plainsCost, speed, def.HasFixedStepCost);
                 }
             }
             return sb.ToString().TrimEnd();
         }
 
-        private static string TerrainDisplayName(string id)
-        {
-            switch (id)
-            {
-                case "forest": return "Forest";
-                case "mountain": return "Mountains";
-                case "road": return "Roads";
-                case "trench": return "Trench";
-                default: return char.ToUpper(id[0]) + id.Substring(1);
-            }
-        }
 
         private void AppendSpeedLine(StringBuilder sb, string name, bool canEnter, float cost, float plainsCost, float speed, bool fixedStep)
         {
@@ -1072,36 +1056,7 @@ namespace Game.Map
             return sb.ToString();
         }
 
-        private string BuildTagsText(UnitDefinition def)
-        {
-            var lines = new List<string>();
-            if (def.uniqueUnit) lines.Add("Unique unit (1 per player)");
-            if (def.supplyTurns > 0) lines.Add("Boosts production (" + def.supplyTurns + (def.supplyTurns == 1 ? " turn)" : " turns)"));
-            if (def.canCaptureBuildings) lines.Add("Can capture buildings");
-            if (def.transportable) lines.Add("Transportable");
-            if (def.movementUsesAction) lines.Add("Movement uses action");
-            if (def.firstStrike) lines.Add("First strike");
-            if (def.noCounterAttack) lines.Add("No counter attack");
-            if (def.cannotBeCountered) lines.Add("Cannot be countered");
-            if (def.isStealthUnit) lines.Add("Stealth unit");
-            if (def.canInspectContents) lines.Add("Lurks carriers");
-            if (def.detectsStealthUnits) lines.Add("Detects stealth units");
-            if (def.garrisonCapacity > 0)
-            {
-                lines.Add(def.allowAttackFromInside ? "Attack from inside" : "No attack from inside");
-            }
 
-            return string.Join(", ", lines); // 1 baris penuh dipisah koma
-        }
-
-        // Efek yang DITERAPKAN unit ini: dari senjata (appliedEffects) dan aura (activeEffects).
-        // Format tiap efek: "Nama - Weapon - N giliran" / "Nama - Aura - N tile", lalu efeknya ke target, lalu kategori target.
-        private bool HasAppliedEffects(UnitDefinition def)
-        {
-            bool weapon = def.power.weapon != null && def.power.weapon.appliedEffects != null && def.power.weapon.appliedEffects.Count > 0;
-            bool aura = def.activeEffects != null && def.activeEffects.Count > 0;
-            return weapon || aura;
-        }
 
         private string BuildActiveEffectsText(UnitDefinition def)
         {
@@ -1170,20 +1125,6 @@ namespace Game.Map
             if (bonusPercentText != null) bonusPercentText.text = pct.ToString();
             if (bonusAmountText != null) bonusAmountText.text = amt.ToString();
             if (bonusCategoryText != null) bonusCategoryText.text = cat.ToString();
-        }
-
-        /// <summary>Ubah nama enum PascalCase (misal "TankMedium") jadi lebih enak dibaca ("Tank Medium").</summary>
-        private static string FormatEnumLabel(string raw)
-        {
-            if (string.IsNullOrEmpty(raw)) return raw;
-
-            var sb = new StringBuilder();
-            for (int i = 0; i < raw.Length; i++)
-            {
-                if (i > 0 && char.IsUpper(raw[i])) sb.Append(' ');
-                sb.Append(raw[i]);
-            }
-            return sb.ToString();
         }
     }
 }

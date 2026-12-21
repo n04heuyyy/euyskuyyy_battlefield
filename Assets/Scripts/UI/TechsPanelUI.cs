@@ -21,28 +21,28 @@ namespace Game.Map
     public class TechsPanelUI : MonoBehaviour
     {
         [Header("Tombol Techs")]
-        public Button techsButton;
-        public TurnManager turnManager;
+        [SerializeField] private Button techsButton;
+        [SerializeField] private TurnManager turnManager;
 
         [Header("Panel")]
         public GameObject panelRoot;
-        public TMP_Text titleText;
+        [SerializeField] private TMP_Text titleText;
         public string title = "Researched Technologies";
-        public Button closeButton;
+        [SerializeField] private Button closeButton;
 
         public RectTransform viewportArea;
-        public RectTransform entryContainer;
+        [SerializeField] private RectTransform entryContainer;
         public Button entryPrefab;
-        public Scrollbar scrollbar;
-        public float wheelStep = 60f;
+        [SerializeField] private Scrollbar scrollbar;
+        [SerializeField] private float wheelStep = 60f;
 
         [Tooltip("Tinggi tiap entri (0 = ikut tinggi prefab).")]
         public float entryHeight = 0f;
         public float spacing = 4f;
         public float padding = 4f;
-        public float iconSize = 40f;
-        public TMP_Text emptyText;
-        public string emptyMessage = "Belum ada teknologi yang selesai diriset";
+        [SerializeField] private float iconSize = 40f;
+        [SerializeField] private TMP_Text emptyText;
+        [SerializeField] private string emptyMessage = "No technologies have been researched yet";
 
         private readonly List<Button> _entries = new List<Button>();
         private readonly ModalBlocker _blocker = new ModalBlocker();

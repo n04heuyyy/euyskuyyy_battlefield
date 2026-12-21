@@ -37,6 +37,20 @@ namespace MapTools
         // Pesan tutorial (dialog besar). trigger: "start" = muncul sekali di awal; "selectUnit" / "selectBuilding" = muncul pertama kali unit / bangunan bertipe `target` dipilih.
         //   "tutorialMessages": [ {"trigger":"start","title":"Selamat datang","text":"..."}, {"trigger":"selectUnit","target":"infantry","text":"..."} ]
         public List<TutorialMessage> tutorialMessages;
+
+        // Aturan khusus skenario (opsional). Hanya berlaku di mode skenario / tutorial (bukan skirmish). Tambahkan MANUAL di JSON, mis.:
+        //   "scenarioRules": { "disableProduction": true, "disableConstruction": true }
+        public ScenarioRulesData scenarioRules;
+    }
+
+    /// <summary>
+    /// Aturan khusus skenario. disableProduction: bangunan tidak bisa memproduksi unit maupun meriset teknologi.
+    /// disableConstruction: unit tidak bisa membangun apa pun (termasuk ability PlaceBuilding seperti ranjau).
+    /// </summary>
+    public class ScenarioRulesData
+    {
+        public bool disableProduction;
+        public bool disableConstruction;
     }
 
     public class PresetTechs
@@ -69,6 +83,11 @@ namespace MapTools
         public int owner;
         public int x;
         public int y;
+        // Syarat kalah (skenario): kalau unit ini hancur, pemiliknya langsung kalah. Tambahkan MANUAL di JSON: "loseIfDestroyed": true
+        public bool loseIfDestroyed;
+        // Ubah nama/stat dasar unit ini saja (skenario). Semua field opsional; yang tidak diisi memakai nilai bawaan tipenya.
+        // Contoh: "overrides": { "name": "Elite Guard", "maxHp": 30, "speed": 6, "power": { "damagePerHit": 5 }, "armor": { "vsNormal": 2 } }
+        public StatOverrides overrides;
     }
 
     public class BuildingPlacement
@@ -79,5 +98,48 @@ namespace MapTools
         public int x;
         public int y;
         public List<string> garrison;
+        // Syarat kalah (skenario): kalau bangunan ini hancur, pemiliknya (saat itu) langsung kalah. Tambahkan MANUAL di JSON: "loseIfDestroyed": true
+        public bool loseIfDestroyed;
+        // Ubah nama/stat dasar bangunan ini saja (skenario); lihat StatOverrides untuk daftar field yang dikenali.
+        public StatOverrides overrides;
+    }
+
+    /// <summary>Penimpa nama/stat dasar per penempatan di JSON. Semua field nullable: kosong = pakai nilai bawaan definisi.
+    /// Field yang tidak dimiliki tipenya (mis. speed pada bangunan) diabaikan.</summary>
+    public class StatOverrides
+    {
+        public string name;
+        public int? maxHp;
+        public int? visionRange;
+        public int? cost;
+        public float? speed;                       // unit
+        public float? mendAffinityPercent;
+        public float? constructAffinityPercent;
+        public int? repairPower;                   // unit
+        public int? healPower;                     // unit
+        public int? garrisonCapacity;
+        public int? healRate;                      // bangunan
+        public int? mendRate;                      // bangunan
+        public int? mineDamage;                    // bangunan (ranjau)
+        public PowerOverrides power;
+        public ArmorOverrides armor;
+    }
+
+    public class PowerOverrides
+    {
+        public float? damagePerHit;
+        public int? attackCount;
+        public int? minAttackRange;
+        public int? maxAttackRange;
+        public float? missChancePercent;
+        public bool? hasAreaOfEffect;
+        public int? areaOfEffectRadius;
+        public float? areaOfEffectDamagePercent;
+    }
+
+    public class ArmorOverrides
+    {
+        public int? vsNormal;
+        public int? vsExplosive;
     }
 }

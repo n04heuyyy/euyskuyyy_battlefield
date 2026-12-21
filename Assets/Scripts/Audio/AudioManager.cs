@@ -175,9 +175,19 @@ namespace Game.Map
             public float volume;
             public float pitchMin, pitchMax;   // pitch dipilih acak di antara keduanya (1 = asli)
             public float volumeJitter;         // 0.1 = volume berubah acak +-10%
-            public static SfxOptions Varied(float volume = 1f) { ResolveDefaults(out float a, out float b, out float j); return new SfxOptions { volume = volume, pitchMin = a, pitchMax = b, volumeJitter = j }; }
-            public static SfxOptions Plain(float volume = 1f) { return new SfxOptions { volume = volume, pitchMin = 1f, pitchMax = 1f, volumeJitter = 0f }; }
-            public static SfxOptions Range(float volume, float pitchMin, float pitchMax, float volumeJitter = 0f) { return new SfxOptions { volume = volume, pitchMin = pitchMin, pitchMax = pitchMax, volumeJitter = volumeJitter }; }
+            public static SfxOptions Varied(float volume = 1f)
+            {
+                ResolveDefaults(out float a, out float b, out float j);
+                return new SfxOptions { volume = volume, pitchMin = a, pitchMax = b, volumeJitter = j };
+            }
+            public static SfxOptions Plain(float volume = 1f)
+            {
+                return new SfxOptions { volume = volume, pitchMin = 1f, pitchMax = 1f, volumeJitter = 0f };
+            }
+            public static SfxOptions Range(float volume, float pitchMin, float pitchMax, float volumeJitter = 0f)
+            {
+                return new SfxOptions { volume = volume, pitchMin = pitchMin, pitchMax = pitchMax, volumeJitter = volumeJitter };
+            }
         }
 
         private static void ResolveDefaults(out float pitchMin, out float pitchMax, out float jitter)
@@ -202,10 +212,16 @@ namespace Game.Map
         }
 
         /// <summary>SFX dengan variasi bawaan (pitch acak 0.95 - 1.05).</summary>
-        public static void PlaySfx(AudioClip clip, float volume = 1f) { PlaySfx(clip, SfxOptions.Varied(volume)); }
+        public static void PlaySfx(AudioClip clip, float volume = 1f)
+        {
+            PlaySfx(clip, SfxOptions.Varied(volume));
+        }
 
         /// <summary>Pilih satu klip acak dari daftar (tidak mengulang klip yang sama dua kali berturut-turut) lalu mainkan dengan variasi bawaan.</summary>
-        public static void PlaySfx(IList<AudioClip> clips, float volume = 1f) { PlaySfx(PickNoRepeat(clips), SfxOptions.Varied(volume)); }
+        public static void PlaySfx(IList<AudioClip> clips, float volume = 1f)
+        {
+            PlaySfx(PickNoRepeat(clips), SfxOptions.Varied(volume));
+        }
 
         private static readonly Dictionary<int, AudioClip> s_lastPicked = new Dictionary<int, AudioClip>();
         /// <summary>Klip acak dari daftar, menghindari klip yang sama dengan pilihan terakhir dari daftar ini (kalau daftar punya &gt; 1 klip).</summary>

@@ -14,8 +14,8 @@ namespace Game.Map
     public class HoverTooltipTarget : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
         public string text;
-        public Action<string> onEnter;
-        public Action onExit;
+        [SerializeField] private Action<string> onEnter;
+        [SerializeField] private Action onExit;
 
         public void OnPointerEnter(PointerEventData eventData) { onEnter?.Invoke(text); }
         public void OnPointerExit(PointerEventData eventData) { onExit?.Invoke(); }

@@ -25,12 +25,12 @@ namespace Game.Map
     {
         public GameDatabase database;
         public GameObject panelRoot;
-        public Button closeButton;
+        [SerializeField] private Button closeButton;
 
         public Transform entryContainer;
         [Tooltip("Button: 1 Image icon (bukan Image tombolnya sendiri) + 1 TMP_Text nama.")]
-        public Button entryPrefab;
-        public float iconSize = 40f;
+        [SerializeField] private Button entryPrefab;
+        [SerializeField] private float iconSize = 40f;
 
         [Tooltip("Opsional: KLIK KANAN pada unit di daftar membuka panel info lengkap dengan stat ASLI definisinya.")]
         public UnitFullInfoPanelUI fullInfoPanel;
@@ -38,40 +38,39 @@ namespace Game.Map
         [Tooltip("Opsional: detail unit yang sedang di-hover/dipilih.")]
         public TMP_Text detailText;
 
-        public string researchTurnsFormat = "{0} giliran";
-        public string unitTurnsFormat = "{0}";
+        public string researchTurnsFormat = "{0} turns";
+        [SerializeField] private string unitTurnsFormat = "{0}";
         [Tooltip("Teks di bawah nama unit: peningkatan yang tersedia. {0} = nama teknologi upgrade.")]
-        public string upgradeFormat = "Upgrade: {0}";
+        [SerializeField] private string upgradeFormat = "Upgrade: {0}";
         [Tooltip("Teks di bawah nama unit/teknologi yang belum bisa dipakai. {0} = teknologi yang kurang.")]
-        public string requireFormat = "Butuh: {0}";
+        [SerializeField] private string requireFormat = "Requires: {0}";
         [Tooltip("Warna teks syarat / alasan yang belum terpenuhi (di bawah nama).")]
-        public Color requirementColor = new Color(0.85f, 0.15f, 0.15f);
-        public string researchingText = "Already in progress";
+        [SerializeField] private Color requirementColor = new Color(0.85f, 0.15f, 0.15f);
 
         [Header("Tampilan icon saja")]
         [Tooltip("Tombol untuk berganti antara daftar lengkap dan daftar icon saja.")]
         public Button iconOnlyToggleButton;
         [Tooltip("Area daftar yang terlihat (RectTransform, mis. sampai batas abu-abu). Entry container dijadikan anak area ini dan digeser lewat kode; area ini otomatis diberi RectMask2D.")]
-        public RectTransform viewportArea;
+        [SerializeField] private RectTransform viewportArea;
         [Tooltip("Scrollbar vertikal bawaan (tanpa ScrollRect). Roda mouse juga menggulir daftar saat kursor di atas area.")]
-        public Scrollbar scrollbar;
-        public float wheelStep = 60f;
+        [SerializeField] private Scrollbar scrollbar;
+        [SerializeField] private float wheelStep = 60f;
         [Tooltip("Opsional: satu tombol untuk berganti Unit <-> Teknologi (di bagian paling bawah panel). Labelnya menampilkan tujuan pergantian.")]
-        public Button switchListButton;
-        public TMP_Text switchListLabel;
-        public string showTechsLabel = "Techs";
-        public string showUnitsLabel = "Units";
+        [SerializeField] private Button switchListButton;
+        [SerializeField] private TMP_Text switchListLabel;
+        [SerializeField] private string showTechsLabel = "Techs";
+        [SerializeField] private string showUnitsLabel = "Units";
         [Tooltip("Ukuran tiap entri di mode icon saja (GridLayoutGroup.cellSize / LayoutElement diubah otomatis).")]
-        public Vector2 iconOnlyEntrySize = new Vector2(64, 64);
+        [SerializeField] private Vector2 iconOnlyEntrySize = new Vector2(64, 64);
         [Tooltip("Opsional: prefab tombol KHUSUS mode icon saja (1 Button + 1 Image icon anak; gambar tombolnya bisa beda dari daftar biasa). Kosong = memakai entryPrefab yang disederhanakan.")]
-        public Button iconOnlyEntryPrefab;
+        [SerializeField] private Button iconOnlyEntryPrefab;
         [Header("Tooltip hover (mode icon saja)")]
         [Tooltip("Opsional: objek tooltip buatanmu (di Canvas). Kosong = dibuat otomatis.")]
-        public GameObject tooltipRoot;
-        public TMP_Text tooltipText;
-        public Vector2 tooltipOffset = new Vector2(16f, -16f);
-        public string tooltipTurnsFormat = "{0} giliran";
-        public float iconOnlyIconSize = 48f;
+        [SerializeField] private GameObject tooltipRoot;
+        [SerializeField] private TMP_Text tooltipText;
+        [SerializeField] private Vector2 tooltipOffset = new Vector2(16f, -16f);
+        [SerializeField] private string tooltipTurnsFormat = "{0} turns";
+        [SerializeField] private float iconOnlyIconSize = 48f;
 
         private struct Entry
         {
@@ -93,21 +92,21 @@ namespace Game.Map
 
         [Header("Filter kamus (2 tombol, 1 panel dropdown bersama yang membuka ke atas)")]
         public FilterButton factionButton;
-        public FilterButton categoryButton;
+        [SerializeField] private FilterButton categoryButton;
         [Tooltip("Panel dropdown SATU untuk kedua tombol (diletakkan di atas tombol; posisinya disejajarkan otomatis dengan tombol yang ditekan).")]
-        public GameObject dropdownRoot;
+        [SerializeField] private GameObject dropdownRoot;
         [Tooltip("Tempat opsi dibuat (kosong = dropdownRoot). Beri Vertical Layout Group; kalau belum ada, dibuat otomatis.")]
-        public Transform dropdownContainer;
+        [SerializeField] private Transform dropdownContainer;
         [Tooltip("Button opsi: 1 TMP_Text anak (nama) + 1 Image icon anak.")]
-        public Button dropdownOptionPrefab;
-        public bool alignDropdownToButton = true;
+        [SerializeField] private Button dropdownOptionPrefab;
+        [SerializeField] private bool alignDropdownToButton = true;
         [Tooltip("Jarak (satuan dunia/piksel Canvas Overlay) antara dasar dropdown dan sisi atas tombol filter.")]
-        public float dropdownGap = 4f;
+        [SerializeField] private float dropdownGap = 4f;
         [Tooltip("Icon tiap kategori, urutan: Infantry, Tanks, AA & Artillery, Buildings, Others.")]
-        public Sprite[] categoryIcons = new Sprite[5];
-        public string allLabel = "All";
-        public string allFactionsLabel = "All";
-        public string allCategoriesLabel = "All";
+        [SerializeField] private Sprite[] categoryIcons = new Sprite[5];
+        [SerializeField] private string allLabel = "All";
+        [SerializeField] private string allFactionsLabel = "All";
+        [SerializeField] private string allCategoriesLabel = "All";
         private FactionDefinition _factionFilter;
         private bool _dictionary;
 
@@ -130,9 +129,9 @@ namespace Game.Map
         [Tooltip("Gelapkan & blokir UI lain saat panel terbuka. Matikan di menu utama supaya tombol sidebar tetap bisa ditekan.")]
         public bool blockOtherInput = true;
         [Tooltip("Teks pengganti sub-judul unit unik (Unique unit) yang sudah ada.")]
-        public string alreadyProducedText = "Already produced";
+        [SerializeField] private string alreadyProducedText = "Already produced";
         [Tooltip("Unit unik sedang diproduksi di bangunan lain.")]
-        public string alreadyInProgressText = "Already in progress";
+        [SerializeField] private string alreadyInProgressText = "Already in progress";
         private readonly ModalBlocker _blocker = new ModalBlocker();
         private bool _layoutCaptured;
         private Button _poolPrefab;
@@ -765,7 +764,7 @@ namespace Game.Map
                 if (missing.Count > 0) return string.Format(requireFormat, string.Join(", ", missing));
             }
             string n = _techNote != null ? _techNote(t) : "";
-            return string.IsNullOrEmpty(n) ? "Tidak bisa diriset sekarang" : n;
+            return string.IsNullOrEmpty(n) ? "Cannot be researched now" : n;
         }
 
         /// <summary>Nama peningkatan (teknologi upgrade) yang BELUM diriset untuk unit ini; kosong kalau tidak ada.</summary>
@@ -824,7 +823,7 @@ namespace Game.Map
             }
             if (e.building != null)
             {
-                if (detailText != null) detailText.text = BuildBuildingDetails(e.building);
+                if (detailText != null) detailText.text = EntryDetailsText.Building(e.building);
             }
             else if (e.unit != null)
             {
@@ -832,7 +831,7 @@ namespace Game.Map
                 {
                     _onPick(e.unit); // panel TIDAK ditutup di sini: pemanggil menutupnya (setelah konfirmasi, kalau ada)
                 }
-                else if (detailText != null) detailText.text = BuildDetails(e.unit);
+                else if (detailText != null) detailText.text = EntryDetailsText.Unit(e.unit);
             }
             else
             {
@@ -840,7 +839,7 @@ namespace Game.Map
                 {
                     _onPickTech(e.tech);
                 }
-                else if (detailText != null) detailText.text = BuildTechDetails(e.tech);
+                else if (detailText != null) detailText.text = EntryDetailsText.Tech(e.tech);
             }
         }
 
@@ -982,7 +981,7 @@ namespace Game.Map
                         if (_entries[i].interactable && !UIPointerUtility.IsTopMostModal(panelRoot.transform)) { OnEntryClicked(i); return; }
                     }
                     Entry e = _entryDefs[i];
-                    if (detailText != null) detailText.text = e.building != null ? BuildBuildingDetails(e.building) : (e.unit != null ? BuildDetails(e.unit) : BuildTechDetails(e.tech));
+                    if (detailText != null) detailText.text = e.building != null ? EntryDetailsText.Building(e.building) : (e.unit != null ? EntryDetailsText.Unit(e.unit) : EntryDetailsText.Tech(e.tech));
                     if (rightClick && fullInfoPanel != null)
                     {
                         if (e.unit != null) fullInfoPanel.ShowDefinition(e.unit, _owner);
@@ -991,57 +990,6 @@ namespace Game.Map
                     return;
                 }
             }
-        }
-
-        public static string BuildBuildingDetails(BuildingDefinition d)
-        {
-            var sb = new StringBuilder();
-            sb.AppendLine(d.GetDisplayName());
-            sb.AppendLine(UnitIconUtility.GetCategoryLabel(d.targetClass));
-            sb.AppendLine($"Biaya: {d.cost}");
-            sb.AppendLine($"HP: {d.maxHp}");
-            if (d.CanAttack) sb.AppendLine($"Kekuatan: {d.power.damagePerHit:0.##}   Jarak: {d.power.maxAttackRange}");
-            sb.AppendLine($"Zirah: {d.armor.vsNormal}/{d.armor.vsExplosive}");
-            if (d.garrisonCapacity > 0) sb.AppendLine($"Kapasitas: {d.garrisonCapacity}");
-            return sb.ToString();
-        }
-
-        public static string BuildTechDetails(TechnologyDefinition t)
-        {
-            var sb = new StringBuilder();
-            sb.AppendLine(t.GetDisplayName());
-            if (!string.IsNullOrEmpty(t.description)) sb.AppendLine(t.description);
-            sb.AppendLine($"Riset: {Mathf.Max(1, t.researchTurns)} giliran");
-            if (t.prerequisiteTechnologies != null && t.prerequisiteTechnologies.Count > 0)
-            {
-                var names = new List<string>();
-                foreach (TechnologyDefinition p in t.prerequisiteTechnologies) if (p != null) names.Add(p.GetDisplayName());
-                sb.AppendLine("Syarat: " + string.Join(", ", names));
-            }
-            if (t.unitUpgrades != null)
-                foreach (UnitUpgradeRule r in t.unitUpgrades)
-                    if (r != null && r.from != null && r.to != null) sb.AppendLine($"{r.from.GetDisplayName()} -> {r.to.GetDisplayName()}");
-            return sb.ToString().TrimEnd();
-        }
-
-        public static string BuildDetails(UnitDefinition d)
-        {
-            var sb = new StringBuilder();
-            sb.AppendLine(d.GetDisplayName());
-            sb.AppendLine(UnitIconUtility.GetCategoryLabel(d.targetClass));
-            sb.AppendLine($"Biaya: {d.cost}   Produksi: {Mathf.Max(1, d.productionTurns)} giliran");
-            sb.AppendLine($"HP: {d.maxHp}");
-            sb.AppendLine($"Kekuatan: {d.power.damagePerHit} x{Mathf.Max(1, d.power.attackCount)}   Jarak: {d.power.maxAttackRange}");
-            sb.AppendLine($"Zirah: {d.armor.vsNormal}/{d.armor.vsExplosive}");
-            sb.AppendLine($"Kecepatan: {d.speed}   Pandangan: {d.visionRange}");
-            var tags = d.GetRoleTags();
-            if (tags.Count > 0)
-            {
-                var names = new List<string>();
-                foreach (UnitRoleTag t in tags) names.Add(UnitIconUtility.GetRoleTagLabel(t));
-                sb.AppendLine(string.Join(", ", names));
-            }
-            return sb.ToString();
         }
     }
 }

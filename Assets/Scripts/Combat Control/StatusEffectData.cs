@@ -74,7 +74,7 @@ namespace Game.Map
             {
                 id = DisabledId,
                 displayName = "Disabled",
-                description = "Unit tidak bisa bergerak atau beraksi.",
+                description = "Unit cannot move or act.",
                 durationTurns = Mathf.Max(1, turns),
             };
         }

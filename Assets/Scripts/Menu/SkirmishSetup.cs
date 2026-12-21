@@ -34,8 +34,8 @@ namespace Game.Map
         }
 
         public GameRules gameRules;
-        public TurnManager turnManager;
-        public FogOfWar fogOfWar;
+        [SerializeField] private TurnManager turnManager;
+        [SerializeField] private FogOfWar fogOfWar;
         public GameDatabase database;
 
         private void Awake()

@@ -31,9 +31,9 @@ namespace Game.Map
         {
             switch (rule)
             {
-                case CargoRule.InfantryOnly: return "Hanya Infantry";
-                case CargoRule.InfantryAndTransportable: return "Infantry & unit transportable";
-                default: return "Semua unit darat";
+                case CargoRule.InfantryOnly: return "Infantry only";
+                case CargoRule.InfantryAndTransportable: return "Infantry & transportable units";
+                default: return "All ground units";
             }
         }
     }

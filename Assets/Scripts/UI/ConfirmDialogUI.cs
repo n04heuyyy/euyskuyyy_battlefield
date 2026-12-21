@@ -4,7 +4,7 @@
 // Dialog konfirmasi generik (Ya/Batal) yang dipakai bersama: End Turn, Kembali ke Menu, dst.
 // Setup: panel di Canvas (idealnya dengan Image latar PENUH LAYAR berwarna transparan gelap di
 // belakangnya, supaya klik tidak tembus ke map) berisi TMP_Text pesan + 2 Button. Drag ke field.
-// Panggil: dialog.Show("Akhiri putaran?", () => ...);
+// Panggil: dialog.Show("End your turn?", () => ...);
 
 using System;
 using TMPro;
@@ -17,8 +17,8 @@ namespace Game.Map
     {
         public GameObject panelRoot;
         public TMP_Text messageText;
-        public Button confirmButton;
-        public Button cancelButton;
+        [SerializeField] private Button confirmButton;
+        [SerializeField] private Button cancelButton;
 
         private Action _onConfirm;
         private readonly ModalBlocker _blocker = new ModalBlocker { alwaysOverride = true, sortingBoost = 600 }; // di atas semua panel lain
