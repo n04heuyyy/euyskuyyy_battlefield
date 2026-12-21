@@ -225,11 +225,11 @@ namespace Game.Map
 
             // Produksi / riset (slot yang sama)
             _lastUnderConstruction = _building != null && _building.IsUnderConstruction;
-            bool researchable = _building != null && !_building.IsUnderConstruction && database != null && FilterTechs(database.GetResearchableTechnologies(_building.typeId), _building.owner).Count > 0;
+            bool researchable = _building != null && !_building.IsUnderConstruction && !ScenarioRules.ProductionDisabled && database != null && FilterTechs(database.GetResearchableTechnologies(_building.typeId), _building.owner).Count > 0;
             _spyMode = !own1 && _building != null && !_building.IsUnderConstruction && SpyCanInspect();
             _lastSpy = !own1 && SpyCanInspect();
-            bool unitsWhileBuilding = own1 && _building != null && _building.IsUnderConstruction && _building.Definition != null && _building.Definition.canProduceUnits; // pilih unit dulu selagi dibangun
-            _showProd = unitsWhileBuilding || ((own1 || _spyMode) && _building != null && !_building.IsUnderConstruction && _building.Definition != null && (_building.Definition.canProduceUnits || researchable));
+            bool unitsWhileBuilding = own1 && _building != null && _building.IsUnderConstruction && _building.Definition != null && _building.Definition.canProduceUnits && !ScenarioRules.ProductionDisabled; // pilih unit dulu selagi dibangun
+            _showProd = unitsWhileBuilding || ((own1 || _spyMode) && _building != null && !_building.IsUnderConstruction && _building.Definition != null && ((_building.Definition.canProduceUnits && !ScenarioRules.ProductionDisabled) || researchable));
             if (productionSectionRoot != null) productionSectionRoot.SetActive(_showProd);
             if (_showProd)
             {

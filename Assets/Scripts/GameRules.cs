@@ -157,8 +157,11 @@ namespace Game.Map
 
         // ---------------- Mode Generals ----------------
 
+        /// <summary>Tipe sama berdasarkan id (unit skenario memakai salinan definisi bila stat-nya ditimpa, jadi referensi bisa berbeda).</summary>
+        private static bool SameType(UnitDefinition a, UnitDefinition b) => a == b || (a != null && b != null && a.id == b.id);
+
         /// <summary>Unit ini adalah general faksi pemain (hanya bermakna di mode Generals).</summary>
-        public static bool IsGeneralOf(FactionDefinition faction, UnitDefinition unit) => faction != null && unit != null && faction.generalUnit == unit;
+        public static bool IsGeneralOf(FactionDefinition faction, UnitDefinition unit) => faction != null && unit != null && SameType(faction.generalUnit, unit);
 
         /// <summary>Pemain punya general yang masih hidup (di map atau di dalam bangunan)?</summary>
         public bool HasLivingGeneral(int owner)
@@ -166,7 +169,7 @@ namespace Game.Map
             FactionDefinition f = GetFaction(owner);
             if (f == null || f.generalUnit == null || mapLoader == null) return false;
             foreach (UnitView u in mapLoader.GetAllUnits())
-                if (u != null && u.owner == owner && u.currentHp > 0 && u.Definition == f.generalUnit) return true;
+                if (u != null && u.owner == owner && u.currentHp > 0 && SameType(u.Definition, f.generalUnit)) return true;
             return false;
         }
 
@@ -175,7 +178,7 @@ namespace Game.Map
         {
             if (unit == null || !unit.uniqueUnit || mapLoader == null) return false;
             foreach (UnitView u in mapLoader.GetAllUnits())
-                if (u != null && u.owner == owner && u.currentHp > 0 && u.Definition == unit) return true;
+                if (u != null && u.owner == owner && u.currentHp > 0 && SameType(u.Definition, unit)) return true;
             return false;
         }
 
@@ -184,6 +187,12 @@ namespace Game.Map
         {
             reason = null;
             if (def == null) return false;
+
+            if (ScenarioRules.ConstructionDisabled)
+            {
+                reason = ScenarioRules.ConstructionDisabledReason;
+                return false;
+            }
 
             FactionDefinition faction = GetFaction(owner);
             if (faction != null && !faction.HasBuilding(def))

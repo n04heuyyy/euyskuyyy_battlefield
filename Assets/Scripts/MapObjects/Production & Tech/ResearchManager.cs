@@ -153,6 +153,7 @@ namespace Game.Map
         public bool CanStart(BuildingView building, TechnologyDefinition tech)
         {
             if (building == null || tech == null || building.currentHp <= 0 || building.IsUnderConstruction) return false;
+            if (ScenarioRules.ProductionDisabled) return false; // skenario: produksi & riset dimatikan
             if (!tech.CanResearchAt(building.typeId)) return false;
             if (Has(building.owner, tech) || IsBeingResearched(building.owner, tech)) return false;
             return HasAll(building.owner, tech.prerequisiteTechnologies);
@@ -162,6 +163,7 @@ namespace Game.Map
         public string GetSlotBlockReason(BuildingView building, TechnologyDefinition tech)
         {
             if (building == null || tech == null) return "";
+            if (ScenarioRules.ProductionDisabled) return ScenarioRules.ProductionDisabledReason;
             if (building.IsUnderConstruction) return "Building is still under construction";
             if (!tech.CanResearchAt(building.typeId)) return "Cannot be researched here";
             if (Has(building.owner, tech)) return "Sudah diriset";

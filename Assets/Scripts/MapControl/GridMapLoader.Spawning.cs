@@ -49,6 +49,7 @@ namespace Game.Map
                     placement.id = baseId + "_" + n;
                 }
                 def = StartingTechPlan.Upgrade(placement.owner, def); // upgrade teknologi awal skirmish diterapkan langsung saat lahir
+                def = ScenarioOverrides.Apply(def, placement.overrides); // nama/stat khusus unit ini dari JSON (opsional)
                 view.Initialize(placement, def);
                 view.cellWorldSize = grid != null ? grid.cellSize.x : data.cellSize;
                 ApplyVisualScale(instance, unitVisualScale, autoFitUnitsToCell);
@@ -89,6 +90,7 @@ namespace Game.Map
                     Destroy(instance);
                     continue;
                 }
+                def = ScenarioOverrides.Apply(def, placement.overrides); // nama/stat khusus bangunan ini dari JSON (opsional)
                 view.Initialize(placement, def);
                 ApplyBuildingVisual(instance, view, def);
                 _spawnedBuildings.Add(instance);

@@ -9,6 +9,7 @@
 
 using UnityEngine;
 using UnityEngine.InputSystem;
+using MapTools;
 
 namespace Game.Map
 {
@@ -135,11 +136,57 @@ namespace Game.Map
             return true;
         }
 
+        // Unit/bangunan kunci skenario (loseIfDestroyed di map JSON): pemilik terakhir yang diketahui per id, supaya bangunan yang
+        // sempat direbut dihitung milik pemilik saat hancur. Kunci: "u:" / "b:" + id penempatan.
+        private readonly System.Collections.Generic.Dictionary<string, int> _keyOwners = new System.Collections.Generic.Dictionary<string, int>();
+
+        /// <summary>Kalau unit/bangunan bertanda loseIfDestroyed sudah tidak ada (hancur), pemiliknya langsung tersingkir.</summary>
+        private void CheckKeyTargets(int playerTotal)
+        {
+            if (!ScenarioRules.Active) return;
+            var data = mapLoader.CurrentMapData;
+            bool hasUnitKeys = data.units != null && data.units.Exists(u => u != null && u.loseIfDestroyed);
+            bool hasBuildingKeys = data.buildings != null && data.buildings.Exists(b => b != null && b.loseIfDestroyed);
+            if (!hasUnitKeys && !hasBuildingKeys) return;
+
+            var units = new System.Collections.Generic.Dictionary<string, UnitView>();
+            foreach (UnitView u in mapLoader.GetAllUnits())
+                if (u != null && u.currentHp > 0 && !string.IsNullOrEmpty(u.unitId)) units[u.unitId] = u;
+            var buildings = new System.Collections.Generic.Dictionary<string, BuildingView>();
+            foreach (BuildingView b in mapLoader.GetAllBuildings())
+                if (b != null && b.currentHp > 0 && !string.IsNullOrEmpty(b.buildingId)) buildings[b.buildingId] = b;
+            if (units.Count == 0 && buildings.Count == 0) return; // map belum selesai dimuat: jangan anggap semuanya hancur
+
+            if (data.units != null)
+                foreach (UnitPlacement p in data.units)
+                {
+                    if (p == null || !p.loseIfDestroyed || string.IsNullOrEmpty(p.id)) continue;
+                    units.TryGetValue(p.id, out UnitView live);
+                    ApplyKeyTarget("u:" + p.id, live != null ? live.owner : -1, live != null, p.owner, playerTotal);
+                }
+            if (data.buildings != null)
+                foreach (BuildingPlacement p in data.buildings)
+                {
+                    if (p == null || !p.loseIfDestroyed || string.IsNullOrEmpty(p.id)) continue;
+                    buildings.TryGetValue(p.id, out BuildingView live);
+                    ApplyKeyTarget("b:" + p.id, live != null ? live.owner : -1, live != null, p.owner, playerTotal);
+                }
+        }
+
+        private void ApplyKeyTarget(string key, int liveOwner, bool alive, int placementOwner, int playerTotal)
+        {
+            if (alive) { _keyOwners[key] = liveOwner; return; }
+            int owner = _keyOwners.TryGetValue(key, out int last) ? last : placementOwner;
+            if (owner >= 0 && owner < playerTotal && _eliminated.Add(owner))
+                GameLog.Info($"[TurnManager] Unit/bangunan kunci {key} hancur: pemain {owner + 1} kalah.");
+        }
+
         private void CheckElimination()
         {
             if (GameMenuUI.GameOver || mapLoader == null || mapLoader.CurrentMapData == null) return;
             int n = Mathf.Max(1, playerCount);
             if (n < 2) return;
+            CheckKeyTargets(n);
             for (int o = 0; o < n; o++)
                 if (!_eliminated.Contains(o) && !HasAssets(o)) _eliminated.Add(o);
 

@@ -70,10 +70,10 @@ namespace Game.Map
         /// <summary>Sudah berjalan beberapa giliran (bukan baru mulai) - mengganti kotak 1 perlu konfirmasi.</summary>
         public bool InProgress => HasCurrent && TurnsTotal > 0 && TurnsRemaining < TurnsTotal;
 
-        public bool CanProduce => _building != null && _building.Definition != null && _building.Definition.canProduceUnits && !_building.IsUnderConstruction;
+        public bool CanProduce => _building != null && _building.Definition != null && _building.Definition.canProduceUnits && !_building.IsUnderConstruction && !ScenarioRules.ProductionDisabled;
         /// <summary>Pilihan unit boleh disimpan walau bangunan masih dibangun (produksi baru jalan setelah bangunan selesai).</summary>
-        public bool CanSelectUnit => _building != null && _building.Definition != null && _building.Definition.canProduceUnits && _building.currentHp > 0;
-        public bool CanQueue => _building != null && _building.currentHp > 0 && !_building.IsUnderConstruction;
+        public bool CanSelectUnit => _building != null && _building.Definition != null && _building.Definition.canProduceUnits && _building.currentHp > 0 && !ScenarioRules.ProductionDisabled;
+        public bool CanQueue => _building != null && _building.currentHp > 0 && !_building.IsUnderConstruction && !ScenarioRules.ProductionDisabled;
 
         /// <summary>Bisa produksi tapi kotak 1 kosong -> masuk peringatan "bangunan menganggur" saat End Turn.</summary>
         public bool IsIdle => CanProduce && !HasCurrent;

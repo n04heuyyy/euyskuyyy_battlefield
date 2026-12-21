@@ -77,11 +77,13 @@ namespace Game.Map
             BuildingView selected = interactionController.SelectedBuilding;
 
             // Produsen (bangunan/TC) milik pemain terpilih -> indikator SEMUA produsen yang sedang bekerja tampil.
-            bool showAll = selected != null && selected.owner == owner && selected.Definition != null && selected.Definition.canProduceUnits;
+            bool showAll = !ScenarioRules.ProductionDisabled && selected != null && selected.owner == owner && selected.Definition != null && selected.Definition.canProduceUnits;
 
             _seen.Clear();
+            bool nothingToProduce = ScenarioRules.ProductionDisabled; // skenario: tidak ada produksi/riset yang bisa dilakukan -> tidak ada indikator
             foreach (BuildingView b in mapLoader.GetAllBuildings())
             {
+                if (nothingToProduce) break;
                 if (b == null || b.owner != owner || b.currentHp <= 0 || b.IsUnderConstruction || b.Definition == null || !b.Definition.canProduceUnits) continue;
                 ProductionQueue q = ProductionQueue.GetOrCreate(b.gameObject);
                 if (q == null) continue;

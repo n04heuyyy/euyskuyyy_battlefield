@@ -105,7 +105,7 @@ namespace Game.Map
             if (_building == null || unitPicker == null || !IsOwn()) return;
             _queue = _queue != null ? _queue : ProductionQueue.GetOrCreate(_building.gameObject);
 
-            bool canProduce = _building.Definition != null && _building.Definition.canProduceUnits;
+            bool canProduce = _building.Definition != null && _building.Definition.canProduceUnits && !ScenarioRules.ProductionDisabled;
             List<UnitDefinition> options = new List<UnitDefinition>();
             if (canProduce)
                 options = gameRules != null
@@ -114,7 +114,7 @@ namespace Game.Map
 
             ProductionQueue q = _queue;
             BuildingView pb = _building;
-            List<TechnologyDefinition> techs = database != null ? FilterTechs(database.GetResearchableTechnologies(pb.typeId), pb.owner) : null;
+            List<TechnologyDefinition> techs = database != null && !ScenarioRules.ProductionDisabled ? FilterTechs(database.GetResearchableTechnologies(pb.typeId), pb.owner) : null;
             System.Func<UnitDefinition, bool> pickable = unit => ResearchManager.IsUnitUnlocked(unit, pb.owner) && (gameRules == null || !gameRules.IsUniqueLocked(pb.owner, unit) && !gameRules.IsUniqueInProduction(pb.owner, unit));
             UnitDefinition last = LastProductionPick.Get(pb.owner, options);
             if (last != null && !pickable(last)) last = null;
@@ -131,7 +131,7 @@ namespace Game.Map
         /// <summary>Tahan tombol produksi: pakai unit pilihan terakhir pemain kalau masih valid. False = tidak valid (daftar dibuka seperti biasa).</summary>
         private bool TryQuickPick(int slot)
         {
-            if (_building == null || !IsOwn() || _building.Definition == null || !_building.Definition.canProduceUnits) return false;
+            if (_building == null || !IsOwn() || _building.Definition == null || !_building.Definition.canProduceUnits || ScenarioRules.ProductionDisabled) return false;
             _queue = _queue != null ? _queue : ProductionQueue.GetOrCreate(_building.gameObject);
             BuildingView pb = _building;
             List<UnitDefinition> options = gameRules != null ? gameRules.GetProducibleUnits(pb.owner, pb.typeId) : (database != null ? database.GetProducibleUnits(null, pb.typeId) : null);
