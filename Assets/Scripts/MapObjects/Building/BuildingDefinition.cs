@@ -139,6 +139,17 @@ namespace Game.Map
         [Tooltip("Damage ranjau ke unit yang menginjaknya (dikurangi armor sesuai mineDamageType, minimal 1).")]
         public int mineDamage = 10;
         public DamageType mineDamageType = DamageType.Explosive;
+
+        [Header("Efek kena ranjau (diputar di sel ranjau saat meledak; ranjau yang masih dibangun tidak)")]
+        [Tooltip("Sprite efek ledakan (1 = diam lalu memudar, lebih dari 1 = animasi). Kosong = tidak ada sprite.")]
+        public Sprite[] mineHitFrames;
+        [Min(1f)] public float mineHitFps = 14f;
+        [Tooltip("Ukuran sisi terpanjang efek dalam satuan sel.")]
+        [Min(0f)] public float mineHitSize = 0.8f;
+        [Tooltip("SEMENTARA: pakai efek kena hasil render kode menggantikan Mine Hit Frames (selagi sprite belum siap).")]
+        public bool mineUseRenderedHit = false;
+        public Color mineRenderedHitColor = new Color(1f, 0.65f, 0.15f, 1f);
+        [Min(0.05f)] public float mineRenderedHitSeconds = 0.35f;
         [Tooltip("Tersembunyi dari musuh kecuali ada unit musuh dengan centang Detects Stealth Units dalam jarak pandangnya.")]
         public bool hiddenFromEnemies = true;
         [Tooltip("Saat bangunan menyerang, sprite ikut menghadap target (kiri/kanan). Default mati = hadap tidak pernah berubah.")]

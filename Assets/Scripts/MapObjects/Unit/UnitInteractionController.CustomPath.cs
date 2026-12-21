@@ -157,6 +157,13 @@ namespace Game.Map
 
             if (!unfinished)
             {
+                GameAudioSettings.PlayMine(); // hanya ranjau jadi yang berbunyi
+                if (mdef != null)
+                {
+                    Vector3 minePos = mapLoader.GetWorldPosition(mineCell.x, mineCell.y, mapLoader.CurrentMapData.mapHeight);
+                    if (mdef.mineUseRenderedHit) AttackAnimator.PlayRenderedHit(mapLoader, minePos, mdef.mineHitSize, mdef.mineRenderedHitColor, mdef.mineRenderedHitSeconds);
+                    else AttackAnimator.PlayHit(mapLoader, minePos, mdef.mineHitFrames, mdef.mineHitFps, mdef.mineHitSize); // kosong = tidak ada efek
+                }
                 DamagePopup.Spawn(unit.transform.position, damage, damage > 0 ? DamagePopup.NormalColor : DamagePopup.ZeroColor);
                 unit.TakeDamage(damage);
             }

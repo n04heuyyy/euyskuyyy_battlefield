@@ -163,10 +163,14 @@ namespace Game.Map
             if (shotWeapon != null)
             {
                 if (shotWeapon.impactSound != null) AudioManager.PlaySfx(shotWeapon.impactSound, shotWeapon.impactVolume);
-                if (shotWeapon.visual != null && shotWeapon.visual.HasHitSprite)
+                if (shotWeapon.visual != null && shotWeapon.visual.HasHitEffect)
                 {
                     Vector2Int impactCell = outcome.damageInstances.Count > 0 ? outcome.damageInstances[0].cell : targetCell;
-                    AttackAnimator.PlayHit(mapLoader, WorldOfCell(mapLoader, impactCell), shotWeapon.visual.hitFrames, shotWeapon.visual.hitFps, shotWeapon.visual.hitSize);
+                    Vector3 impactPos = WorldOfCell(mapLoader, impactCell);
+                    if (shotWeapon.visual.useRenderedHit) // versi render sementara (sprite kena belum siap)
+                        AttackAnimator.PlayRenderedHit(mapLoader, impactPos, shotWeapon.visual.hitSize, shotWeapon.visual.renderedHitColor, shotWeapon.visual.renderedHitSeconds);
+                    else
+                        AttackAnimator.PlayHit(mapLoader, impactPos, shotWeapon.visual.hitFrames, shotWeapon.visual.hitFps, shotWeapon.visual.hitSize);
                 }
             }
 
