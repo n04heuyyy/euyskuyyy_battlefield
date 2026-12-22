@@ -140,10 +140,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 3 turns
+  m_text: Stuff
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 7da3dfce1a65615459c906c96ae1c7f9, type: 2}
-  m_sharedMaterial: {fileID: 1977893232342117465, guid: 7da3dfce1a65615459c906c96ae1c7f9, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: fc2bc630ebb2dd14baa857b3b13f42d7, type: 2}
+  m_sharedMaterial: {fileID: -5368038019865390066, guid: fc2bc630ebb2dd14baa857b3b13f42d7, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -175,7 +175,7 @@ MonoBehaviour:
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_HorizontalAlignment: 2
-  m_VerticalAlignment: 256
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: -2
   m_characterHorizontalScale: 1

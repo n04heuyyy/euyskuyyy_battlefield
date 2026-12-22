@@ -96,6 +96,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: db6583e38b9f82645ac0f9a33c242339, type: 2}
   - {fileID: 11400000, guid: 9db1ce4a75662cc4c91978728afd4c56, type: 2}
   - {fileID: 11400000, guid: 260a38119e87c9146a13934c80b0c226, type: 2}
+  - {fileID: 11400000, guid: 607927b230d147248984e0518202d281, type: 2}
   - {fileID: 11400000, guid: 16a2a98cdd04dae42a5698f9bfd0fd61, type: 2}
   - {fileID: 11400000, guid: cf2027af4f536cf44bf86989d1687b40, type: 2}
   - {fileID: 11400000, guid: 0fad20e57ac870049984ab977e7bd122, type: 2}
@@ -171,6 +172,12 @@ MonoBehaviour:
   isMine: 0
   mineDamage: 10
   mineDamageType: 1
+  mineHitFrames: []
+  mineHitFps: 14
+  mineHitSize: 0.8
+  mineUseRenderedHit: 0
+  mineRenderedHitColor: {r: 1, g: 0.65, b: 0.15, a: 1}
+  mineRenderedHitSeconds: 0.35
   hiddenFromEnemies: 1
   faceTargetOnAttack: 0
   canCounterAttack: 0

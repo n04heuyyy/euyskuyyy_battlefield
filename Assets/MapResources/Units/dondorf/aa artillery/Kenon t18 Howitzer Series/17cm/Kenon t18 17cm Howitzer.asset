@@ -19,6 +19,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 7e0c508ec3be3054a834f0de0641905b, type: 3}
   - {fileID: 21300000, guid: 7d1638b2b14888b4ba1e33ff53b1878d, type: 3}
   - {fileID: 21300000, guid: 4d5fa6a606ce03a408b4b32e37168ea9, type: 3}
+  teamSpritesLoaded: []
   targetClass: 11
   cost: 4
   maxHp: 20
@@ -31,29 +32,32 @@ MonoBehaviour:
     weapon: {fileID: 11400000, guid: e35a70573dac0bb4c9d235ed030778f3, type: 2}
     minAttackRange: 1
     maxAttackRange: 5
-    missChancePercent: 20
+    missChancePercent: 50
     hasAreaOfEffect: 1
     areaOfEffectRadius: 1
-    areaOfEffectDamagePercent: 30
+    areaOfEffectDamagePercent: 75
   repairPower: 0
   healPower: 0
   constructAffinityPercent: 100
+  moveSound: {fileID: 0}
+  moveSoundAlt: {fileID: 0}
+  moveVolume: 0.8
+  selectSound: {fileID: 0}
   builderBuildingIds: []
   requiredTechnologies:
   - {fileID: 11400000, guid: cb0024c5e6bdcdb4d959f7f5fe23a3f1, type: 2}
   - {fileID: 11400000, guid: 4564b417ddb9d4842bece4d0a09fa8da, type: 2}
   upgradeTo: []
-  isEngineer: 0
-  detectsHidden: 0
-  detectRange: 2
   specialAbilities: []
   buildableBuildings: []
-  productionTurns: 2
   garrisonCapacity: 0
   allowAttackFromInside: 0
+  cargoRule: 1
   useSecondaryTargetClass: 0
   secondaryTargetClass: 11
   transportable: 1
+  uniqueUnit: 0
+  supplyTurns: 0
   canCaptureBuildings: 0
   movementUsesAction: 0
   firstStrike: 0
@@ -62,7 +66,6 @@ MonoBehaviour:
   isStealthUnit: 0
   detectsStealthUnits: 0
   canInspectContents: 0
-  canResetProduction: 0
   activeEffects: []
   roleTags: 01000000i
   armor:

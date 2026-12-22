@@ -38,3 +38,6 @@ MonoBehaviour:
   captureSound:
   - {fileID: 8300000, guid: 7e2ef2feb1522684e864f6ecd7cc06e9, type: 3}
   captureVolume: 1
+  mineSound:
+  - {fileID: 8300000, guid: 15759b8d71894b44c81bd6840422f16b, type: 3}
+  mineVolume: 1

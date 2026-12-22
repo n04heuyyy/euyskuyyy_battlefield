@@ -497,7 +497,7 @@
       "road",
       "block1",
       "tree1b",
-      "",
+      "tree1a",
       "",
       "mountain2",
       "mountain2",
@@ -832,7 +832,7 @@
       "mountain2",
       "mountain2",
       "",
-      "",
+      "tree1a",
       "tree1b",
       "block1",
       "road",
@@ -886,9 +886,43 @@
       ""
     ]
   ],
-  "units": [],
-  "buildings": [],
-  "spawnPoints": null,
+  "units": [
+    { "id": "w1", "type": "wreck", "owner": 4, "x": 9, "y": 1},
+    { "id": "w2", "type": "wreck", "owner": 4, "x": 10, "y": 1},
+    { "id": "w3", "type": "wreck", "owner": 4, "x": 18, "y": 8},
+    { "id": "w4", "type": "wreck", "owner": 4, "x": 18, "y": 9},
+    { "id": "w5", "type": "wreck", "owner": 4, "x": 9, "y": 18},
+    { "id": "w6", "type": "wreck", "owner": 4, "x": 10, "y": 18},
+    { "id": "w7", "type": "wreck", "owner": 4, "x": 1, "y": 10},
+    { "id": "w8", "type": "wreck", "owner": 4, "x": 1, "y": 11}
+  ],
+  "buildings": [
+    { "id": "tc1", "type": "tc", "owner": 4, "x": 1, "y": 1},
+    { "id": "tc2", "type": "tc", "owner": 4, "x": 7, "y": 1},
+    { "id": "tc3", "type": "tc", "owner": 4, "x": 4, "y": 4},
+    { "id": "tc4", "type": "tc", "owner": 4, "x": 1, "y": 7},
+
+    { "id": "tc5", "type": "tc", "owner": 4, "x": 16, "y": 1},
+    { "id": "tc6", "type": "tc", "owner": 4, "x": 18, "y": 1},
+    { "id": "tc7", "type": "tc", "owner": 4, "x": 16, "y": 3},
+    { "id": "tc8", "type": "tc", "owner": 4, "x": 18, "y": 3},
+
+    { "id": "tc9", "type": "tc", "owner": 4, "x": 11, "y": 9},
+    { "id": "tc10", "type": "tc", "owner": 4, "x": 8, "y": 10},
+
+    { "id": "tc11", "type": "tc", "owner": 4, "x": 1, "y": 16},
+    { "id": "tc12", "type": "tc", "owner": 4, "x": 3, "y": 16},
+    { "id": "tc13", "type": "tc", "owner": 4, "x": 1, "y": 18},
+    { "id": "tc14", "type": "tc", "owner": 4, "x": 3, "y": 18},
+    { "id": "tc15", "type": "tc", "owner": 4, "x": 18, "y": 12},
+    { "id": "tc16", "type": "tc", "owner": 4, "x": 15, "y": 15},
+    { "id": "tc17", "type": "tc", "owner": 4, "x": 12, "y": 18},
+    { "id": "tc18", "type": "tc", "owner": 4, "x": 18, "y": 18}
+  ],
+  "spawnPoints": [
+    {"x":1,"y":18,"player":0},
+    {"x":18,"y":1,"player":1}
+  ],
   "startingTechs": null,
   "tutorialMessages": null
 }

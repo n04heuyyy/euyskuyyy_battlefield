@@ -28,7 +28,7 @@ MonoBehaviour:
   hitSize: 0.8
   requiredTechnology: {fileID: 0}
   minRange: 1
-  maxRange: 1
+  maxRange: 2
   allowSelf: 1
   durationTurns: 0
   cooldownTurns: 0
@@ -69,6 +69,8 @@ MonoBehaviour:
     extraActions: 0
     survivesLethalAtOne: 0
     excludeEngineers: 0
+    blocksMovement: 0
+    untilRepaired: 0
     burnPercentOfMaxHp: 0
     affectedClasses: 
     icon: {fileID: 0}

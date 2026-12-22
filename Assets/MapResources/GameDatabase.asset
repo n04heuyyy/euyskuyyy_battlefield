@@ -41,6 +41,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 44d968b0a95348e4e9f8ec9f56e172b7, type: 2}
   - {fileID: 11400000, guid: e6c0f42468d0bc448b22759df2fecec5, type: 2}
   - {fileID: 11400000, guid: e16a57a393dbd1440870a0c9a0a6307b, type: 2}
+  - {fileID: 11400000, guid: 3ce9d7ff55999e6488006cafb125243b, type: 2}
+  - {fileID: 11400000, guid: 11d1c75e13a6b7243ae9b0999a11a6da, type: 2}
   multiEffectSprite: {fileID: 21300000, guid: 4627f48245d80ff44b04797c0621fbf3, type: 3}
   vanishingIcon: {fileID: 21300000, guid: 6b7ce157f418be04db177052c4c57f1e, type: 3}
   audioSettings: {fileID: 11400000, guid: 491579b9a7479064bab068d6a69759ff, type: 2}
@@ -89,6 +91,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b0bdfba611f7dc9479b41c627c476142, type: 2}
   - {fileID: 11400000, guid: 87302c8afd1e2b840aa5aff7ac682163, type: 2}
   - {fileID: 11400000, guid: 260a38119e87c9146a13934c80b0c226, type: 2}
+  - {fileID: 11400000, guid: 607927b230d147248984e0518202d281, type: 2}
   - {fileID: 11400000, guid: 21da882f263083941a4d25ceac26689a, type: 2}
   - {fileID: 11400000, guid: db6583e38b9f82645ac0f9a33c242339, type: 2}
   - {fileID: 11400000, guid: 9db1ce4a75662cc4c91978728afd4c56, type: 2}
