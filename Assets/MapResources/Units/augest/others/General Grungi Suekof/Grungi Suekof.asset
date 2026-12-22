@@ -56,6 +56,7 @@ MonoBehaviour:
   secondaryTargetClass: 7
   transportable: 0
   uniqueUnit: 1
+  supplyTurns: 0
   canCaptureBuildings: 1
   movementUsesAction: 0
   firstStrike: 0
@@ -68,7 +69,7 @@ MonoBehaviour:
   - effectName: General Suekof
     radius: 4
     description: 
-    affectedClasses: 09000000i
+    affectedClasses: 
     allGroundUnits: 1
     powerDelta: 2
     armorNormalDelta: 1

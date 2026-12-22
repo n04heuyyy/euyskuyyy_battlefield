@@ -414,9 +414,48 @@
       ""
     ]
   ],
-  "units": [],
-  "buildings": [],
-  "spawnPoints": null,
+  "units": [
+    { "id": "w1", "type": "wreck", "owner": 4, "x": 3, "y": 6},
+    { "id": "w2", "type": "wreck", "owner": 4, "x": 6, "y": 7},
+    { "id": "w3", "type": "wreck", "owner": 4, "x": 4, "y": 9}
+  ],
+  "buildings": [
+    { "id": "tc1", "type": "tc", "owner": 4, "x": 0, "y": 0},
+    { "id": "tc2", "type": "tc", "owner": 4, "x": 0, "y": 1},
+    { "id": "tc3", "type": "tc", "owner": 4, "x": 0, "y": 2},
+
+    { "id": "tc4", "type": "tc", "owner": 4, "x": 0, "y": 6},
+    { "id": "tc5", "type": "tc", "owner": 4, "x": 1, "y": 5},
+    { "id": "tc6", "type": "tc", "owner": 4, "x": 1, "y": 6},
+
+    { "id": "tc7", "type": "tc", "owner": 4, "x": 0, "y": 11},
+    { "id": "tc8", "type": "tc", "owner": 4, "x": 1, "y": 10},
+    { "id": "tc9", "type": "tc", "owner": 4, "x": 2, "y": 11},
+
+    { "id": "tc10", "type": "tc", "owner": 4, "x": 4, "y": 7},
+    { "id": "tc11", "type": "tc", "owner": 4, "x": 6, "y": 6},
+    { "id": "tc12", "type": "tc", "owner": 4, "x": 8, "y": 1},
+    { "id": "tc13", "type": "tc", "owner": 4, "x": 9, "y": 8},
+    { "id": "tc14", "type": "tc", "owner": 4, "x": 10, "y": 2},
+
+    { "id": "tc15", "type": "tc", "owner": 4, "x": 14, "y": 0},
+    { "id": "tc16", "type": "tc", "owner": 4, "x": 14, "y": 1},
+    { "id": "tc17", "type": "tc", "owner": 4, "x": 14, "y": 2},
+
+    { "id": "tc18", "type": "tc", "owner": 4, "x": 14, "y": 4},
+    { "id": "tc19", "type": "tc", "owner": 4, "x": 13, "y": 6},
+    { "id": "tc20", "type": "tc", "owner": 4, "x": 14, "y": 6},
+
+    { "id": "tc21", "type": "tc", "owner": 4, "x": 12, "y": 11},
+    { "id": "tc22", "type": "tc", "owner": 4, "x": 13, "y": 10},
+    { "id": "tc23", "type": "tc", "owner": 4, "x": 14, "y": 11}
+  ],
+  "spawnPoints": [
+    {"x":0,"y":0,"player":0},
+    {"x":14,"y":0,"player":1},
+    {"x":0,"y":11,"player":2},
+    {"x":14,"y":11,"player":3}
+  ],
   "startingTechs": null,
   "tutorialMessages": null
 }

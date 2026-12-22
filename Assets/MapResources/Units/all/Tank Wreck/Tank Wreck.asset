@@ -52,7 +52,7 @@ MonoBehaviour:
   secondaryTargetClass: 7
   transportable: 0
   uniqueUnit: 0
-  supplyTurns: 1
+  supplyTurns: 0
   canCaptureBuildings: 0
   movementUsesAction: 0
   firstStrike: 0

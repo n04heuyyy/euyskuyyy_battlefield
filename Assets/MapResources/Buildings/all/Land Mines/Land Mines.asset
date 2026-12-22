@@ -22,6 +22,7 @@ MonoBehaviour:
   teamSpritesLoaded: []
   targetClass: 9
   maxHp: 30
+  selectSound: {fileID: 0}
   cost: 3
   constructAffinityPercent: 400
   mendAffinityPercent: 400
@@ -48,7 +49,15 @@ MonoBehaviour:
   useSecondaryTargetClass: 0
   secondaryTargetClass: 11
   isBridge: 0
+  requiredTechnologies: []
+  upgradeTo: []
+  clearsTerrainObject: 0
+  becomesTerrainObject: {fileID: 0}
+  bridgeOverscan: 1.03
+  infantryOnlyPassable: 0
+  canBeCaptured: 0
   canProduceUnits: 0
+  producibleUnits: []
   garrisonCapacity: 0
   allowAttackFromInside: 0
   cargoRule: 2
@@ -58,5 +67,12 @@ MonoBehaviour:
   isMine: 1
   mineDamage: 25
   mineDamageType: 1
+  mineHitFrames: []
+  mineHitFps: 14
+  mineHitSize: 0.8
+  mineUseRenderedHit: 1
+  mineRenderedHitColor: {r: 1, g: 0.65, b: 0.15, a: 1}
+  mineRenderedHitSeconds: 0.35
   hiddenFromEnemies: 1
+  faceTargetOnAttack: 0
   canCounterAttack: 0

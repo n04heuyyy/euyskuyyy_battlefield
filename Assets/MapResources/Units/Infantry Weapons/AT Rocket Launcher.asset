@@ -53,6 +53,9 @@ MonoBehaviour:
     hitFrames: []
     hitFps: 14
     hitSize: 0.8
+    useRenderedHit: 0
+    renderedHitColor: {r: 1, g: 0.65, b: 0.15, a: 1}
+    renderedHitSeconds: 0.35
   appliedEffects:
   - id: mobility_kill
     displayName: Mobility-kill

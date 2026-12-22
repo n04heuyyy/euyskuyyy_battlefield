@@ -1927,8 +1927,51 @@
     ]
   ],
   "units": [],
-  "buildings": [],
-  "spawnPoints": null,
+  "buildings": [
+    { "id": "tc1", "type": "tc", "owner": 4, "x": 1, "y": 1},
+    { "id": "tc2", "type": "tc", "owner": 4, "x": 2, "y": 1},
+    { "id": "tc3", "type": "tc", "owner": 4, "x": 1, "y": 2},
+    { "id": "tc4", "type": "tc", "owner": 4, "x": 2, "y": 6},
+    { "id": "tc5", "type": "tc", "owner": 4, "x": 3, "y": 7},
+
+    { "id": "tc6", "type": "tc", "owner": 4, "x": 19, "y": 1},
+    { "id": "tc7", "type": "tc", "owner": 4, "x": 18, "y": 1},
+    { "id": "tc8", "type": "tc", "owner": 4, "x": 19, "y": 2},
+    { "id": "tc9", "type": "tc", "owner": 4, "x": 23, "y": 0},
+    { "id": "tc10", "type": "tc", "owner": 4, "x": 26, "y": 0},
+
+    { "id": "tc11", "type": "tc", "owner": 4, "x": 1, "y": 19},
+    { "id": "tc12", "type": "tc", "owner": 4, "x": 1, "y": 18},
+    { "id": "tc13", "type": "tc", "owner": 4, "x": 2, "y": 19},
+    { "id": "tc14", "type": "tc", "owner": 4, "x": 1, "y": 14},
+    { "id": "tc15", "type": "tc", "owner": 4, "x": 3, "y": 13},
+
+    { "id": "tc16", "type": "tc", "owner": 4, "x": 28, "y": 10},
+    { "id": "tc17", "type": "tc", "owner": 4, "x": 27, "y": 10},
+    { "id": "tc18", "type": "tc", "owner": 4, "x": 28, "y": 11},
+    { "id": "tc19", "type": "tc", "owner": 4, "x": 23, "y": 10},
+    { "id": "tc20", "type": "tc", "owner": 4, "x": 22, "y": 12},
+
+    { "id": "tc21", "type": "tc", "owner": 4, "x": 10, "y": 28},
+    { "id": "tc22", "type": "tc", "owner": 4, "x": 10, "y": 27},
+    { "id": "tc23", "type": "tc", "owner": 4, "x": 11, "y": 28},
+    { "id": "tc24", "type": "tc", "owner": 4, "x": 15, "y": 28},
+    { "id": "tc25", "type": "tc", "owner": 4, "x": 15, "y": 26},
+
+    { "id": "tc26", "type": "tc", "owner": 4, "x": 28, "y": 28},
+    { "id": "tc27", "type": "tc", "owner": 4, "x": 27, "y": 28},
+    { "id": "tc28", "type": "tc", "owner": 4, "x": 28, "y": 27},
+    { "id": "tc29", "type": "tc", "owner": 4, "x": 23, "y": 25},
+    { "id": "tc30", "type": "tc", "owner": 4, "x": 23, "y": 27}
+  ],
+  "spawnPoints": [
+    {"x":1,"y":1,"player":0},
+    {"x":28,"y":28,"player":1},
+    {"x":10,"y":28,"player":2},
+    {"x":19,"y":1,"player":3},
+    {"x":1,"y":19},
+    {"x":28,"y":10}
+  ],
   "startingTechs": null,
   "tutorialMessages": null
 }

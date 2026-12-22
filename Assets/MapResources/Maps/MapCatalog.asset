@@ -55,11 +55,11 @@ MonoBehaviour:
       unitCap: 0
       gameMode: 0
       players: []
-  - id: winter battle
-    displayName: Winter Battle
+  - id: new war
+    displayName: New War
     description: 
-    mapJson: {fileID: 4900000, guid: 5e75a63b5b5cfb4499ffeb8e664987c9, type: 3}
-    preview: {fileID: 21300000, guid: 6ddae1bbc4028194eb9773f6e578becf, type: 3}
+    mapJson: {fileID: 4900000, guid: 2520be0bd3ec1cf4e83f2ee2d93c80ba, type: 3}
+    preview: {fileID: 21300000, guid: 8b3e82871c9010b499a22c50339806b4, type: 3}
     maxPlayers: 4
     mapKind: 0
     randomSpawn: 0
@@ -69,11 +69,11 @@ MonoBehaviour:
       unitCap: 0
       gameMode: 0
       players: []
-  - id: new war
-    displayName: New War
+  - id: winter battle
+    displayName: Winter Battle
     description: 
-    mapJson: {fileID: 4900000, guid: 2520be0bd3ec1cf4e83f2ee2d93c80ba, type: 3}
-    preview: {fileID: 21300000, guid: 8b3e82871c9010b499a22c50339806b4, type: 3}
+    mapJson: {fileID: 4900000, guid: 5e75a63b5b5cfb4499ffeb8e664987c9, type: 3}
+    preview: {fileID: 21300000, guid: 6ddae1bbc4028194eb9773f6e578becf, type: 3}
     maxPlayers: 4
     mapKind: 0
     randomSpawn: 0
@@ -98,17 +98,17 @@ MonoBehaviour:
       gameMode: 0
       players: []
   scenarioMaps:
-  - id: test
-    displayName: Test Map
-    description: Map for testing.
-    mapJson: {fileID: 4900000, guid: 7ff887a8264cedc42ae568c9f718ebe0, type: 3}
-    preview: {fileID: 0}
+  - id: battle_for_fields
+    displayName: Battle For Fields
+    description: Destroy enemy HQ!
+    mapJson: {fileID: 4900000, guid: f02399ae0d7c3774d98c5e616809d182, type: 3}
+    preview: {fileID: 21300000, guid: bb90cb4fbccf2f843a51ae9a3dc6a09a, type: 3}
     maxPlayers: 2
     mapKind: 0
     randomSpawn: 0
     scenario:
       fog: 2
-      startingTech: 6
+      startingTech: 0
       unitCap: 200
       gameMode: 0
       players:

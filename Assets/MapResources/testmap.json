@@ -982,7 +982,7 @@
     { "id": "u2", "type": "heteser", "owner": 1, "x": 19, "y": 2 },
     { "id": "u2", "type": "fhli_t18_105mm", "owner": 1, "x": 10, "y": 3 },
     { "id": "u2", "type": "nubblewafer_t41_15cm", "owner": 1, "x": 11, "y": 3 },
-    { "id": "u2", "type": "bummer_spg", "owner": 1, "x": 12, "y": 3 },
+    { "id": "u2", "type": "bummer_spg", "owner": 1, "x": 12, "y": 3, "loseIfDestroyed": true },
     { "id": "u2", "type": "stuck_iii", "owner": 1, "x": 13, "y": 3 },
     { "id": "u2", "type": "stuck_iii_f", "owner": 1, "x": 14, "y": 3 },
     { "id": "u2", "type": "stuck_iv", "owner": 1, "x": 15, "y": 3 },
@@ -1019,7 +1019,8 @@
     { "id": "u2", "type": "stcfs_t251_22", "owner": 1, "x": 18, "y": 11}
   ],
   "buildings": [
-    { "id": "b1", "type": "aug_barracks", "owner": 0, "x": 0, "y": 4},
+    { "id": "b1", "type": "aug_barracks", "owner": 0, "x": 0, "y": 4, 
+      "overrides": { "name": "Augest HQ (protect!)", "maxHp": 100, "loseIfDestroyed": true }},
     { "id": "b1", "type": "aug_tankf", "owner": 0, "x": 1, "y": 4},
     { "id": "b1", "type": "aug_gunf", "owner": 0, "x": 2, "y": 4},
     { "id": "b1", "type": "aug_medcamp", "owner": 0, "x": 3, "y": 4},
