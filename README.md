@@ -1,7 +1,7 @@
-Euyskuyyy Battlefield on Unity by EUYSKUYYY!
+Euyskuyyy Battlefield on Unity by EUYSKUYYY!<br>
 Solo developed by Nathanael Noah Purwoadi (n04heuyyy)
 
-Euyskuyyy Battlefield is a 2D turn-based strategy game on an altered WW2.
+Euyskuyyy Battlefield is a 2D turn-based strategy game on an altered WW2.<br>
 Contains different maps, unique factions, 2 game modes, and supports PvE and hotseat PvP.
 
 # Key Mechanics
