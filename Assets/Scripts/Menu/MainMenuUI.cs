@@ -1140,14 +1140,13 @@ namespace Game.Map
             foreach (int i in kept)
             {
                 PState st = _states[i];
-                if (st.bot) { ShowNotice(botUnavailableMessage); return; }
                 int fi = st.faction;
                 if (fi < 0 && FactionCount > 0) fi = UnityEngine.Random.Range(0, FactionCount); // Random: diundi saat mulai
                 FactionDefinition f = FactionAt(fi);
                 string nm = string.IsNullOrWhiteSpace(st.name) || st.name.Trim() == DefaultName(i) ? null : st.name.Trim();
                 int team = st.team < 0 ? 100 + i : st.team; // tanpa regu = regu sendiri (sama dengan regu berbeda per pemain)
                 teams.Add(team);
-                s.players.Add(new PlayerSetup { isBot = false, factionId = f != null ? f.id : null, team = team, colorIndex = Mathf.Clamp(st.color, 0, palette.Count - 1), name = nm });
+                s.players.Add(new PlayerSetup { isBot = st.bot, factionId = f != null ? f.id : null, team = team, colorIndex = Mathf.Clamp(st.color, 0, palette.Count - 1), name = nm });
             }
             if (teams.Count < 2) { ShowNotice(needTwoTeamsMessage); return; }
 

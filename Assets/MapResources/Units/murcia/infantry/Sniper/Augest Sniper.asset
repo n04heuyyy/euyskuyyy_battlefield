@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec0c68aa916984e45ae4d731e6ef43f9, type: 3}
+  m_Name: Augest Sniper
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Map.UnitDefinition
+  id: aug_sniper
+  displayName: Augest Sniper
+  teamSprites:
+  - {fileID: 21300000, guid: f0a6cd1ba0dc6994da49a545c281ef55, type: 3}
+  - {fileID: 21300000, guid: 60a621db33e707b4f8f47208860b20ff, type: 3}
+  - {fileID: 21300000, guid: ddc4a4e3f6fa93a468a7bcd5ce34a50b, type: 3}
+  - {fileID: 21300000, guid: 02fd98f200ea99046b96bceb6e35005b, type: 3}
+  teamSpritesLoaded: []
+  targetClass: 0
+  cost: 3
+  maxHp: 25
+  visionRange: 5
+  mendAffinityPercent: 100
+  speed: 3
+  power:
+    damagePerHit: 4
+    attackCount: 1
+    weapon: {fileID: 11400000, guid: 20e0380fe376ee8449620b81417723e2, type: 2}
+    minAttackRange: 1
+    maxAttackRange: 2
+    missChancePercent: 0
+    hasAreaOfEffect: 0
+    areaOfEffectRadius: 1
+    areaOfEffectDamagePercent: 100
+  repairPower: 0
+  healPower: 0
+  constructAffinityPercent: 100
+  builderBuildingIds: []
+  requiredTechnologies: []
+  upgradeTo: []
+  specialAbilities: []
+  buildableBuildings: []
+  garrisonCapacity: 0
+  allowAttackFromInside: 0
+  useSecondaryTargetClass: 1
+  secondaryTargetClass: 17
+  transportable: 0
+  canCaptureBuildings: 0
+  movementUsesAction: 0
+  firstStrike: 1
+  noCounterAttack: 0
+  cannotBeCountered: 0
+  isStealthUnit: 1
+  detectsStealthUnits: 1
+  canInspectContents: 0
+  activeEffects: []
+  roleTags: 01000000i
+  armor:
+    vsNormal: 0
+    vsExplosive: 0

@@ -22,12 +22,12 @@ MonoBehaviour:
   teamSpritesLoaded: []
   targetClass: 6
   cost: 3
-  maxHp: 17
+  maxHp: 18
   visionRange: 4
   mendAffinityPercent: 100
   speed: 5
   power:
-    damagePerHit: 16
+    damagePerHit: 17
     attackCount: 1
     weapon: {fileID: 11400000, guid: 57d86d8ef23bf0847bc64f7eb779c48f, type: 2}
     minAttackRange: 1

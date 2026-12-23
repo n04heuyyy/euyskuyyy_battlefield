@@ -188,6 +188,11 @@ namespace Game.Map
             }
         }
 
+        // ---- Dipakai BotController: tampilkan info unit/bangunan yang sedang beraksi (panel info saja, tanpa seleksi) ----
+        public void ShowForBot(UnitView u) { if (u != null) HandleSelectionChanged(u); }
+        public void ShowForBot(BuildingView b) { if (b != null) HandleBuildingSelected(b); }
+        public void HideForBot() { HandleBuildingSelected(null); HandleSelectionChanged(null); }
+
         private void Update()
         {
             // HP & icon action perlu di-refresh terus-menerus (bukan cuma sekali saat select),

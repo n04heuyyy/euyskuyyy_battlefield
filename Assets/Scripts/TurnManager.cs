@@ -37,6 +37,7 @@ namespace Game.Map
 
         private readonly System.Collections.Generic.Dictionary<int, Vector2Int> _startCells = new System.Collections.Generic.Dictionary<int, Vector2Int>();
         private bool _startInit;
+        private bool _botKick;
 
         private bool TryComputeStartCell(int owner, out Vector2Int cell)
         {
@@ -67,6 +68,7 @@ namespace Game.Map
         private void FocusOnOwnerStart(int owner)
         {
             if (!focusCameraOnTurnStart || mapLoader == null || mapLoader.CurrentMapData == null) return;
+            if (BotController.AllPlayersBots) return; // bot lawan bot: kamera tidak berpindah tiap giliran
             if (cameraController == null) cameraController = SceneRefs.CameraCtrl;
             if (cameraController == null) return;
             if (!_startCells.TryGetValue(owner, out Vector2Int c)) return;
@@ -93,6 +95,7 @@ namespace Game.Map
             _activeOwner = Mathf.Clamp(activeOwner, 0, Mathf.Max(0, playerCount - 1));
             _turnNumber = Mathf.Max(1, turnNumber);
             if (interactionController != null) interactionController.activeOwner = _activeOwner;
+            BotController.Notify(this); // game dimuat tepat di giliran bot
         }
 
         private void Start()
@@ -214,6 +217,7 @@ namespace Game.Map
         private void Update()
         {
             if (!_startInit && mapLoader != null && mapLoader.CurrentMapData != null) InitStartPoints();
+            if (_startInit && !_botKick) { _botKick = true; BotController.Notify(this); } // giliran pertama milik bot
             if (Time.unscaledTime >= _nextWinCheck)
             {
                 _nextWinCheck = Time.unscaledTime + 0.5f;
@@ -228,6 +232,7 @@ namespace Game.Map
 
         public void RequestEndTurn()
         {
+            if (GameSession.IsBot(_activeOwner)) return; // giliran bot: hanya bot yang mengakhiri gilirannya
             if (OnEndTurnRequested != null) OnEndTurnRequested.Invoke();
             else EndTurn();
         }
@@ -322,6 +327,7 @@ namespace Game.Map
             {
                 try { GameSaveSystem.Save(mapLoader, this); } catch (System.Exception ex) { Debug.LogWarning("[TurnManager] Autosave gagal: " + ex.Message); }
             }
+            BotController.Notify(this); // kalau pemain aktif adalah bot, giliran bot dimulai
         }
 
         // Awal giliran pemilik: kurangi sisa giliran produksi semua building miliknya.

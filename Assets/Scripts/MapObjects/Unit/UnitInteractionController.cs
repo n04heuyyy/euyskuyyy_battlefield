@@ -586,6 +586,7 @@ namespace Game.Map
         private void HandleClick(Vector2Int cell)
         {
             if (_attackBusy) return;
+            if (GameSession.IsBot(activeOwner)) return; // giliran bot: klik pemain tidak boleh mengendalikan unit bot
             if (IsMultiSelect && TryToggleMulti(cell)) return;
             ClearMulti();
             // 1. Belum ada unit terpilih -> pilih unit APA SAJA di sel ini (termasuk milik lawan,
