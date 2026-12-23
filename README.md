@@ -14,6 +14,13 @@ Contains different maps, unique factions, 2 game modes, and supports PvE and hot
 * Use terrain advantages and your faction's units to your advantage
 * May receive player based-maps using JSON (probably)
 
+<img src="Euybattle screenshots/euy1.png" width="100%" alt="Project 1" />
+<img src="Euybattle screenshots/euy2.png" width="100%" alt="Project 1" />
+<img src="Euybattle screenshots/euy3.png" width="100%" alt="Project 1" />
+<img src="Euybattle screenshots/euy4.png" width="100%" alt="Project 1" />
+<img src="Euybattle screenshots/euy5.png" width="100%" alt="Project 1" />
+<img src="Euybattle screenshots/euy6.png" width="100%" alt="Project 1" />
+
 
 # Contribution on This Game
 All work on this game is done by Nathanael Noah Purwoadi (https://github.com/n04heuyyy).
